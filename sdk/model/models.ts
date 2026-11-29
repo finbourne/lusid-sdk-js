@@ -669,8 +669,10 @@ export * from './facilityReseedFlow';
 export * from './facilityReseedResult';
 export * from './fee';
 export * from './feeAccrual';
+export * from './feeCalculationDetails';
 export * from './feeCalculationRequest';
 export * from './feeDefinition';
+export * from './feeHoldingContribution';
 export * from './feeProperties';
 export * from './feeRateTier';
 export * from './feeRequest';
@@ -1307,6 +1309,7 @@ export * from './portfolioSettlementInstruction';
 export * from './portfolioSettlementInstructionAdjustment';
 export * from './portfolioSettlementInstructionAdjustmentAllOf';
 export * from './portfolioSettlementInstructionAllOf';
+export * from './portfolioTimeZoneConventions';
 export * from './portfolioTradeTicket';
 export * from './portfolioTransaction';
 export * from './portfolioTransactionAdjustment';
@@ -2688,8 +2691,10 @@ import { FacilityReseedFlow } from './facilityReseedFlow';
 import { FacilityReseedResult } from './facilityReseedResult';
 import { Fee } from './fee';
 import { FeeAccrual } from './feeAccrual';
+import { FeeCalculationDetails } from './feeCalculationDetails';
 import { FeeCalculationRequest } from './feeCalculationRequest';
 import { FeeDefinition } from './feeDefinition';
+import { FeeHoldingContribution } from './feeHoldingContribution';
 import { FeeProperties } from './feeProperties';
 import { FeeRateTier } from './feeRateTier';
 import { FeeRequest } from './feeRequest';
@@ -3326,6 +3331,7 @@ import { PortfolioSettlementInstruction } from './portfolioSettlementInstruction
 import { PortfolioSettlementInstructionAdjustment } from './portfolioSettlementInstructionAdjustment';
 import { PortfolioSettlementInstructionAdjustmentAllOf } from './portfolioSettlementInstructionAdjustmentAllOf';
 import { PortfolioSettlementInstructionAllOf } from './portfolioSettlementInstructionAllOf';
+import { PortfolioTimeZoneConventions } from './portfolioTimeZoneConventions';
 import { PortfolioTradeTicket } from './portfolioTradeTicket';
 import { PortfolioTransaction } from './portfolioTransaction';
 import { PortfolioTransactionAdjustment } from './portfolioTransactionAdjustment';
@@ -5471,8 +5477,10 @@ let typeMap: {[index: string]: any} = {
     "FacilityReseedResult": FacilityReseedResult,
     "Fee": Fee,
     "FeeAccrual": FeeAccrual,
+    "FeeCalculationDetails": FeeCalculationDetails,
     "FeeCalculationRequest": FeeCalculationRequest,
     "FeeDefinition": FeeDefinition,
+    "FeeHoldingContribution": FeeHoldingContribution,
     "FeeProperties": FeeProperties,
     "FeeRateTier": FeeRateTier,
     "FeeRequest": FeeRequest,
@@ -6109,6 +6117,7 @@ let typeMap: {[index: string]: any} = {
     "PortfolioSettlementInstructionAdjustment": PortfolioSettlementInstructionAdjustment,
     "PortfolioSettlementInstructionAdjustmentAllOf": PortfolioSettlementInstructionAdjustmentAllOf,
     "PortfolioSettlementInstructionAllOf": PortfolioSettlementInstructionAllOf,
+    "PortfolioTimeZoneConventions": PortfolioTimeZoneConventions,
     "PortfolioTradeTicket": PortfolioTradeTicket,
     "PortfolioTransaction": PortfolioTransaction,
     "PortfolioTransactionAdjustment": PortfolioTransactionAdjustment,

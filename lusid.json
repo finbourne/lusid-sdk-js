@@ -9,7 +9,7 @@
       "url": "https://www.finbourne.com",
       "email": "info@finbourne.com"
     },
-    "version": "2.0.1763",
+    "version": "2.0.1764",
     "x-logo": {
       "url": "https://www.lusid.com/app/assets/logo_white.png",
       "backgroundColor": "#415464"
@@ -75082,6 +75082,16 @@
               "pattern": "^[a-zA-Z0-9\\-_]+$",
               "type": "string"
             }
+          },
+          {
+            "name": "timeZone",
+            "in": "query",
+            "description": "The IANA time zone identifier (e.g. \"Asia/Hong_Kong\") the valuation runs in.\r\n             Defaults to UTC. The time zones of the portfolios of the Fund are not used.",
+            "schema": {
+              "maxLength": 50,
+              "minLength": 0,
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -77195,6 +77205,16 @@
               "maxLength": 64,
               "minLength": 1,
               "pattern": "^[a-zA-Z0-9\\-_]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "timeZone",
+            "in": "query",
+            "description": "The IANA time zone identifier (e.g. \"Asia/Hong_Kong\") the valuation runs in.\r\n            Defaults to UTC. The time zones of the portfolios of the Fund are not used.",
+            "schema": {
+              "maxLength": 50,
+              "minLength": 0,
               "type": "string"
             }
           }
@@ -179954,7 +179974,7 @@
           "Transaction Portfolios"
         ],
         "summary": "PatchPortfolioDetails: Patch portfolio details",
-        "description": "Create or update certain details for a particular transaction portfolio.\r\nNote that not all elements of a transaction portfolio definition are\r\nmodifiable once it has been created due to the potential implications for data already stored.\r\nThe behaviour is defined by the JSON Patch specification.\r\n\r\nCurrently supported fields are: BaseCurrency, AccountingMethod, SubHoldingKeys, AmortisationMethod, TransactionTypeScope, CashGainLossCalculationDate, InstrumentEventConfiguration, AmortisationRuleSetId, TaxRuleSetScope, SettlementConfiguration, TransactionExclusionFilter, TaxLotSelectionCostBasis, FractionalUnitsTrueUpConfiguration, HoldingsFungibility, ChargeableGainsRegime, AmortisationHorizon, WhtParameters.",
+        "description": "Create or update certain details for a particular transaction portfolio.\r\nNote that not all elements of a transaction portfolio definition are\r\nmodifiable once it has been created due to the potential implications for data already stored.\r\nThe behaviour is defined by the JSON Patch specification.\r\n\r\nCurrently supported fields are: BaseCurrency, AccountingMethod, SubHoldingKeys, AmortisationMethod, TransactionTypeScope, CashGainLossCalculationDate, InstrumentEventConfiguration, AmortisationRuleSetId, TaxRuleSetScope, SettlementConfiguration, TransactionExclusionFilter, TaxLotSelectionCostBasis, FractionalUnitsTrueUpConfiguration, HoldingsFungibility, ChargeableGainsRegime, AmortisationHorizon, WhtParameters, TimeZoneConventions.",
         "operationId": "PatchPortfolioDetails",
         "parameters": [
           {
@@ -226445,6 +226465,9 @@
           },
           "amortisationHorizon": {
             "$ref": "#/components/schemas/AmortisationHorizon"
+          },
+          "timeZoneConventions": {
+            "$ref": "#/components/schemas/PortfolioTimeZoneConventions"
           }
         },
         "additionalProperties": false
@@ -226478,6 +226501,9 @@
           },
           "whtParameters": {
             "$ref": "#/components/schemas/WhtParameters"
+          },
+          "timeZoneConventions": {
+            "$ref": "#/components/schemas/PortfolioTimeZoneConventions"
           }
         },
         "additionalProperties": false
@@ -227460,6 +227486,9 @@
           },
           "whtParameters": {
             "$ref": "#/components/schemas/WhtParameters"
+          },
+          "timeZoneConventions": {
+            "$ref": "#/components/schemas/PortfolioTimeZoneConventions"
           }
         },
         "additionalProperties": false
@@ -238347,12 +238376,39 @@
             "description": "The previous valuation point's AccruedBalance.",
             "format": "double"
           },
+          "calculationDetails": {
+            "$ref": "#/components/schemas/FeeCalculationDetails"
+          },
           "links": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Link"
             },
             "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "FeeCalculationDetails": {
+        "required": [
+          "holdings",
+          "warnings"
+        ],
+        "type": "object",
+        "properties": {
+          "holdings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FeeHoldingContribution"
+            },
+            "description": "The holdings the calculation base selected, with what each contributed to it. Empty when nothing matched."
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Warnings raised while resolving the calculation base, such as a filter that matched no holdings or an instrument with no notional exposure, each of which resolved to zero rather than failing."
           }
         },
         "additionalProperties": false
@@ -238418,6 +238474,41 @@
             "type": "number",
             "format": "double",
             "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "FeeHoldingContribution": {
+        "required": [
+          "lusidInstrumentId",
+          "measure"
+        ],
+        "type": "object",
+        "properties": {
+          "lusidInstrumentId": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9\\-_]+$",
+            "type": "string",
+            "description": "The LUSID instrument identifier of the holding."
+          },
+          "subHoldingKey": {
+            "maxLength": 4096,
+            "minLength": 0,
+            "type": "string",
+            "description": "The holding's sub-holding keys as comma-separated key=value pairs, or null when it has none.",
+            "nullable": true
+          },
+          "measure": {
+            "maxLength": 64,
+            "minLength": 1,
+            "type": "string",
+            "description": "The measure read from the holding, MarketValue or NotionalExposure, prefixed with 'Previous.' when read at the previous valuation point."
+          },
+          "amount": {
+            "type": "number",
+            "description": "What the holding contributed to the calculation base, in the fund currency. For a share class fee this is the class's capital-ratio share of the holding's value.",
+            "format": "double"
           }
         },
         "additionalProperties": false
@@ -245309,6 +245400,13 @@
             "minLength": 0,
             "type": "string",
             "description": "When Tenor is given and is not equal to \"1D\", there may be cases where \"date + tenor\" land on non-business days around month end.\r\nIn that case, the BusinessDayConvention, e.g. modified following \"MF\" would be applied to determine the next GBD.",
+            "nullable": true
+          },
+          "timeZone": {
+            "maxLength": 50,
+            "minLength": 0,
+            "type": "string",
+            "description": "The IANA timezone identifier (e.g. \"America/New_York\", \"Asia/Hong_Kong\") to use when flooring\r\nday-based lookback windows to local midnight. When not set, day-boundary flooring uses UTC.",
             "nullable": true
           }
         },
@@ -270448,6 +270546,9 @@
           "whtParameters": {
             "$ref": "#/components/schemas/WhtParameters"
           },
+          "timeZoneConventions": {
+            "$ref": "#/components/schemas/PortfolioTimeZoneConventions"
+          },
           "links": {
             "type": "array",
             "items": {
@@ -270734,6 +270835,9 @@
           },
           "whtParameters": {
             "$ref": "#/components/schemas/WhtParameters"
+          },
+          "timeZoneConventions": {
+            "$ref": "#/components/schemas/PortfolioTimeZoneConventions"
           },
           "links": {
             "type": "array",
@@ -271926,6 +272030,35 @@
         },
         "additionalProperties": false
       },
+      "PortfolioTimeZoneConventions": {
+        "required": [
+          "primaryTimeZone"
+        ],
+        "type": "object",
+        "properties": {
+          "primaryTimeZone": {
+            "maxLength": 64,
+            "minLength": 0,
+            "type": "string",
+            "description": "The IANA time zone identifier (e.g. 'America/New_York', 'Asia/Hong_Kong') used to determine local midnight when extending valuation lookback windows. When set, the lookback floors to midnight in this zone rather than UTC midnight. Accepts any zone in the IANA Time Zone Database (TZDB). Supply 'UTC' or 'Etc/UTC' to explicitly keep UTC behaviour."
+          },
+          "startOfDay": {
+            "maxLength": 64,
+            "minLength": 0,
+            "type": "string",
+            "description": "Reserved for future use. The cut label or time-of-day string representing the start of the business day in this portfolio's time zone.",
+            "nullable": true
+          },
+          "primaryMarketOpen": {
+            "maxLength": 64,
+            "minLength": 0,
+            "type": "string",
+            "description": "Reserved for future use. The cut label or time-of-day string representing the primary market open for this portfolio's time zone.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "PortfolioTradeTicket": {
         "type": "object",
         "properties": {
@@ -272251,6 +272384,9 @@
           },
           "whtParameters": {
             "$ref": "#/components/schemas/WhtParameters"
+          },
+          "timeZoneConventions": {
+            "$ref": "#/components/schemas/PortfolioTimeZoneConventions"
           },
           "links": {
             "type": "array",
@@ -300145,6 +300281,13 @@
             "minLength": 0,
             "type": "string",
             "description": "When Tenor is given and is not equal to \"1D\", there may be cases where \"date + tenor\" land on non-business days around month end.\r\nIn that case, the BusinessDayConvention, e.g. modified following \"MF\" would be applied to determine the next GBD.",
+            "nullable": true
+          },
+          "timeZone": {
+            "maxLength": 50,
+            "minLength": 0,
+            "type": "string",
+            "description": "The IANA timezone identifier (e.g. \"America/New_York\", \"Asia/Hong_Kong\") to use when flooring\r\nday-based lookback windows to local midnight. When not set, the time zone of the portfolios being\r\nvalued is used: they must all resolve to the same time zone, where a portfolio with no time zone\r\nconventions counts as UTC, as does a reference portfolio, otherwise the request is rejected.\r\nA portfolio group is valued in UTC unless this is set.",
             "nullable": true
           },
           "timelineId": {
