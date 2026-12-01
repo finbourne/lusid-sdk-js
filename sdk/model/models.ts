@@ -177,6 +177,7 @@ export * from './batchUpsertPortfolioTransactionsResponse';
 export * from './batchUpsertPropertyDefinitionPropertiesResponse';
 export * from './batchUpsertRelationalDatasetsResponse';
 export * from './batchUpsertTransactionSettlementInstructionResponse';
+export * from './batchUpsertWithholdingTaxDeMinimisCutOffsResponse';
 export * from './batchUpsertWithholdingTaxRatesResponse';
 export * from './block';
 export * from './blockAndOrderIdRequest';
@@ -477,6 +478,7 @@ export * from './createUnitDefinition';
 export * from './createValuationPointRequest';
 export * from './createWithholdingTaxDataset';
 export * from './createWithholdingTaxDatasetDefinitionsRequest';
+export * from './createWithholdingTaxDeMinimisCutOffDatasetRequest';
 export * from './creditDefaultSwap';
 export * from './creditDefaultSwapAllOf';
 export * from './creditPremiumCashFlowEvent';
@@ -545,6 +547,7 @@ export * from './deleteInstrumentResponse';
 export * from './deleteInstrumentsResponse';
 export * from './deleteRelationalDataPointRequest';
 export * from './deleteRelationshipRequest';
+export * from './deleteWithholdingTaxDeMinimisCutOffRequest';
 export * from './deleteWithholdingTaxRateRequest';
 export * from './deletedEntityResponse';
 export * from './delistingEvent';
@@ -1667,6 +1670,8 @@ export * from './singlePriceDealing';
 export * from './singleValuationPointQueryParameters';
 export * from './specificHoldingPricingInfo';
 export * from './spinOffEvent';
+export * from './splitMapping';
+export * from './splitRateRounding';
 export * from './stagedModification';
 export * from './stagedModificationDecision';
 export * from './stagedModificationDecisionRequest';
@@ -1921,6 +1926,7 @@ export * from './upsertTranslationScriptRequest';
 export * from './upsertValuationPointRequest';
 export * from './upsertVirtualTransactionOverrideResponse';
 export * from './upsertWithholdingTaxConfigurationRequest';
+export * from './upsertWithholdingTaxDeMinimisCutOffRequest';
 export * from './upsertWithholdingTaxRateRequest';
 export * from './user';
 export * from './valuationPoint';
@@ -1987,6 +1993,7 @@ export * from './withholdingTaxClaim';
 export * from './withholdingTaxConfiguration';
 export * from './withholdingTaxDataset';
 export * from './withholdingTaxDatasetDefinitions';
+export * from './withholdingTaxDeMinimisCutOff';
 export * from './withholdingTaxMatchedRule';
 export * from './withholdingTaxRateResponse';
 export * from './withholdingTaxRateSplit';
@@ -2199,6 +2206,7 @@ import { BatchUpsertPortfolioTransactionsResponse } from './batchUpsertPortfolio
 import { BatchUpsertPropertyDefinitionPropertiesResponse } from './batchUpsertPropertyDefinitionPropertiesResponse';
 import { BatchUpsertRelationalDatasetsResponse } from './batchUpsertRelationalDatasetsResponse';
 import { BatchUpsertTransactionSettlementInstructionResponse } from './batchUpsertTransactionSettlementInstructionResponse';
+import { BatchUpsertWithholdingTaxDeMinimisCutOffsResponse } from './batchUpsertWithholdingTaxDeMinimisCutOffsResponse';
 import { BatchUpsertWithholdingTaxRatesResponse } from './batchUpsertWithholdingTaxRatesResponse';
 import { Block } from './block';
 import { BlockAndOrderIdRequest } from './blockAndOrderIdRequest';
@@ -2499,6 +2507,7 @@ import { CreateUnitDefinition } from './createUnitDefinition';
 import { CreateValuationPointRequest } from './createValuationPointRequest';
 import { CreateWithholdingTaxDataset } from './createWithholdingTaxDataset';
 import { CreateWithholdingTaxDatasetDefinitionsRequest } from './createWithholdingTaxDatasetDefinitionsRequest';
+import { CreateWithholdingTaxDeMinimisCutOffDatasetRequest } from './createWithholdingTaxDeMinimisCutOffDatasetRequest';
 import { CreditDefaultSwap } from './creditDefaultSwap';
 import { CreditDefaultSwapAllOf } from './creditDefaultSwapAllOf';
 import { CreditPremiumCashFlowEvent } from './creditPremiumCashFlowEvent';
@@ -2567,6 +2576,7 @@ import { DeleteInstrumentResponse } from './deleteInstrumentResponse';
 import { DeleteInstrumentsResponse } from './deleteInstrumentsResponse';
 import { DeleteRelationalDataPointRequest } from './deleteRelationalDataPointRequest';
 import { DeleteRelationshipRequest } from './deleteRelationshipRequest';
+import { DeleteWithholdingTaxDeMinimisCutOffRequest } from './deleteWithholdingTaxDeMinimisCutOffRequest';
 import { DeleteWithholdingTaxRateRequest } from './deleteWithholdingTaxRateRequest';
 import { DeletedEntityResponse } from './deletedEntityResponse';
 import { DelistingEvent } from './delistingEvent';
@@ -3689,6 +3699,8 @@ import { SinglePriceDealing } from './singlePriceDealing';
 import { SingleValuationPointQueryParameters } from './singleValuationPointQueryParameters';
 import { SpecificHoldingPricingInfo } from './specificHoldingPricingInfo';
 import { SpinOffEvent } from './spinOffEvent';
+import { SplitMapping } from './splitMapping';
+import { SplitRateRounding } from './splitRateRounding';
 import { StagedModification } from './stagedModification';
 import { StagedModificationDecision } from './stagedModificationDecision';
 import { StagedModificationDecisionRequest } from './stagedModificationDecisionRequest';
@@ -3943,6 +3955,7 @@ import { UpsertTranslationScriptRequest } from './upsertTranslationScriptRequest
 import { UpsertValuationPointRequest } from './upsertValuationPointRequest';
 import { UpsertVirtualTransactionOverrideResponse } from './upsertVirtualTransactionOverrideResponse';
 import { UpsertWithholdingTaxConfigurationRequest } from './upsertWithholdingTaxConfigurationRequest';
+import { UpsertWithholdingTaxDeMinimisCutOffRequest } from './upsertWithholdingTaxDeMinimisCutOffRequest';
 import { UpsertWithholdingTaxRateRequest } from './upsertWithholdingTaxRateRequest';
 import { User } from './user';
 import { ValuationPoint } from './valuationPoint';
@@ -4009,6 +4022,7 @@ import { WithholdingTaxClaim } from './withholdingTaxClaim';
 import { WithholdingTaxConfiguration } from './withholdingTaxConfiguration';
 import { WithholdingTaxDataset } from './withholdingTaxDataset';
 import { WithholdingTaxDatasetDefinitions } from './withholdingTaxDatasetDefinitions';
+import { WithholdingTaxDeMinimisCutOff } from './withholdingTaxDeMinimisCutOff';
 import { WithholdingTaxMatchedRule } from './withholdingTaxMatchedRule';
 import { WithholdingTaxRateResponse } from './withholdingTaxRateResponse';
 import { WithholdingTaxRateSplit } from './withholdingTaxRateSplit';
@@ -4986,6 +5000,7 @@ let typeMap: {[index: string]: any} = {
     "BatchUpsertPropertyDefinitionPropertiesResponse": BatchUpsertPropertyDefinitionPropertiesResponse,
     "BatchUpsertRelationalDatasetsResponse": BatchUpsertRelationalDatasetsResponse,
     "BatchUpsertTransactionSettlementInstructionResponse": BatchUpsertTransactionSettlementInstructionResponse,
+    "BatchUpsertWithholdingTaxDeMinimisCutOffsResponse": BatchUpsertWithholdingTaxDeMinimisCutOffsResponse,
     "BatchUpsertWithholdingTaxRatesResponse": BatchUpsertWithholdingTaxRatesResponse,
     "Block": Block,
     "BlockAndOrderIdRequest": BlockAndOrderIdRequest,
@@ -5286,6 +5301,7 @@ let typeMap: {[index: string]: any} = {
     "CreateValuationPointRequest": CreateValuationPointRequest,
     "CreateWithholdingTaxDataset": CreateWithholdingTaxDataset,
     "CreateWithholdingTaxDatasetDefinitionsRequest": CreateWithholdingTaxDatasetDefinitionsRequest,
+    "CreateWithholdingTaxDeMinimisCutOffDatasetRequest": CreateWithholdingTaxDeMinimisCutOffDatasetRequest,
     "CreditDefaultSwap": CreditDefaultSwap,
     "CreditDefaultSwapAllOf": CreditDefaultSwapAllOf,
     "CreditPremiumCashFlowEvent": CreditPremiumCashFlowEvent,
@@ -5353,6 +5369,7 @@ let typeMap: {[index: string]: any} = {
     "DeleteInstrumentsResponse": DeleteInstrumentsResponse,
     "DeleteRelationalDataPointRequest": DeleteRelationalDataPointRequest,
     "DeleteRelationshipRequest": DeleteRelationshipRequest,
+    "DeleteWithholdingTaxDeMinimisCutOffRequest": DeleteWithholdingTaxDeMinimisCutOffRequest,
     "DeleteWithholdingTaxRateRequest": DeleteWithholdingTaxRateRequest,
     "DeletedEntityResponse": DeletedEntityResponse,
     "DelistingEvent": DelistingEvent,
@@ -6475,6 +6492,8 @@ let typeMap: {[index: string]: any} = {
     "SingleValuationPointQueryParameters": SingleValuationPointQueryParameters,
     "SpecificHoldingPricingInfo": SpecificHoldingPricingInfo,
     "SpinOffEvent": SpinOffEvent,
+    "SplitMapping": SplitMapping,
+    "SplitRateRounding": SplitRateRounding,
     "StagedModification": StagedModification,
     "StagedModificationDecision": StagedModificationDecision,
     "StagedModificationDecisionRequest": StagedModificationDecisionRequest,
@@ -6729,6 +6748,7 @@ let typeMap: {[index: string]: any} = {
     "UpsertValuationPointRequest": UpsertValuationPointRequest,
     "UpsertVirtualTransactionOverrideResponse": UpsertVirtualTransactionOverrideResponse,
     "UpsertWithholdingTaxConfigurationRequest": UpsertWithholdingTaxConfigurationRequest,
+    "UpsertWithholdingTaxDeMinimisCutOffRequest": UpsertWithholdingTaxDeMinimisCutOffRequest,
     "UpsertWithholdingTaxRateRequest": UpsertWithholdingTaxRateRequest,
     "User": User,
     "ValuationPoint": ValuationPoint,
@@ -6794,6 +6814,7 @@ let typeMap: {[index: string]: any} = {
     "WithholdingTaxConfiguration": WithholdingTaxConfiguration,
     "WithholdingTaxDataset": WithholdingTaxDataset,
     "WithholdingTaxDatasetDefinitions": WithholdingTaxDatasetDefinitions,
+    "WithholdingTaxDeMinimisCutOff": WithholdingTaxDeMinimisCutOff,
     "WithholdingTaxMatchedRule": WithholdingTaxMatchedRule,
     "WithholdingTaxRateResponse": WithholdingTaxRateResponse,
     "WithholdingTaxRateSplit": WithholdingTaxRateSplit,
