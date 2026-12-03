@@ -179,6 +179,7 @@ export * from './batchUpsertPortfolioTransactionsResponse';
 export * from './batchUpsertPropertyDefinitionPropertiesResponse';
 export * from './batchUpsertRelationalDatasetsResponse';
 export * from './batchUpsertTransactionSettlementInstructionResponse';
+export * from './batchUpsertWithholdingTaxClaimDeadlinesResponse';
 export * from './batchUpsertWithholdingTaxDeMinimisCutOffsResponse';
 export * from './batchUpsertWithholdingTaxRatesResponse';
 export * from './block';
@@ -316,6 +317,8 @@ export * from './cashFlowValueSetAllOf';
 export * from './cashLadderRecord';
 export * from './cashOfferConstituent';
 export * from './cashOfferElection';
+export * from './cashOnAccountEvent';
+export * from './cashOnAccountEventAllOf';
 export * from './cashPerpetual';
 export * from './cashPerpetualAllOf';
 export * from './categorySettlementStatus';
@@ -478,6 +481,7 @@ export * from './createTransactionFeeTypeRequest';
 export * from './createTransactionPortfolioRequest';
 export * from './createUnitDefinition';
 export * from './createValuationPointRequest';
+export * from './createWithholdingTaxClaimDeadlineDatasetRequest';
 export * from './createWithholdingTaxDataset';
 export * from './createWithholdingTaxDatasetDefinitionsRequest';
 export * from './createWithholdingTaxDeMinimisCutOffDatasetRequest';
@@ -549,6 +553,7 @@ export * from './deleteInstrumentResponse';
 export * from './deleteInstrumentsResponse';
 export * from './deleteRelationalDataPointRequest';
 export * from './deleteRelationshipRequest';
+export * from './deleteWithholdingTaxClaimDeadlineRequest';
 export * from './deleteWithholdingTaxDeMinimisCutOffRequest';
 export * from './deleteWithholdingTaxRateRequest';
 export * from './deletedEntityResponse';
@@ -734,6 +739,8 @@ export * from './forwardRateAgreement';
 export * from './forwardRateAgreementAllOf';
 export * from './fractionalUnitsTrueUpConfiguration';
 export * from './fromRecipe';
+export * from './fullCallEvent';
+export * from './fullCallEventAllOf';
 export * from './fund';
 export * from './fundA2BDataRecord';
 export * from './fundA2BMovementRecord';
@@ -1107,6 +1114,7 @@ export * from './optionExercisePhysicalEventAllOf';
 export * from './optionalitySchedule';
 export * from './optionalityScheduleAllOf';
 export * from './order';
+export * from './orderBreachHistory';
 export * from './orderBySpec';
 export * from './orderFlowConfiguration';
 export * from './orderGraphBlock';
@@ -1133,6 +1141,7 @@ export * from './orderInstruction';
 export * from './orderInstructionRequest';
 export * from './orderInstructionSetRequest';
 export * from './orderRequest';
+export * from './orderRuleBreach';
 export * from './orderSetRequest';
 export * from './orderUpdateRequest';
 export * from './otcConfirmation';
@@ -1191,6 +1200,7 @@ export * from './pagedResourceListOfInstrumentEventInstruction';
 export * from './pagedResourceListOfItemAndWorkspace';
 export * from './pagedResourceListOfLegalEntity';
 export * from './pagedResourceListOfOrder';
+export * from './pagedResourceListOfOrderBreachHistory';
 export * from './pagedResourceListOfOrderGraphBlock';
 export * from './pagedResourceListOfOrderGraphPlacement';
 export * from './pagedResourceListOfOrderInstruction';
@@ -1226,6 +1236,8 @@ export * from './pagedResourceListOfWorkspace';
 export * from './pagedResourceListOfWorkspaceItem';
 export * from './pariPassuEvent';
 export * from './pariPassuEventAllOf';
+export * from './partialCallEvent';
+export * from './partialCallEventAllOf';
 export * from './partialClosureConstituent';
 export * from './partialDefeasanceEvent';
 export * from './partialDefeasanceEventAllOf';
@@ -1627,6 +1639,8 @@ export * from './seriesDefinition';
 export * from './seriesDefinitionRequest';
 export * from './seriesIdentifierField';
 export * from './serviceApiEndpoints';
+export * from './setExternalDealingEstimatesCompletenessRequest';
+export * from './setExternalDealingEstimatesCompletenessResponse';
 export * from './setLegalEntityIdentifiersRequest';
 export * from './setLegalEntityPropertiesRequest';
 export * from './setPersonIdentifiersRequest';
@@ -1927,6 +1941,7 @@ export * from './upsertTransactionPropertiesResponse';
 export * from './upsertTranslationScriptRequest';
 export * from './upsertValuationPointRequest';
 export * from './upsertVirtualTransactionOverrideResponse';
+export * from './upsertWithholdingTaxClaimDeadlineRequest';
 export * from './upsertWithholdingTaxConfigurationRequest';
 export * from './upsertWithholdingTaxDeMinimisCutOffRequest';
 export * from './upsertWithholdingTaxRateRequest';
@@ -1992,6 +2007,7 @@ export * from './wholeLoanFacilityAllOf';
 export * from './whtParameters';
 export * from './withholdingTaxAlternativeMatch';
 export * from './withholdingTaxClaim';
+export * from './withholdingTaxClaimDeadline';
 export * from './withholdingTaxConfiguration';
 export * from './withholdingTaxDataset';
 export * from './withholdingTaxDatasetDefinitions';
@@ -2210,6 +2226,7 @@ import { BatchUpsertPortfolioTransactionsResponse } from './batchUpsertPortfolio
 import { BatchUpsertPropertyDefinitionPropertiesResponse } from './batchUpsertPropertyDefinitionPropertiesResponse';
 import { BatchUpsertRelationalDatasetsResponse } from './batchUpsertRelationalDatasetsResponse';
 import { BatchUpsertTransactionSettlementInstructionResponse } from './batchUpsertTransactionSettlementInstructionResponse';
+import { BatchUpsertWithholdingTaxClaimDeadlinesResponse } from './batchUpsertWithholdingTaxClaimDeadlinesResponse';
 import { BatchUpsertWithholdingTaxDeMinimisCutOffsResponse } from './batchUpsertWithholdingTaxDeMinimisCutOffsResponse';
 import { BatchUpsertWithholdingTaxRatesResponse } from './batchUpsertWithholdingTaxRatesResponse';
 import { Block } from './block';
@@ -2347,6 +2364,8 @@ import { CashFlowValueSetAllOf } from './cashFlowValueSetAllOf';
 import { CashLadderRecord } from './cashLadderRecord';
 import { CashOfferConstituent } from './cashOfferConstituent';
 import { CashOfferElection } from './cashOfferElection';
+import { CashOnAccountEvent } from './cashOnAccountEvent';
+import { CashOnAccountEventAllOf } from './cashOnAccountEventAllOf';
 import { CashPerpetual } from './cashPerpetual';
 import { CashPerpetualAllOf } from './cashPerpetualAllOf';
 import { CategorySettlementStatus } from './categorySettlementStatus';
@@ -2509,6 +2528,7 @@ import { CreateTransactionFeeTypeRequest } from './createTransactionFeeTypeReque
 import { CreateTransactionPortfolioRequest } from './createTransactionPortfolioRequest';
 import { CreateUnitDefinition } from './createUnitDefinition';
 import { CreateValuationPointRequest } from './createValuationPointRequest';
+import { CreateWithholdingTaxClaimDeadlineDatasetRequest } from './createWithholdingTaxClaimDeadlineDatasetRequest';
 import { CreateWithholdingTaxDataset } from './createWithholdingTaxDataset';
 import { CreateWithholdingTaxDatasetDefinitionsRequest } from './createWithholdingTaxDatasetDefinitionsRequest';
 import { CreateWithholdingTaxDeMinimisCutOffDatasetRequest } from './createWithholdingTaxDeMinimisCutOffDatasetRequest';
@@ -2580,6 +2600,7 @@ import { DeleteInstrumentResponse } from './deleteInstrumentResponse';
 import { DeleteInstrumentsResponse } from './deleteInstrumentsResponse';
 import { DeleteRelationalDataPointRequest } from './deleteRelationalDataPointRequest';
 import { DeleteRelationshipRequest } from './deleteRelationshipRequest';
+import { DeleteWithholdingTaxClaimDeadlineRequest } from './deleteWithholdingTaxClaimDeadlineRequest';
 import { DeleteWithholdingTaxDeMinimisCutOffRequest } from './deleteWithholdingTaxDeMinimisCutOffRequest';
 import { DeleteWithholdingTaxRateRequest } from './deleteWithholdingTaxRateRequest';
 import { DeletedEntityResponse } from './deletedEntityResponse';
@@ -2765,6 +2786,8 @@ import { ForwardRateAgreement } from './forwardRateAgreement';
 import { ForwardRateAgreementAllOf } from './forwardRateAgreementAllOf';
 import { FractionalUnitsTrueUpConfiguration } from './fractionalUnitsTrueUpConfiguration';
 import { FromRecipe } from './fromRecipe';
+import { FullCallEvent } from './fullCallEvent';
+import { FullCallEventAllOf } from './fullCallEventAllOf';
 import { Fund } from './fund';
 import { FundA2BDataRecord } from './fundA2BDataRecord';
 import { FundA2BMovementRecord } from './fundA2BMovementRecord';
@@ -3138,6 +3161,7 @@ import { OptionExercisePhysicalEventAllOf } from './optionExercisePhysicalEventA
 import { OptionalitySchedule } from './optionalitySchedule';
 import { OptionalityScheduleAllOf } from './optionalityScheduleAllOf';
 import { Order } from './order';
+import { OrderBreachHistory } from './orderBreachHistory';
 import { OrderBySpec } from './orderBySpec';
 import { OrderFlowConfiguration } from './orderFlowConfiguration';
 import { OrderGraphBlock } from './orderGraphBlock';
@@ -3164,6 +3188,7 @@ import { OrderInstruction } from './orderInstruction';
 import { OrderInstructionRequest } from './orderInstructionRequest';
 import { OrderInstructionSetRequest } from './orderInstructionSetRequest';
 import { OrderRequest } from './orderRequest';
+import { OrderRuleBreach } from './orderRuleBreach';
 import { OrderSetRequest } from './orderSetRequest';
 import { OrderUpdateRequest } from './orderUpdateRequest';
 import { OtcConfirmation } from './otcConfirmation';
@@ -3222,6 +3247,7 @@ import { PagedResourceListOfInstrumentEventInstruction } from './pagedResourceLi
 import { PagedResourceListOfItemAndWorkspace } from './pagedResourceListOfItemAndWorkspace';
 import { PagedResourceListOfLegalEntity } from './pagedResourceListOfLegalEntity';
 import { PagedResourceListOfOrder } from './pagedResourceListOfOrder';
+import { PagedResourceListOfOrderBreachHistory } from './pagedResourceListOfOrderBreachHistory';
 import { PagedResourceListOfOrderGraphBlock } from './pagedResourceListOfOrderGraphBlock';
 import { PagedResourceListOfOrderGraphPlacement } from './pagedResourceListOfOrderGraphPlacement';
 import { PagedResourceListOfOrderInstruction } from './pagedResourceListOfOrderInstruction';
@@ -3257,6 +3283,8 @@ import { PagedResourceListOfWorkspace } from './pagedResourceListOfWorkspace';
 import { PagedResourceListOfWorkspaceItem } from './pagedResourceListOfWorkspaceItem';
 import { PariPassuEvent } from './pariPassuEvent';
 import { PariPassuEventAllOf } from './pariPassuEventAllOf';
+import { PartialCallEvent } from './partialCallEvent';
+import { PartialCallEventAllOf } from './partialCallEventAllOf';
 import { PartialClosureConstituent } from './partialClosureConstituent';
 import { PartialDefeasanceEvent } from './partialDefeasanceEvent';
 import { PartialDefeasanceEventAllOf } from './partialDefeasanceEventAllOf';
@@ -3658,6 +3686,8 @@ import { SeriesDefinition } from './seriesDefinition';
 import { SeriesDefinitionRequest } from './seriesDefinitionRequest';
 import { SeriesIdentifierField } from './seriesIdentifierField';
 import { ServiceApiEndpoints } from './serviceApiEndpoints';
+import { SetExternalDealingEstimatesCompletenessRequest } from './setExternalDealingEstimatesCompletenessRequest';
+import { SetExternalDealingEstimatesCompletenessResponse } from './setExternalDealingEstimatesCompletenessResponse';
 import { SetLegalEntityIdentifiersRequest } from './setLegalEntityIdentifiersRequest';
 import { SetLegalEntityPropertiesRequest } from './setLegalEntityPropertiesRequest';
 import { SetPersonIdentifiersRequest } from './setPersonIdentifiersRequest';
@@ -3958,6 +3988,7 @@ import { UpsertTransactionPropertiesResponse } from './upsertTransactionProperti
 import { UpsertTranslationScriptRequest } from './upsertTranslationScriptRequest';
 import { UpsertValuationPointRequest } from './upsertValuationPointRequest';
 import { UpsertVirtualTransactionOverrideResponse } from './upsertVirtualTransactionOverrideResponse';
+import { UpsertWithholdingTaxClaimDeadlineRequest } from './upsertWithholdingTaxClaimDeadlineRequest';
 import { UpsertWithholdingTaxConfigurationRequest } from './upsertWithholdingTaxConfigurationRequest';
 import { UpsertWithholdingTaxDeMinimisCutOffRequest } from './upsertWithholdingTaxDeMinimisCutOffRequest';
 import { UpsertWithholdingTaxRateRequest } from './upsertWithholdingTaxRateRequest';
@@ -4023,6 +4054,7 @@ import { WholeLoanFacilityAllOf } from './wholeLoanFacilityAllOf';
 import { WhtParameters } from './whtParameters';
 import { WithholdingTaxAlternativeMatch } from './withholdingTaxAlternativeMatch';
 import { WithholdingTaxClaim } from './withholdingTaxClaim';
+import { WithholdingTaxClaimDeadline } from './withholdingTaxClaimDeadline';
 import { WithholdingTaxConfiguration } from './withholdingTaxConfiguration';
 import { WithholdingTaxDataset } from './withholdingTaxDataset';
 import { WithholdingTaxDatasetDefinitions } from './withholdingTaxDatasetDefinitions';
@@ -4170,6 +4202,8 @@ let enumsMap: {[index: string]: any} = {
         "CashFlowValueAllOf.ResultValueTypeEnum": CashFlowValueAllOf.ResultValueTypeEnum,
         "CashFlowValueSet.ResultValueTypeEnum": CashFlowValueSet.ResultValueTypeEnum,
         "CashFlowValueSetAllOf.ResultValueTypeEnum": CashFlowValueSetAllOf.ResultValueTypeEnum,
+        "CashOnAccountEvent.InstrumentEventTypeEnum": CashOnAccountEvent.InstrumentEventTypeEnum,
+        "CashOnAccountEventAllOf.InstrumentEventTypeEnum": CashOnAccountEventAllOf.InstrumentEventTypeEnum,
         "CashPerpetual.InstrumentTypeEnum": CashPerpetual.InstrumentTypeEnum,
         "CashPerpetualAllOf.InstrumentTypeEnum": CashPerpetualAllOf.InstrumentTypeEnum,
         "CdsCreditEvent.InstrumentEventTypeEnum": CdsCreditEvent.InstrumentEventTypeEnum,
@@ -4339,8 +4373,10 @@ let enumsMap: {[index: string]: any} = {
         "FilterStep.ComplianceStepTypeEnum": FilterStep.ComplianceStepTypeEnum,
         "FilterStepRequest.ComplianceStepTypeRequestEnum": FilterStepRequest.ComplianceStepTypeRequestEnum,
         "FilteredFundIdList.NavTypeSelectionEnum": FilteredFundIdList.NavTypeSelectionEnum,
+        "FilteredFundIdList.NavTypeFallbackEnum": FilteredFundIdList.NavTypeFallbackEnum,
         "FilteredFundIdList.ReferenceListTypeEnum": FilteredFundIdList.ReferenceListTypeEnum,
         "FilteredFundIdListAllOf.NavTypeSelectionEnum": FilteredFundIdListAllOf.NavTypeSelectionEnum,
+        "FilteredFundIdListAllOf.NavTypeFallbackEnum": FilteredFundIdListAllOf.NavTypeFallbackEnum,
         "FilteredFundIdListAllOf.ReferenceListTypeEnum": FilteredFundIdListAllOf.ReferenceListTypeEnum,
         "FilteredPortfolioIdList.ReferenceListTypeEnum": FilteredPortfolioIdList.ReferenceListTypeEnum,
         "FilteredPortfolioIdListAllOf.ReferenceListTypeEnum": FilteredPortfolioIdListAllOf.ReferenceListTypeEnum,
@@ -4374,6 +4410,8 @@ let enumsMap: {[index: string]: any} = {
         "FloatingLegAllOf.InstrumentTypeEnum": FloatingLegAllOf.InstrumentTypeEnum,
         "ForwardRateAgreement.InstrumentTypeEnum": ForwardRateAgreement.InstrumentTypeEnum,
         "ForwardRateAgreementAllOf.InstrumentTypeEnum": ForwardRateAgreementAllOf.InstrumentTypeEnum,
+        "FullCallEvent.InstrumentEventTypeEnum": FullCallEvent.InstrumentEventTypeEnum,
+        "FullCallEventAllOf.InstrumentEventTypeEnum": FullCallEventAllOf.InstrumentEventTypeEnum,
         "FundBookmark.EntryTypeEnum": FundBookmark.EntryTypeEnum,
         "FundBookmark.FundCalendarEntriesTypeEnum": FundBookmark.FundCalendarEntriesTypeEnum,
         "FundBookmarkAllOf.EntryTypeEnum": FundBookmarkAllOf.EntryTypeEnum,
@@ -4386,7 +4424,9 @@ let enumsMap: {[index: string]: any} = {
         "FundEstimateValuationPoint.FundCalendarEntriesTypeEnum": FundEstimateValuationPoint.FundCalendarEntriesTypeEnum,
         "FundEstimateValuationPointAllOf.EntryTypeEnum": FundEstimateValuationPointAllOf.EntryTypeEnum,
         "FundEstimateValuationPointAllOf.FundCalendarEntriesTypeEnum": FundEstimateValuationPointAllOf.FundCalendarEntriesTypeEnum,
+        "FundIdList.NavTypeFallbackEnum": FundIdList.NavTypeFallbackEnum,
         "FundIdList.ReferenceListTypeEnum": FundIdList.ReferenceListTypeEnum,
+        "FundIdListAllOf.NavTypeFallbackEnum": FundIdListAllOf.NavTypeFallbackEnum,
         "FundIdListAllOf.ReferenceListTypeEnum": FundIdListAllOf.ReferenceListTypeEnum,
         "FundShareClass.InstrumentTypeEnum": FundShareClass.InstrumentTypeEnum,
         "FundShareClassAllOf.InstrumentTypeEnum": FundShareClassAllOf.InstrumentTypeEnum,
@@ -4593,6 +4633,8 @@ let enumsMap: {[index: string]: any} = {
         "OutputTransaction.TransactionStatusEnum": OutputTransaction.TransactionStatusEnum,
         "PariPassuEvent.InstrumentEventTypeEnum": PariPassuEvent.InstrumentEventTypeEnum,
         "PariPassuEventAllOf.InstrumentEventTypeEnum": PariPassuEventAllOf.InstrumentEventTypeEnum,
+        "PartialCallEvent.InstrumentEventTypeEnum": PartialCallEvent.InstrumentEventTypeEnum,
+        "PartialCallEventAllOf.InstrumentEventTypeEnum": PartialCallEventAllOf.InstrumentEventTypeEnum,
         "PartialDefeasanceEvent.InstrumentEventTypeEnum": PartialDefeasanceEvent.InstrumentEventTypeEnum,
         "PartialDefeasanceEventAllOf.InstrumentEventTypeEnum": PartialDefeasanceEventAllOf.InstrumentEventTypeEnum,
         "PartialRedemptionWithoutReductionOfNominalValueEvent.InstrumentEventTypeEnum": PartialRedemptionWithoutReductionOfNominalValueEvent.InstrumentEventTypeEnum,
@@ -5006,6 +5048,7 @@ let typeMap: {[index: string]: any} = {
     "BatchUpsertPropertyDefinitionPropertiesResponse": BatchUpsertPropertyDefinitionPropertiesResponse,
     "BatchUpsertRelationalDatasetsResponse": BatchUpsertRelationalDatasetsResponse,
     "BatchUpsertTransactionSettlementInstructionResponse": BatchUpsertTransactionSettlementInstructionResponse,
+    "BatchUpsertWithholdingTaxClaimDeadlinesResponse": BatchUpsertWithholdingTaxClaimDeadlinesResponse,
     "BatchUpsertWithholdingTaxDeMinimisCutOffsResponse": BatchUpsertWithholdingTaxDeMinimisCutOffsResponse,
     "BatchUpsertWithholdingTaxRatesResponse": BatchUpsertWithholdingTaxRatesResponse,
     "Block": Block,
@@ -5143,6 +5186,8 @@ let typeMap: {[index: string]: any} = {
     "CashLadderRecord": CashLadderRecord,
     "CashOfferConstituent": CashOfferConstituent,
     "CashOfferElection": CashOfferElection,
+    "CashOnAccountEvent": CashOnAccountEvent,
+    "CashOnAccountEventAllOf": CashOnAccountEventAllOf,
     "CashPerpetual": CashPerpetual,
     "CashPerpetualAllOf": CashPerpetualAllOf,
     "CategorySettlementStatus": CategorySettlementStatus,
@@ -5305,6 +5350,7 @@ let typeMap: {[index: string]: any} = {
     "CreateTransactionPortfolioRequest": CreateTransactionPortfolioRequest,
     "CreateUnitDefinition": CreateUnitDefinition,
     "CreateValuationPointRequest": CreateValuationPointRequest,
+    "CreateWithholdingTaxClaimDeadlineDatasetRequest": CreateWithholdingTaxClaimDeadlineDatasetRequest,
     "CreateWithholdingTaxDataset": CreateWithholdingTaxDataset,
     "CreateWithholdingTaxDatasetDefinitionsRequest": CreateWithholdingTaxDatasetDefinitionsRequest,
     "CreateWithholdingTaxDeMinimisCutOffDatasetRequest": CreateWithholdingTaxDeMinimisCutOffDatasetRequest,
@@ -5375,6 +5421,7 @@ let typeMap: {[index: string]: any} = {
     "DeleteInstrumentsResponse": DeleteInstrumentsResponse,
     "DeleteRelationalDataPointRequest": DeleteRelationalDataPointRequest,
     "DeleteRelationshipRequest": DeleteRelationshipRequest,
+    "DeleteWithholdingTaxClaimDeadlineRequest": DeleteWithholdingTaxClaimDeadlineRequest,
     "DeleteWithholdingTaxDeMinimisCutOffRequest": DeleteWithholdingTaxDeMinimisCutOffRequest,
     "DeleteWithholdingTaxRateRequest": DeleteWithholdingTaxRateRequest,
     "DeletedEntityResponse": DeletedEntityResponse,
@@ -5560,6 +5607,8 @@ let typeMap: {[index: string]: any} = {
     "ForwardRateAgreementAllOf": ForwardRateAgreementAllOf,
     "FractionalUnitsTrueUpConfiguration": FractionalUnitsTrueUpConfiguration,
     "FromRecipe": FromRecipe,
+    "FullCallEvent": FullCallEvent,
+    "FullCallEventAllOf": FullCallEventAllOf,
     "Fund": Fund,
     "FundA2BDataRecord": FundA2BDataRecord,
     "FundA2BMovementRecord": FundA2BMovementRecord,
@@ -5933,6 +5982,7 @@ let typeMap: {[index: string]: any} = {
     "OptionalitySchedule": OptionalitySchedule,
     "OptionalityScheduleAllOf": OptionalityScheduleAllOf,
     "Order": Order,
+    "OrderBreachHistory": OrderBreachHistory,
     "OrderBySpec": OrderBySpec,
     "OrderFlowConfiguration": OrderFlowConfiguration,
     "OrderGraphBlock": OrderGraphBlock,
@@ -5959,6 +6009,7 @@ let typeMap: {[index: string]: any} = {
     "OrderInstructionRequest": OrderInstructionRequest,
     "OrderInstructionSetRequest": OrderInstructionSetRequest,
     "OrderRequest": OrderRequest,
+    "OrderRuleBreach": OrderRuleBreach,
     "OrderSetRequest": OrderSetRequest,
     "OrderUpdateRequest": OrderUpdateRequest,
     "OtcConfirmation": OtcConfirmation,
@@ -6017,6 +6068,7 @@ let typeMap: {[index: string]: any} = {
     "PagedResourceListOfItemAndWorkspace": PagedResourceListOfItemAndWorkspace,
     "PagedResourceListOfLegalEntity": PagedResourceListOfLegalEntity,
     "PagedResourceListOfOrder": PagedResourceListOfOrder,
+    "PagedResourceListOfOrderBreachHistory": PagedResourceListOfOrderBreachHistory,
     "PagedResourceListOfOrderGraphBlock": PagedResourceListOfOrderGraphBlock,
     "PagedResourceListOfOrderGraphPlacement": PagedResourceListOfOrderGraphPlacement,
     "PagedResourceListOfOrderInstruction": PagedResourceListOfOrderInstruction,
@@ -6052,6 +6104,8 @@ let typeMap: {[index: string]: any} = {
     "PagedResourceListOfWorkspaceItem": PagedResourceListOfWorkspaceItem,
     "PariPassuEvent": PariPassuEvent,
     "PariPassuEventAllOf": PariPassuEventAllOf,
+    "PartialCallEvent": PartialCallEvent,
+    "PartialCallEventAllOf": PartialCallEventAllOf,
     "PartialClosureConstituent": PartialClosureConstituent,
     "PartialDefeasanceEvent": PartialDefeasanceEvent,
     "PartialDefeasanceEventAllOf": PartialDefeasanceEventAllOf,
@@ -6453,6 +6507,8 @@ let typeMap: {[index: string]: any} = {
     "SeriesDefinitionRequest": SeriesDefinitionRequest,
     "SeriesIdentifierField": SeriesIdentifierField,
     "ServiceApiEndpoints": ServiceApiEndpoints,
+    "SetExternalDealingEstimatesCompletenessRequest": SetExternalDealingEstimatesCompletenessRequest,
+    "SetExternalDealingEstimatesCompletenessResponse": SetExternalDealingEstimatesCompletenessResponse,
     "SetLegalEntityIdentifiersRequest": SetLegalEntityIdentifiersRequest,
     "SetLegalEntityPropertiesRequest": SetLegalEntityPropertiesRequest,
     "SetPersonIdentifiersRequest": SetPersonIdentifiersRequest,
@@ -6753,6 +6809,7 @@ let typeMap: {[index: string]: any} = {
     "UpsertTranslationScriptRequest": UpsertTranslationScriptRequest,
     "UpsertValuationPointRequest": UpsertValuationPointRequest,
     "UpsertVirtualTransactionOverrideResponse": UpsertVirtualTransactionOverrideResponse,
+    "UpsertWithholdingTaxClaimDeadlineRequest": UpsertWithholdingTaxClaimDeadlineRequest,
     "UpsertWithholdingTaxConfigurationRequest": UpsertWithholdingTaxConfigurationRequest,
     "UpsertWithholdingTaxDeMinimisCutOffRequest": UpsertWithholdingTaxDeMinimisCutOffRequest,
     "UpsertWithholdingTaxRateRequest": UpsertWithholdingTaxRateRequest,
@@ -6817,6 +6874,7 @@ let typeMap: {[index: string]: any} = {
     "WhtParameters": WhtParameters,
     "WithholdingTaxAlternativeMatch": WithholdingTaxAlternativeMatch,
     "WithholdingTaxClaim": WithholdingTaxClaim,
+    "WithholdingTaxClaimDeadline": WithholdingTaxClaimDeadline,
     "WithholdingTaxConfiguration": WithholdingTaxConfiguration,
     "WithholdingTaxDataset": WithholdingTaxDataset,
     "WithholdingTaxDatasetDefinitions": WithholdingTaxDatasetDefinitions,
