@@ -154,6 +154,7 @@ export * from './appendFxForwardTenorPipsCurveDataAllOf';
 export * from './appendMarketData';
 export * from './applicableEntity';
 export * from './applicableEntityTypes';
+export * from './applicableHoldingEntitlement';
 export * from './applicableInstrumentEvent';
 export * from './appliedScenarioShift';
 export * from './apportionmentBreakdown';
@@ -914,6 +915,8 @@ export * from './inflationLinkedBond';
 export * from './inflationLinkedBondAllOf';
 export * from './inflationSwap';
 export * from './inflationSwapAllOf';
+export * from './informationNoticeEvent';
+export * from './informationNoticeEventAllOf';
 export * from './informationalErrorEvent';
 export * from './informationalErrorEventAllOf';
 export * from './informationalEvent';
@@ -1292,6 +1295,7 @@ export * from './pikBondPrincipalEventAllOf';
 export * from './pikElection';
 export * from './placeBlocksRequest';
 export * from './placement';
+export * from './placementAllocationsToSave';
 export * from './placementRequest';
 export * from './placementSetRequest';
 export * from './placementUpdateRequest';
@@ -1347,6 +1351,7 @@ export * from './preferredShareAllOf';
 export * from './preferredShareAllOfIdentifiers';
 export * from './premium';
 export * from './presentationConfiguration';
+export * from './previewAllocationsRequest';
 export * from './previewBlocksRequest';
 export * from './previousFundCalendarEntry';
 export * from './previousFundValuationPointData';
@@ -1393,6 +1398,7 @@ export * from './qualifyingInvestmentsCrossing';
 export * from './qualifyingInvestmentsHistory';
 export * from './qualifyingInvestmentsObservation';
 export * from './quantityInstructed';
+export * from './queryApplicableHoldingEntitlementsRequest';
 export * from './queryApplicableInstrumentEventsRequest';
 export * from './queryBucketCashFlowDrillDownRequest';
 export * from './queryBucketedCashFlowsRequest';
@@ -1495,6 +1501,7 @@ export * from './resourceListOfAggregationQuery';
 export * from './resourceListOfAllocation';
 export * from './resourceListOfAllocationEventNotice';
 export * from './resourceListOfAllocationPaymentHold';
+export * from './resourceListOfApplicableHoldingEntitlement';
 export * from './resourceListOfApplicableInstrumentEvent';
 export * from './resourceListOfBlock';
 export * from './resourceListOfBlockAndOrders';
@@ -1610,6 +1617,7 @@ export * from './roundingConfiguration';
 export * from './roundingConfigurationComponent';
 export * from './roundingConvention';
 export * from './rulesInterval';
+export * from './saveAllocationsRequest';
 export * from './scenarioDefinition';
 export * from './scenarioDiagnostics';
 export * from './scenarioPreviewAppliedShift';
@@ -1650,6 +1658,7 @@ export * from './settlementActivity';
 export * from './settlementActivityQuery';
 export * from './settlementConfigurationCategory';
 export * from './settlementConfigurationMethodOverride';
+export * from './settlementConfigurationTolerance';
 export * from './settlementCycle';
 export * from './settlementFx';
 export * from './settlementInLieu';
@@ -2201,6 +2210,7 @@ import { AppendFxForwardTenorPipsCurveDataAllOf } from './appendFxForwardTenorPi
 import { AppendMarketData } from './appendMarketData';
 import { ApplicableEntity } from './applicableEntity';
 import { ApplicableEntityTypes } from './applicableEntityTypes';
+import { ApplicableHoldingEntitlement } from './applicableHoldingEntitlement';
 import { ApplicableInstrumentEvent } from './applicableInstrumentEvent';
 import { AppliedScenarioShift } from './appliedScenarioShift';
 import { ApportionmentBreakdown } from './apportionmentBreakdown';
@@ -2961,6 +2971,8 @@ import { InflationLinkedBond } from './inflationLinkedBond';
 import { InflationLinkedBondAllOf } from './inflationLinkedBondAllOf';
 import { InflationSwap } from './inflationSwap';
 import { InflationSwapAllOf } from './inflationSwapAllOf';
+import { InformationNoticeEvent } from './informationNoticeEvent';
+import { InformationNoticeEventAllOf } from './informationNoticeEventAllOf';
 import { InformationalErrorEvent } from './informationalErrorEvent';
 import { InformationalErrorEventAllOf } from './informationalErrorEventAllOf';
 import { InformationalEvent } from './informationalEvent';
@@ -3339,6 +3351,7 @@ import { PikBondPrincipalEventAllOf } from './pikBondPrincipalEventAllOf';
 import { PikElection } from './pikElection';
 import { PlaceBlocksRequest } from './placeBlocksRequest';
 import { Placement } from './placement';
+import { PlacementAllocationsToSave } from './placementAllocationsToSave';
 import { PlacementRequest } from './placementRequest';
 import { PlacementSetRequest } from './placementSetRequest';
 import { PlacementUpdateRequest } from './placementUpdateRequest';
@@ -3394,6 +3407,7 @@ import { PreferredShareAllOf } from './preferredShareAllOf';
 import { PreferredShareAllOfIdentifiers } from './preferredShareAllOfIdentifiers';
 import { Premium } from './premium';
 import { PresentationConfiguration } from './presentationConfiguration';
+import { PreviewAllocationsRequest } from './previewAllocationsRequest';
 import { PreviewBlocksRequest } from './previewBlocksRequest';
 import { PreviousFundCalendarEntry } from './previousFundCalendarEntry';
 import { PreviousFundValuationPointData } from './previousFundValuationPointData';
@@ -3440,6 +3454,7 @@ import { QualifyingInvestmentsCrossing } from './qualifyingInvestmentsCrossing';
 import { QualifyingInvestmentsHistory } from './qualifyingInvestmentsHistory';
 import { QualifyingInvestmentsObservation } from './qualifyingInvestmentsObservation';
 import { QuantityInstructed } from './quantityInstructed';
+import { QueryApplicableHoldingEntitlementsRequest } from './queryApplicableHoldingEntitlementsRequest';
 import { QueryApplicableInstrumentEventsRequest } from './queryApplicableInstrumentEventsRequest';
 import { QueryBucketCashFlowDrillDownRequest } from './queryBucketCashFlowDrillDownRequest';
 import { QueryBucketedCashFlowsRequest } from './queryBucketedCashFlowsRequest';
@@ -3542,6 +3557,7 @@ import { ResourceListOfAggregationQuery } from './resourceListOfAggregationQuery
 import { ResourceListOfAllocation } from './resourceListOfAllocation';
 import { ResourceListOfAllocationEventNotice } from './resourceListOfAllocationEventNotice';
 import { ResourceListOfAllocationPaymentHold } from './resourceListOfAllocationPaymentHold';
+import { ResourceListOfApplicableHoldingEntitlement } from './resourceListOfApplicableHoldingEntitlement';
 import { ResourceListOfApplicableInstrumentEvent } from './resourceListOfApplicableInstrumentEvent';
 import { ResourceListOfBlock } from './resourceListOfBlock';
 import { ResourceListOfBlockAndOrders } from './resourceListOfBlockAndOrders';
@@ -3657,6 +3673,7 @@ import { RoundingConfiguration } from './roundingConfiguration';
 import { RoundingConfigurationComponent } from './roundingConfigurationComponent';
 import { RoundingConvention } from './roundingConvention';
 import { RulesInterval } from './rulesInterval';
+import { SaveAllocationsRequest } from './saveAllocationsRequest';
 import { ScenarioDefinition } from './scenarioDefinition';
 import { ScenarioDiagnostics } from './scenarioDiagnostics';
 import { ScenarioPreviewAppliedShift } from './scenarioPreviewAppliedShift';
@@ -3697,6 +3714,7 @@ import { SettlementActivity } from './settlementActivity';
 import { SettlementActivityQuery } from './settlementActivityQuery';
 import { SettlementConfigurationCategory } from './settlementConfigurationCategory';
 import { SettlementConfigurationMethodOverride } from './settlementConfigurationMethodOverride';
+import { SettlementConfigurationTolerance } from './settlementConfigurationTolerance';
 import { SettlementCycle } from './settlementCycle';
 import { SettlementFx } from './settlementFx';
 import { SettlementInLieu } from './settlementInLieu';
@@ -4524,6 +4542,8 @@ let enumsMap: {[index: string]: any} = {
         "InflationLinkedBondAllOf.InstrumentTypeEnum": InflationLinkedBondAllOf.InstrumentTypeEnum,
         "InflationSwap.InstrumentTypeEnum": InflationSwap.InstrumentTypeEnum,
         "InflationSwapAllOf.InstrumentTypeEnum": InflationSwapAllOf.InstrumentTypeEnum,
+        "InformationNoticeEvent.InstrumentEventTypeEnum": InformationNoticeEvent.InstrumentEventTypeEnum,
+        "InformationNoticeEventAllOf.InstrumentEventTypeEnum": InformationNoticeEventAllOf.InstrumentEventTypeEnum,
         "InformationalErrorEvent.InstrumentEventTypeEnum": InformationalErrorEvent.InstrumentEventTypeEnum,
         "InformationalErrorEventAllOf.InstrumentEventTypeEnum": InformationalErrorEventAllOf.InstrumentEventTypeEnum,
         "InformationalEvent.InstrumentEventTypeEnum": InformationalEvent.InstrumentEventTypeEnum,
@@ -5023,6 +5043,7 @@ let typeMap: {[index: string]: any} = {
     "AppendMarketData": AppendMarketData,
     "ApplicableEntity": ApplicableEntity,
     "ApplicableEntityTypes": ApplicableEntityTypes,
+    "ApplicableHoldingEntitlement": ApplicableHoldingEntitlement,
     "ApplicableInstrumentEvent": ApplicableInstrumentEvent,
     "AppliedScenarioShift": AppliedScenarioShift,
     "ApportionmentBreakdown": ApportionmentBreakdown,
@@ -5782,6 +5803,8 @@ let typeMap: {[index: string]: any} = {
     "InflationLinkedBondAllOf": InflationLinkedBondAllOf,
     "InflationSwap": InflationSwap,
     "InflationSwapAllOf": InflationSwapAllOf,
+    "InformationNoticeEvent": InformationNoticeEvent,
+    "InformationNoticeEventAllOf": InformationNoticeEventAllOf,
     "InformationalErrorEvent": InformationalErrorEvent,
     "InformationalErrorEventAllOf": InformationalErrorEventAllOf,
     "InformationalEvent": InformationalEvent,
@@ -6160,6 +6183,7 @@ let typeMap: {[index: string]: any} = {
     "PikElection": PikElection,
     "PlaceBlocksRequest": PlaceBlocksRequest,
     "Placement": Placement,
+    "PlacementAllocationsToSave": PlacementAllocationsToSave,
     "PlacementRequest": PlacementRequest,
     "PlacementSetRequest": PlacementSetRequest,
     "PlacementUpdateRequest": PlacementUpdateRequest,
@@ -6215,6 +6239,7 @@ let typeMap: {[index: string]: any} = {
     "PreferredShareAllOfIdentifiers": PreferredShareAllOfIdentifiers,
     "Premium": Premium,
     "PresentationConfiguration": PresentationConfiguration,
+    "PreviewAllocationsRequest": PreviewAllocationsRequest,
     "PreviewBlocksRequest": PreviewBlocksRequest,
     "PreviousFundCalendarEntry": PreviousFundCalendarEntry,
     "PreviousFundValuationPointData": PreviousFundValuationPointData,
@@ -6261,6 +6286,7 @@ let typeMap: {[index: string]: any} = {
     "QualifyingInvestmentsHistory": QualifyingInvestmentsHistory,
     "QualifyingInvestmentsObservation": QualifyingInvestmentsObservation,
     "QuantityInstructed": QuantityInstructed,
+    "QueryApplicableHoldingEntitlementsRequest": QueryApplicableHoldingEntitlementsRequest,
     "QueryApplicableInstrumentEventsRequest": QueryApplicableInstrumentEventsRequest,
     "QueryBucketCashFlowDrillDownRequest": QueryBucketCashFlowDrillDownRequest,
     "QueryBucketedCashFlowsRequest": QueryBucketedCashFlowsRequest,
@@ -6363,6 +6389,7 @@ let typeMap: {[index: string]: any} = {
     "ResourceListOfAllocation": ResourceListOfAllocation,
     "ResourceListOfAllocationEventNotice": ResourceListOfAllocationEventNotice,
     "ResourceListOfAllocationPaymentHold": ResourceListOfAllocationPaymentHold,
+    "ResourceListOfApplicableHoldingEntitlement": ResourceListOfApplicableHoldingEntitlement,
     "ResourceListOfApplicableInstrumentEvent": ResourceListOfApplicableInstrumentEvent,
     "ResourceListOfBlock": ResourceListOfBlock,
     "ResourceListOfBlockAndOrders": ResourceListOfBlockAndOrders,
@@ -6478,6 +6505,7 @@ let typeMap: {[index: string]: any} = {
     "RoundingConfigurationComponent": RoundingConfigurationComponent,
     "RoundingConvention": RoundingConvention,
     "RulesInterval": RulesInterval,
+    "SaveAllocationsRequest": SaveAllocationsRequest,
     "ScenarioDefinition": ScenarioDefinition,
     "ScenarioDiagnostics": ScenarioDiagnostics,
     "ScenarioPreviewAppliedShift": ScenarioPreviewAppliedShift,
@@ -6518,6 +6546,7 @@ let typeMap: {[index: string]: any} = {
     "SettlementActivityQuery": SettlementActivityQuery,
     "SettlementConfigurationCategory": SettlementConfigurationCategory,
     "SettlementConfigurationMethodOverride": SettlementConfigurationMethodOverride,
+    "SettlementConfigurationTolerance": SettlementConfigurationTolerance,
     "SettlementCycle": SettlementCycle,
     "SettlementFx": SettlementFx,
     "SettlementInLieu": SettlementInLieu,
