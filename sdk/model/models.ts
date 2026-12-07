@@ -30,6 +30,9 @@ export * from './actionId';
 export * from './addBusinessDaysToDateRequest';
 export * from './addBusinessDaysToDateResponse';
 export * from './additionalPayment';
+export * from './additionalRecipeFailure';
+export * from './additionalRecipeReference';
+export * from './additionalRecipeResultOfListAggregationBlock';
 export * from './addressDefinition';
 export * from './addressKeyComplianceParameter';
 export * from './addressKeyComplianceParameterAllOf';
@@ -1000,6 +1003,7 @@ export * from './lineageMember';
 export * from './link';
 export * from './liquidationPaymentEvent';
 export * from './liquidationPaymentEventAllOf';
+export * from './listAggregationBlock';
 export * from './listAggregationReconciliation';
 export * from './listAggregationResponse';
 export * from './listComplexMarketDataWithMetaDataResponse';
@@ -1683,6 +1687,9 @@ export * from './sharesPremiumDividendEventAllOf';
 export * from './sideConfigurationData';
 export * from './sideDefinition';
 export * from './sideDefinitionRequest';
+export * from './sideHoldingNotPriced';
+export * from './sideHoldingReadAtMid';
+export * from './sideMarketDataReadAtMid';
 export * from './sidesDefinitionRequest';
 export * from './simpleCashFlowLoan';
 export * from './simpleCashFlowLoanAllOf';
@@ -2086,6 +2093,9 @@ import { ActionId } from './actionId';
 import { AddBusinessDaysToDateRequest } from './addBusinessDaysToDateRequest';
 import { AddBusinessDaysToDateResponse } from './addBusinessDaysToDateResponse';
 import { AdditionalPayment } from './additionalPayment';
+import { AdditionalRecipeFailure } from './additionalRecipeFailure';
+import { AdditionalRecipeReference } from './additionalRecipeReference';
+import { AdditionalRecipeResultOfListAggregationBlock } from './additionalRecipeResultOfListAggregationBlock';
 import { AddressDefinition } from './addressDefinition';
 import { AddressKeyComplianceParameter } from './addressKeyComplianceParameter';
 import { AddressKeyComplianceParameterAllOf } from './addressKeyComplianceParameterAllOf';
@@ -3056,6 +3066,7 @@ import { LineageMember } from './lineageMember';
 import { Link } from './link';
 import { LiquidationPaymentEvent } from './liquidationPaymentEvent';
 import { LiquidationPaymentEventAllOf } from './liquidationPaymentEventAllOf';
+import { ListAggregationBlock } from './listAggregationBlock';
 import { ListAggregationReconciliation } from './listAggregationReconciliation';
 import { ListAggregationResponse } from './listAggregationResponse';
 import { ListComplexMarketDataWithMetaDataResponse } from './listComplexMarketDataWithMetaDataResponse';
@@ -3739,6 +3750,9 @@ import { SharesPremiumDividendEventAllOf } from './sharesPremiumDividendEventAll
 import { SideConfigurationData } from './sideConfigurationData';
 import { SideDefinition } from './sideDefinition';
 import { SideDefinitionRequest } from './sideDefinitionRequest';
+import { SideHoldingNotPriced } from './sideHoldingNotPriced';
+import { SideHoldingReadAtMid } from './sideHoldingReadAtMid';
+import { SideMarketDataReadAtMid } from './sideMarketDataReadAtMid';
 import { SidesDefinitionRequest } from './sidesDefinitionRequest';
 import { SimpleCashFlowLoan } from './simpleCashFlowLoan';
 import { SimpleCashFlowLoanAllOf } from './simpleCashFlowLoanAllOf';
@@ -4919,6 +4933,9 @@ let typeMap: {[index: string]: any} = {
     "AddBusinessDaysToDateRequest": AddBusinessDaysToDateRequest,
     "AddBusinessDaysToDateResponse": AddBusinessDaysToDateResponse,
     "AdditionalPayment": AdditionalPayment,
+    "AdditionalRecipeFailure": AdditionalRecipeFailure,
+    "AdditionalRecipeReference": AdditionalRecipeReference,
+    "AdditionalRecipeResultOfListAggregationBlock": AdditionalRecipeResultOfListAggregationBlock,
     "AddressDefinition": AddressDefinition,
     "AddressKeyComplianceParameter": AddressKeyComplianceParameter,
     "AddressKeyComplianceParameterAllOf": AddressKeyComplianceParameterAllOf,
@@ -5888,6 +5905,7 @@ let typeMap: {[index: string]: any} = {
     "Link": Link,
     "LiquidationPaymentEvent": LiquidationPaymentEvent,
     "LiquidationPaymentEventAllOf": LiquidationPaymentEventAllOf,
+    "ListAggregationBlock": ListAggregationBlock,
     "ListAggregationReconciliation": ListAggregationReconciliation,
     "ListAggregationResponse": ListAggregationResponse,
     "ListComplexMarketDataWithMetaDataResponse": ListComplexMarketDataWithMetaDataResponse,
@@ -6571,6 +6589,9 @@ let typeMap: {[index: string]: any} = {
     "SideConfigurationData": SideConfigurationData,
     "SideDefinition": SideDefinition,
     "SideDefinitionRequest": SideDefinitionRequest,
+    "SideHoldingNotPriced": SideHoldingNotPriced,
+    "SideHoldingReadAtMid": SideHoldingReadAtMid,
+    "SideMarketDataReadAtMid": SideMarketDataReadAtMid,
     "SidesDefinitionRequest": SidesDefinitionRequest,
     "SimpleCashFlowLoan": SimpleCashFlowLoan,
     "SimpleCashFlowLoanAllOf": SimpleCashFlowLoanAllOf,

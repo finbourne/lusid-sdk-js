@@ -9,7 +9,7 @@
       "url": "https://www.finbourne.com",
       "email": "info@finbourne.com"
     },
-    "version": "2.0.1773",
+    "version": "2.0.1774",
     "x-logo": {
       "url": "https://www.lusid.com/app/assets/logo_white.png",
       "backgroundColor": "#415464"
@@ -76189,7 +76189,7 @@
           "Funds"
         ],
         "summary": "[EARLY ACCESS] GetValuationPointJournalEntryLines: Get the Journal Entry Lines for the given Fund.",
-        "description": "Gets the Journal Entry Lines for the given Valuation Point for a Fund.\r\n            \r\nThe Journal Entry Lines have been generated from transactions, translated via posting rules and used in the valuation point.\r\n            \r\nLines are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio's lines in the order the accounting engine produced them, so the order is stable across pages.",
+        "description": "Gets the Journal Entry Lines for the given Valuation Point for a Fund.\r\n            \r\nThe Journal Entry Lines have been generated from transactions, translated via posting rules and used in the valuation point.\r\n            \r\nUnless sortBy is given, lines are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio's lines in the order the accounting engine produced them, so the order is stable across pages.",
         "operationId": "GetValuationPointJournalEntryLines",
         "parameters": [
           {
@@ -76240,7 +76240,7 @@
           {
             "name": "filter",
             "in": "query",
-            "description": "Expression to filter the result set.",
+            "description": "Expression to filter the result set. The fields returned can be filtered on, named as they are returned,\r\n             for example \"local.amount gt 100\" or \"economicBucket eq 'NA_Cost'\". A level is filtered by its zero-based position, for example\r\n             \"levels[0] eq 'Assets'\" or \"sourceLevels[1] eq 'Account.Code'\", and a property by its key, for example\r\n             \"properties[Transaction/MyScope/MyProperty] eq 'Value'\". For more information about filtering\r\n             results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid.",
             "schema": {
               "maxLength": 16384,
               "minLength": 0,
@@ -76263,7 +76263,7 @@
           {
             "name": "page",
             "in": "query",
-            "description": "The pagination token to use to continue listing Journal Entry Lines from a previous call to GetValuationPointJournalEntryLines.",
+            "description": "The pagination token to use to continue listing Journal Entry Lines from a previous call to GetValuationPointJournalEntryLines.\r\n             The filter, sortBy and asAt must not have changed since the original request.",
             "schema": {
               "maxLength": 500,
               "minLength": 1,
@@ -76305,6 +76305,18 @@
               "pattern": "^[a-zA-Z0-9\\-_]+$",
               "type": "string"
             }
+          },
+          {
+            "name": "sortBy",
+            "in": "query",
+            "description": "A list of at most 2 fields to sort by, each optionally suffixed by \" ASC\" or \" DESC\" (ascending if neither is given)\r\n             and named as in the filter, for example \"local.amount DESC\". Any single-valued field of a Journal Entry Line can be sorted on,\r\n             including local.amount, local.currency, base.amount, units, accountingDate, activityDate, asAtDate, sourceId, sourceType,\r\n             generalLedgerAccountCode, economicBucket, movementName, txnType, holdingType, journalEntryLineType, ledgerColumn, postingRule,\r\n             portfolioId.scope, portfolioId.code, custodianAccountId.scope, custodianAccountId.code, a level by its zero-based position\r\n             (levels[0], sourceLevels[1]), a property (properties[Transaction/MyScope/MyProperty]) and a sub-holding key.\r\n             The sort is applied to the whole result after the filter and before pagination. Text is sorted ignoring case, lines with no value\r\n             for a field are always last, and lines which are equal on every field are returned in the order they would be without a sort.\r\n             A property that is sorted on is returned on the lines, whether or not it is in propertyKeys.\r\n             The request fails if a field is unknown or cannot be sorted on.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "x-nullable": true
           }
         ],
         "requestBody": {
@@ -78117,7 +78129,7 @@
           "Funds"
         ],
         "summary": "[EARLY ACCESS] GetValuationPointTransactions: Get the Transactions for the given Fund.",
-        "description": "Gets the Transactions for the given Valuation Point for a Fund.\r\n            \r\nTransactions are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio's transactions in the order the accounting engine produced them, so the order is stable across pages.",
+        "description": "Gets the Transactions for the given Valuation Point for a Fund.\r\n            \r\nUnless sortBy is given, transactions are returned grouped by portfolio, ordered by portfolio scope and then code (ordinal), with each portfolio's transactions in the order the accounting engine produced them, so the order is stable across pages.",
         "operationId": "GetValuationPointTransactions",
         "parameters": [
           {
@@ -78157,7 +78169,7 @@
           {
             "name": "filter",
             "in": "query",
-            "description": "Expression to filter the result set.",
+            "description": "Expression to filter the result set. The fields returned can be filtered on, named as they are returned, for example\r\n             \"transaction.type eq 'Buy'\" or \"journalEntryAction eq 'Reversal'\". The portfolio is filtered with portfolioId.scope and portfolioId.code,\r\n             the custodian account with transaction.custodianAccount.custodianAccountId.scope and transaction.custodianAccount.custodianAccountId.code,\r\n             an instrument identifier with transaction.instrumentIdentifiers[Instrument/default/Figi] and a property with\r\n             properties[Transaction/MyScope/MyProperty]. Of the version, only transaction.version.effectiveFrom can be filtered on.\r\n             For more information about filtering results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid.",
             "schema": {
               "maxLength": 16384,
               "minLength": 0,
@@ -78180,7 +78192,7 @@
           {
             "name": "page",
             "in": "query",
-            "description": "The pagination token to use to continue listing transactions from a previous call to GetValuationPointTransactions.",
+            "description": "The pagination token to use to continue listing transactions from a previous call to GetValuationPointTransactions.\r\n             The filter, sortBy and asAt must not have changed since the original request.",
             "schema": {
               "maxLength": 500,
               "minLength": 1,
@@ -78257,6 +78269,18 @@
             "description": "Option to specify whether or not to include transactions excluded by the\r\n             NavType's TransactionExclusionFilter, flagged with isExcluded. The reversal of a previously included version of\r\n             a transaction that has since been amended to be excluded is returned regardless of this option.\r\n             Defaults to False if not specified.",
             "schema": {
               "type": "boolean"
+            },
+            "x-nullable": true
+          },
+          {
+            "name": "sortBy",
+            "in": "query",
+            "description": "A list of at most 2 fields to sort by, each optionally suffixed by \" ASC\" or \" DESC\" (ascending if neither is given)\r\n             and named as in the filter, for example \"transaction.transactionDate DESC\". Any single-valued field can be sorted on, including\r\n             accountingDate, journalEntryAction, portfolioId.scope, portfolioId.code, and on the transaction: transactionId, type, description,\r\n             transactionDate, settlementDate, entryDateTime, units, transactionPrice.price, transactionAmount, totalConsideration.amount,\r\n             totalConsideration.currency, transactionCurrency, exchangeRate, instrumentUid, instrumentScope, source, transactionStatus,\r\n             version.effectiveFrom, custodianAccount.custodianAccountId.code, an instrument identifier\r\n             (transaction.instrumentIdentifiers[Instrument/default/Figi]) and a property (properties[Transaction/MyScope/MyProperty]).\r\n             The sort is applied to the whole result after the filter and before pagination. Text is sorted ignoring case, transactions with no\r\n             value for a field are always last, and transactions which are equal on every field are returned in the order they would be without a sort.\r\n             A property that is sorted on is returned on the transactions, whether or not it is in propertyKeys.\r\n             The request fails if a field is unknown or cannot be sorted on.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             },
             "x-nullable": true
           }
@@ -208368,6 +208392,99 @@
         "additionalProperties": false,
         "description": "Record describing additional payment entity."
       },
+      "AdditionalRecipeFailure": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The name of the failure, for example 'MarketResolverFailure'.",
+            "nullable": true
+          },
+          "code": {
+            "type": "integer",
+            "description": "The LUSID error code of the failure.",
+            "format": "int32"
+          },
+          "httpStatus": {
+            "type": "integer",
+            "description": "The HTTP status a separate valuation under this recipe returns for the failure.",
+            "format": "int32"
+          },
+          "title": {
+            "type": "string",
+            "description": "A short description of the failure.",
+            "nullable": true
+          },
+          "detail": {
+            "type": "string",
+            "description": "A longer description of the failure.",
+            "nullable": true
+          },
+          "errorDetails": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "description": "The items of the failure, each with an 'id' and a 'detail'.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Why an additional recipe failed while running, with the values the error response of a separate\r\nvaluation under that recipe carries."
+      },
+      "AdditionalRecipeReference": {
+        "required": [
+          "recipeId"
+        ],
+        "type": "object",
+        "properties": {
+          "recipeId": {
+            "$ref": "#/components/schemas/ResourceId"
+          },
+          "label": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+            "type": "string",
+            "description": "An optional name for the block, unique within the request ignoring case. Starts with a letter and holds\r\nletters, digits, underscores or hyphens. When omitted the block is labelled 'scope/code'.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "A further recipe to value the same request under. Its result is one block of additionalResults."
+      },
+      "AdditionalRecipeResultOfListAggregationBlock": {
+        "required": [
+          "status"
+        ],
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "description": "The label of the requested element, or 'scope/code' of its recipe when none was given.",
+            "nullable": true
+          },
+          "recipeId": {
+            "$ref": "#/components/schemas/ResourceId"
+          },
+          "status": {
+            "minLength": 1,
+            "type": "string",
+            "description": "'Succeeded' when the block holds a result, 'Failed' when the recipe failed while running. Available values: Succeeded, Failed."
+          },
+          "result": {
+            "$ref": "#/components/schemas/ListAggregationBlock"
+          },
+          "failure": {
+            "$ref": "#/components/schemas/AdditionalRecipeFailure"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The outcome of valuing the request under one additional recipe. Blocks are alternatives: join them to the\r\nprimary result by the groupBy key values, never by row position, and never add a metric across blocks."
+      },
       "AddressDefinition": {
         "type": "object",
         "properties": {
@@ -209173,7 +209290,7 @@
             "items": {
               "type": "string"
             },
-            "description": "List of the warnings about the calculation of the aggregated return.",
+            "description": "List of the warnings about the calculation of the aggregated return. A day calculated on a zero or negative base is listed as ZeroOpeningValue or NegativeOpeningValue, followed by the day's date, opening and closing market values, base and return. A row that stands for several days lists the warnings of all of them.",
             "nullable": true
           }
         },
@@ -240242,11 +240359,13 @@
               },
               "minPieceSize": {
                 "type": "number",
+                "description": "The smallest tradable amount, in face for a bond and in units otherwise. It lots the new units entitled, and\r\nwith AcceptedQuantityRounding RoundDown it also lots the units accepted.",
                 "format": "double",
                 "nullable": true
               },
               "minIncrement": {
                 "type": "number",
+                "description": "The tradable step above MinPieceSize, in the same unit. Requires MinPieceSize.",
                 "format": "double",
                 "nullable": true
               },
@@ -240286,6 +240405,11 @@
                 "description": "The fraction of the instructed units that the offeror accepts. Defaults to 1, the whole instruction.\r\nMust be greater than 0 and less than or equal to 1. The event removes the instructed units multiplied by\r\nthis rate from the old instrument; the new units, the cash and the cost follow the accepted units. The\r\nunits not accepted stay on the old instrument at their own cost.",
                 "format": "double",
                 "default": 1
+              },
+              "acceptedQuantityRounding": {
+                "type": "string",
+                "description": "How the accepted quantity is placed on the tradable lot that MinPieceSize and MinIncrement set. RoundDown\r\nrounds the accepted units down to the lot, or to a whole unit when no lot size is given, and below\r\nMinPieceSize accepts nothing; the units not accepted stay on the old instrument at their own cost.\r\nCashInLieu accepts the unrounded quantity, as when the field is omitted. Available values: RoundDown, CashInLieu.",
+                "nullable": true
               },
               "instrumentEventType": {
                 "enum": [
@@ -256652,6 +256776,14 @@
           },
           "scenario": {
             "$ref": "#/components/schemas/ScenarioReference"
+          },
+          "additionalRecipes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdditionalRecipeReference"
+            },
+            "description": "Not supported on inline valuations: a request that holds any additional recipe is rejected.",
+            "nullable": true
           }
         },
         "additionalProperties": false,
@@ -260251,7 +260383,7 @@
           },
           "apportionmentFactor": {
             "type": "number",
-            "description": "The share class apportionment factor (capital ratio).",
+            "description": "The share of the journal entry line attributed to the share class: its capital ratio on a fund level line, its allocation group factor on a group line, or 1 on a line of the share class's own.",
             "format": "double"
           },
           "localValue": {
@@ -260894,6 +261026,70 @@
         ],
         "description": "A liquidation payment event (LIQU)."
       },
+      "ListAggregationBlock": {
+        "type": "object",
+        "properties": {
+          "aggregationEffectiveAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "aggregationAsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "href": {
+            "type": "string",
+            "format": "uri",
+            "nullable": true
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": {}
+            },
+            "nullable": true
+          },
+          "aggregationCurrency": {
+            "type": "string",
+            "nullable": true
+          },
+          "dataSchema": {
+            "$ref": "#/components/schemas/ResultDataSchema"
+          },
+          "aggregationFailures": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AggregationMeasureFailureDetail"
+            },
+            "nullable": true
+          },
+          "recipeId": {
+            "$ref": "#/components/schemas/ResourceId"
+          },
+          "scenarioDiagnostics": {
+            "$ref": "#/components/schemas/ScenarioDiagnostics"
+          },
+          "recipeProvenance": {
+            "$ref": "#/components/schemas/RecipeProvenance"
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Warning"
+            },
+            "nullable": true
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Link"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "ListAggregationReconciliation": {
         "type": "object",
         "properties": {
@@ -260976,6 +261172,14 @@
             "items": {
               "$ref": "#/components/schemas/Link"
             },
+            "nullable": true
+          },
+          "additionalResults": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdditionalRecipeResultOfListAggregationBlock"
+            },
+            "description": "One entry per element of the request's additionalRecipes, in request order. Absent when none was requested.\r\nBlocks are alternatives: join them by the groupBy key values and never by row position.",
             "nullable": true
           }
         },
@@ -263096,7 +263300,7 @@
             "items": {
               "$ref": "#/components/schemas/MarketDataKeyRule"
             },
-            "description": "An optional, separate set of market data key rules for the bid side of a valuation, used when a bid\r\nresult is requested (a Valuation/PV address key with the PricingBasis option set to Bid) or the recipe's\r\npricing basis (MarketOptions.PricingBasis) is Bid. When supplied,\r\ninstrument prices (Price, DirtyPrice and ForwardPrice quotes) are resolved from these rules only, and are\r\nreported as missing if none of them finds the price; rates curves and volatility surfaces are taken from\r\nthese rules where one of them matches, and from the market rules otherwise; FX rates, fixings and resets\r\nalways come from the market rules. Each rule reads the quote field it is written with. When omitted, the\r\nbid side re-targets the instrument price rules in MarketRules onto the bid field, as before.",
+            "description": "An optional, separate set of market data key rules for the bid side of a valuation, used when a bid\r\nresult is requested (a Valuation/PV address key with the PricingBasis option set to Bid) or the recipe's\r\npricing basis (MarketOptions.PricingBasis) is Bid. When supplied,\r\ninstrument prices (Price, DirtyPrice and ForwardPrice quotes) are resolved from these rules only, and are\r\nreported as missing if none of them finds the price; rates curves and volatility surfaces are taken from\r\nthese rules where one of them matches, and from the market rules otherwise; FX rates, fixings and resets\r\nalways come from the market rules. Each rule reads the quote field it is written with. When omitted, the\r\nbid side re-targets the instrument price rules in MarketRules onto the bid field, as before.\r\nA rule whose quote type is Spread derives the price instead of reading it: where such a rule finds a quote for the instrument, the bid price is the mid price less that quote's value, taken as a fraction of the mid price (0.005 is 0.5%), and the offer price is the mid price plus it. The quote is the half spread, the distance from mid to one side, and not the whole spread from bid to offer. It is found through the rule's quote interval as any other quote is, so a spread loaded once is used on later days for as long as the interval reaches back to it.",
             "nullable": true
           },
           "offerMarketRules": {
@@ -263105,6 +263309,53 @@
               "$ref": "#/components/schemas/MarketDataKeyRule"
             },
             "description": "An optional, separate set of market data key rules for the offer (ask) side of a valuation, used when an\r\nask result is requested (a Valuation/PV address key with the PricingBasis option set to Ask) or the recipe's\r\npricing basis (MarketOptions.PricingBasis) is Ask. Resolved in the\r\nsame way as BidMarketRules. When omitted, the offer side re-targets the instrument price rules in\r\nMarketRules onto the ask field, as before.",
+            "nullable": true
+          },
+          "bidMissingPricePolicy": {
+            "type": "string",
+            "description": "What the bid side does with an instrument price that none of the BidMarketRules finds. Fail (the default): the bid side has no price for that instrument, and so no bid value for the holding. UseMid: the bid side takes the instrument's mid price from the same valuation; a fund's valuation point then lists each holding priced this way on its pricing methodology audit. A mid rule written in BidMarketRules itself still applies first. Only instrument prices are affected: curves and volatility surfaces already fall back to the market rules. Available values: Fail, UseMid.",
+            "nullable": true
+          },
+          "offerMissingPricePolicy": {
+            "type": "string",
+            "description": "What the offer (ask) side does with an instrument price that none of the OfferMarketRules finds. Fail (the default) or UseMid, as for BidMissingPricePolicy. Available values: Fail, UseMid.",
+            "nullable": true
+          },
+          "shortPositionSidePolicy": {
+            "type": "string",
+            "description": "How a fund's bid and offer prices treat a short instrument position. SuppressSides (the default): no bid or offer price is published while the fund holds a short instrument position. OppositeSide: each short takes the side of the trade that would close or grow it, so the bid (exit) side values a short at its ask value and charges it the buy notional dealing cost, and the offer (entry) side values it at its bid value and charges it the sell notional dealing cost. Long positions, cash and pending settlements are unaffected, and so is the swing direction, which follows the net capital flow. The policy also applies to a valuation struck on one side of the quote (a recipe or fund NAV type whose pricing basis is Bid or Ask): under SuppressSides such a strike is refused while the fund holds a short instrument position, and under OppositeSide each short is priced at the other side, ask on a bid strike and bid on an ask strike. Only the price moves, so the short's market value and unrealised gain follow it, while its accrued interest and FX rates are unchanged. A bid or offer specific rule filtered to short positions can still be written by hand to change the field a short's side price is read from, but it does not replace this policy: under SuppressSides no bid or offer price is published while the fund holds a short, whatever the rules read. Available values: SuppressSides, OppositeSide.",
+            "nullable": true
+          },
+          "bidGroupedMarketRules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GroupOfMarketDataKeyRules"
+            },
+            "description": "Groups of market data key rules for the bid side of a valuation, resolved after the BidMarketRules in the way GroupedMarketRules are resolved after MarketRules: every rule in a group is applied and the results combined by the group's operation, so FirstMaximum across two data scopes gives the best bid. Each rule reads the quote field it is written with. Like GroupedMarketRules, they can only resolve data from the quote store. The bid side has its own rules when either BidMarketRules or BidGroupedMarketRules is given.",
+            "nullable": true
+          },
+          "offerGroupedMarketRules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GroupOfMarketDataKeyRules"
+            },
+            "description": "Groups of market data key rules for the offer (ask) side of a valuation, resolved after the OfferMarketRules. As for BidGroupedMarketRules; FirstMinimum across two data scopes gives the best offer.",
+            "nullable": true
+          },
+          "bidSpecificRules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MarketDataSpecificRule"
+            },
+            "description": "Market data specific rules for the bid side of a valuation: rules of the bid side that apply only to dependencies requested by instruments matching the rule's filter, such as an instrument type. They are tried before the BidMarketRules for an instrument they are filtered to, as SpecificRules are tried before MarketRules, and each reads the quote field it is written with, so a rule filtered to one instrument type can read the mid field while every other holding stays on the bid. The use of specific rules impacts performance.",
+            "nullable": true
+          },
+          "offerSpecificRules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MarketDataSpecificRule"
+            },
+            "description": "Market data specific rules for the offer (ask) side of a valuation. As for BidSpecificRules.",
             "nullable": true
           }
         },
@@ -278956,7 +279207,7 @@
           },
           "approvalStatus": {
             "type": "string",
-            "description": "Where a manually approved swing decision stands. Pending until a manager approves or overrides the engine's proposal, or when the proposal has changed since the decision was taken; Approved when the decision equals the proposal; Overridden when it differs. Absent when the swing policy approves automatically.",
+            "description": "Where a manually approved swing decision stands. Pending until a manager approves or overrides the engine's proposal, or when the proposal has changed since the decision was taken; Approved when the decision equals the proposal; Overridden when it differs. Under an Instructed swing policy, Pending until an instruction is recorded and Instructed once it is. Absent when the swing policy approves automatically.",
             "nullable": true
           },
           "dealingLinesNotValued": {
@@ -278964,7 +279215,7 @@
             "items": {
               "$ref": "#/components/schemas/DealingLineNotValued"
             },
-            "description": "The dealing lines read for the swing decision that could not be valued into the share class currency: an amount in a currency that is neither the fund's nor any share class's, or a weight-only line. While any are present and no pricingMethodologyOverride has been submitted, no swing decision is taken, the dealing price is absent and the valuation point cannot be finalised; under an override the override's price stands and the lines remain listed here. Absent when every line was valued or the methodology does not swing.",
+            "description": "The dealing lines read for the swing decision that could not be valued into the share class currency: an amount in a currency that is neither the fund's nor any share class's, or a weight-only line. While any are present and no pricingMethodologyOverride has been submitted, no swing decision is taken, the dealing price is absent and the valuation point cannot be finalised; under an override the override's price stands and the lines remain listed here. Under an Instructed swing policy the lines are listed for information and withhold nothing, as no decision is taken from the net cashflow they are missing from. Absent when every line was valued or the methodology does not swing.",
             "nullable": true
           },
           "completeness": {
@@ -278972,6 +279223,35 @@
           },
           "dilutionOfNav": {
             "$ref": "#/components/schemas/DilutionOfNavMeasurement"
+          },
+          "decisionBasis": {
+            "type": "string",
+            "description": "Instructed when the fund's swing policy is instructed, so the engine made no proposal and the dealing price moves only on a manager's instruction. Absent when the engine decides by the fund's rules.",
+            "nullable": true
+          },
+          "sideHoldingsNotPriced": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SideHoldingNotPriced"
+            },
+            "description": "The holdings the bid or offer side could not price, for each side the NAV type's recipe has its own market rules for. One unpriced holding leaves that side's price absent for every share class, so each entry names the holding, its units, the side, the recipe rules it was looked for in and the market data that was missing. A short position, which leaves both sides unpublished, is listed too. Absent when every holding was priced on both sides.",
+            "nullable": true
+          },
+          "sideHoldingsReadAtMid": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SideHoldingReadAtMid"
+            },
+            "description": "The holdings whose own price the bid or offer side read at mid or derived from mid, for each side the NAV type's recipe has its own market rules for: the side's missing price policy took the mid price, a rule in the side's market rules itself reads the mid field, or a Spread rule derived the price from mid. Curves, volatility surfaces and yield quotes read at mid are listed in sideMarketDataReadAtMid, not here. Absent when no holding's price on a side was the mid price or derived from it.",
+            "nullable": true
+          },
+          "sideMarketDataReadAtMid": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SideMarketDataReadAtMid"
+            },
+            "description": "The curves, volatility surfaces and yield or rate quotes the bid or offer side read at their mid values, for each side the NAV type's recipe has its own market rules for. Each is listed once for the side, with how many holdings depend on it, however many those are. A holding that depends on one is valued on that side with mid market data behind its price, so its value there is not wholly a side value. Absent when neither side read any at mid.",
+            "nullable": true
           }
         },
         "additionalProperties": false,
@@ -279023,7 +279303,7 @@
           "decision": {
             "minLength": 1,
             "type": "string",
-            "description": "The basis the dealing price is published on: Mid, Bid or Offer. Under a Stored spread source the spread for Bid or Offer is the stored tier the override chooses or, for an approval, the tier the engine's proposal to that side matched, whatever the net cashflow is afterwards. Under a Market spread source Bid or Offer reads that side's price including notional dealing costs, which every active NAV type's valuation recipe must publish."
+            "description": "The basis the dealing price is published on: Mid, Bid, Offer or Baseline. Baseline deals at the swing policy's baseline, unswung. Mid deals at the mid unit price the NAV type strikes: on a Mid baseline that is the baseline, and on a Bid or Offer baseline it moves the price to the mid, which is refused when the NAV type strikes on a quote side. Bid or Offer is refused when it is the side the baseline is already at. Under a Stored spread source the spread for Bid or Offer is the stored tier the override chooses or, for an approval, the tier the engine's proposal to that side matched, whatever the net cashflow is afterwards. Under a Market spread source Bid or Offer reads that side's price as the swing policy's marketSwingIncludeNdc sets, including notional dealing costs unless it is false, which every active NAV type's valuation recipe must publish. The override cannot choose."
           },
           "reason": {
             "type": "string",
@@ -279062,7 +279342,7 @@
           "decision": {
             "minLength": 1,
             "type": "string",
-            "description": "The basis the dealing price is published on: Mid, Bid or Offer. Under a Stored spread source the spread for Bid or Offer is the stored tier the override chooses or, for an approval, the tier the engine's proposal to that side matched, whatever the net cashflow is afterwards. Under a Market spread source Bid or Offer reads that side's price including notional dealing costs, which every active NAV type's valuation recipe must publish. Available values: Mid, Bid, Offer."
+            "description": "The basis the dealing price is published on: Mid, Bid, Offer or Baseline. Baseline deals at the swing policy's baseline, unswung. Mid deals at the mid unit price the NAV type strikes: on a Mid baseline that is the baseline, and on a Bid or Offer baseline it moves the price to the mid, which is refused when the NAV type strikes on a quote side. Bid or Offer is refused when it is the side the baseline is already at. Under a Stored spread source the spread for Bid or Offer is the stored tier the override chooses or, for an approval, the tier the engine's proposal to that side matched, whatever the net cashflow is afterwards. Under a Market spread source Bid or Offer reads that side's price as the swing policy's marketSwingIncludeNdc sets, including notional dealing costs unless it is false, which every active NAV type's valuation recipe must publish. The override cannot choose. Available values: Mid, Bid, Offer, Baseline."
           },
           "reason": {
             "maxLength": 1024,
@@ -279076,7 +279356,7 @@
             "maximum": 2147483647,
             "minimum": 0,
             "type": "integer",
-            "description": "Defaults to null. The position, counted from zero, of the stored spread tier to swing by, for a Bid or Offer decision under a Stored spread source: among the methodology's outflow tiers for Bid and its inflow tiers for Offer, whatever the net cashflow. Null approves the engine's proposal to that side and records the tier it matched, so it is refused unless the engine proposes a swing to it, including when the proposal was withheld. Must be null for a Mid decision and under a Market spread source.",
+            "description": "Defaults to null. The position, counted from zero, of the stored spread tier to swing by, for a Bid or Offer decision under a Stored spread source: among the methodology's outflow tiers for Bid and its inflow tiers for Offer, whatever the net cashflow. Null approves the engine's proposal to that side and records the tier it matched, so it is refused unless the engine proposes a swing to it, including when the proposal was withheld. Must be null for a Mid or Baseline decision and under a Market spread source.",
             "format": "int32",
             "nullable": true
           }
@@ -293014,6 +293294,135 @@
         },
         "additionalProperties": false
       },
+      "SideHoldingNotPriced": {
+        "required": [
+          "instrument",
+          "reason",
+          "ruleStack",
+          "side",
+          "units"
+        ],
+        "type": "object",
+        "properties": {
+          "side": {
+            "minLength": 1,
+            "type": "string",
+            "description": "The side that could not be priced for the holding: Bid or Offer."
+          },
+          "instrument": {
+            "minLength": 1,
+            "type": "string",
+            "description": "The holding's instrument, as its LUSID instrument id."
+          },
+          "units": {
+            "type": "number",
+            "description": "The units held.",
+            "format": "double"
+          },
+          "ruleStack": {
+            "minLength": 1,
+            "type": "string",
+            "description": "The recipe's market rules the side's price was looked for in: bidMarketRules or offerMarketRules."
+          },
+          "reason": {
+            "minLength": 1,
+            "type": "string",
+            "description": "Why the side could not be priced for the holding, naming the market data that was missing."
+          }
+        },
+        "additionalProperties": false,
+        "description": "A holding that the bid or offer side of a valuation point could not price, and why."
+      },
+      "SideHoldingReadAtMid": {
+        "required": [
+          "instrument",
+          "marketData",
+          "reason",
+          "side",
+          "units"
+        ],
+        "type": "object",
+        "properties": {
+          "side": {
+            "minLength": 1,
+            "type": "string",
+            "description": "The side that read the mid value: Bid or Offer."
+          },
+          "instrument": {
+            "minLength": 1,
+            "type": "string",
+            "description": "The holding's instrument, as its LUSID instrument id."
+          },
+          "units": {
+            "type": "number",
+            "description": "The units held.",
+            "format": "double"
+          },
+          "marketData": {
+            "minLength": 1,
+            "type": "string",
+            "description": "The market data the side read at its mid value."
+          },
+          "reason": {
+            "minLength": 1,
+            "type": "string",
+            "description": "Why the side read it at mid. UseMidPolicy: an instrument price the side's market rules did not find, taken from mid because the recipe's missing price policy for the side is UseMid. StackRuleOnMid: an instrument price found by a rule in the side's market rules that itself reads the mid field; stackRule says which. SpreadDerived: an instrument price derived from the mid price and a half spread (mid to one side) that a rule of quote type Spread in the side's market rules found; spread says how much."
+          },
+          "marketValue": {
+            "type": "number",
+            "description": "The holding's market value on that side, in the fund's currency. Absent when the side did not value the holding.",
+            "format": "double",
+            "nullable": true
+          },
+          "stackRule": {
+            "type": "integer",
+            "description": "The position, counted from one, of the rule in the side's market rules that read the mid field. Absent unless the reason is StackRuleOnMid.",
+            "format": "int32",
+            "nullable": true
+          },
+          "spread": {
+            "type": "number",
+            "description": "The half spread (mid to one side) the side's price was derived with, as a fraction of the mid price: 0.005 is 0.5%, taken off the mid price on the bid side and added to it on the offer side. Absent unless the reason is SpreadDerived.",
+            "format": "double",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Market data a holding depends on that the bid or offer side of a valuation point read at its mid value, and why."
+      },
+      "SideMarketDataReadAtMid": {
+        "required": [
+          "holdings",
+          "marketData",
+          "reason",
+          "side"
+        ],
+        "type": "object",
+        "properties": {
+          "side": {
+            "minLength": 1,
+            "type": "string",
+            "description": "The side that read the mid value: Bid or Offer."
+          },
+          "marketData": {
+            "minLength": 1,
+            "type": "string",
+            "description": "The curve, volatility surface or yield or rate quote the side read at its mid value."
+          },
+          "reason": {
+            "minLength": 1,
+            "type": "string",
+            "description": "Why the side read it at mid. CurveOrSurfaceNotInStack: a curve or volatility surface that no rule in the side's market rules matches. YieldOrRateQuoteNotInStack: a yield or rate quote that no rule in the side's market rules matches."
+          },
+          "holdings": {
+            "type": "integer",
+            "description": "How many of the fund's holdings depend on it on that side.",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false,
+        "description": "A curve, volatility surface or yield or rate quote that the bid or offer side of a valuation point read at its mid\r\nvalue, listed once for the side."
+      },
       "SidesDefinitionRequest": {
         "required": [
           "side",
@@ -293370,6 +293779,11 @@
             "type": "number",
             "description": "The stored spread applied, in basis points. Absent when the price did not swing or swung to a market price.",
             "format": "double",
+            "nullable": true
+          },
+          "perValuationIncludesNdc": {
+            "type": "boolean",
+            "description": "Whether the Bid or Offer price in perValuationSource was read including notional dealing costs. Absent when perValuationSource is.",
             "nullable": true
           }
         },
@@ -295478,6 +295892,16 @@
             "type": "string",
             "description": "The currency the report-currency values are given in, as a three-letter ISO code stored upper-case. Required\r\nwhen addressKeys names any key other than the quantity, cost, current face, notional cost, variation margin\r\nand currency keys: Holding/Units, Holding/SettledUnits, Holding/Cost/Dom, Holding/Cost/Pfolio,\r\nHolding/CurrentFace, Holding/NotionalCost, Holding/VariationMargin, Holding/VariationMarginInPortfolioCcy,\r\nHolding/HoldingType, Holding/DomCcy and Holding/PortfolioCcy. Not valid for a transactions subscription.",
             "nullable": true
+          },
+          "transactionProperties": {
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "The key that uniquely identifies the property. It has the format {domain}/{scope}/{code}."
+            },
+            "description": "The property keys each published transaction carries, as for propertyKeys on the transactions API, for example\r\nTransaction/MyScope/Broker or Instrument/MyScope/Sector. Each must be defined, in the Transaction, Instrument,\r\nLeg or Portfolio domain, and readable by the caller; a derived property is supported. Each transaction\r\ncarries these keys as well as its stored properties and the system properties, each key once. At most 20.\r\nOnly valid for a transactions subscription.",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -295935,7 +296359,7 @@
           },
           "defaultSpreadSource": {
             "type": "string",
-            "description": "Where the swing comes from. Stored swings by the tiers in spreads. Market swings to the bid or offer, including notional dealing costs, that the valuation recipe of each active NAV type publishes, when the net cashflow passes inflowTrigger or outflowTrigger. Omit it for a fund that never swings and always deals at its baseline. Available values: Stored, Market.",
+            "description": "Where the swing comes from. Stored swings by the tiers in spreads. Market swings to the bid or offer that the valuation recipe of each active NAV type publishes, including notional dealing costs unless marketSwingIncludeNdc is false, when the net cashflow passes inflowTrigger or outflowTrigger. Omit it for a fund that never swings and always deals at its baseline. Available values: Stored, Market.",
             "nullable": true
           },
           "spreads": {
@@ -295950,6 +296374,16 @@
           "approvalMode": {
             "type": "string",
             "description": "Who settles the swing decision a valuation point deals at. Automatic, the default, finalises the valuation point on the engine's proposal. Manual holds the proposal: the valuation point cannot be finalised until a manager has submitted a pricingMethodologyOverride on it, equal to the proposal to approve it or different to overrule it. A valuation point keeps the approval mode in force when it was struck, with the rest of its pricing methodology, so a change reaches an open valuation point only once it is struck again. Must be Automatic when defaultSpreadSource is omitted, because a price that never swings has no decision to approve. Available values: Automatic, Manual.",
+            "nullable": true
+          },
+          "decisionBasis": {
+            "type": "string",
+            "description": "How the swing is decided. Rules, the default, has the engine propose a swing from the net cashflow by the fund's triggers or tiers. Instructed has the engine propose nothing: the valuation point deals at its baseline until a manager's instruction is recorded as a pricingMethodologyOverride on it. An Instructed policy needs a defaultSpreadSource and takes no triggers; under Stored, each direction in spreads lists the factors an instruction to that side may swing by, each with basis Amount, lowerBoundExclusive 0 and no upperBoundInclusive; basis must be sent as Amount, and lowerBoundExclusive is 0 when left out. Its dealingEstimates are optional and never withhold the price. Under approvalMode Manual the valuation point cannot be finalised until an instruction is recorded; under Automatic it finalises at the baseline without one. Available values: Rules, Instructed.",
+            "nullable": true
+          },
+          "marketSwingIncludeNdc": {
+            "type": "boolean",
+            "description": "Whether a Market swing to the bid or offer reads that side including notional dealing costs. Defaults to true when omitted. A fund with Market spreads always returns it, as true when it was omitted; other funds leave it out. Every Market swing reads it: one a trigger fires, and an override to Bid or Offer. False reads the side alone and needs no notional dealing cost table; true needs one on every active NAV type. It does not change a Bid or Offer baseline, stored spreads or how a DilutionOfNav trigger is measured, which is always to the side including notional dealing costs. Must be omitted unless defaultSpreadSource is Market.",
             "nullable": true
           }
         },
@@ -306462,6 +306896,14 @@
           },
           "notionalDealingCostTableId": {
             "$ref": "#/components/schemas/ResourceId"
+          },
+          "additionalRecipes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdditionalRecipeReference"
+            },
+            "description": "Further recipes to value the same request under, one after another. Each is valued as if it were the recipe\r\nof a separate request and returned as one block of additionalResults. Early access: off unless enabled for the client.",
+            "nullable": true
           }
         },
         "additionalProperties": false,
@@ -309926,7 +310368,7 @@
     },
     {
       "name": "Transfers",
-      "description": "Methods for managing transfers: paired transaction legs that move a position between portfolios, exchange one instrument for another within a portfolio, or do both at once."
+      "description": "Methods for managing transfers: paired transaction legs that move a position between portfolios, custodian accounts or counterparties, exchange one instrument for another within a portfolio, or move it between portfolios and exchange it at once."
     },
     {
       "name": "Translation",
