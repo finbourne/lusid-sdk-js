@@ -9,7 +9,7 @@
       "url": "https://www.finbourne.com",
       "email": "info@finbourne.com"
     },
-    "version": "2.0.1778",
+    "version": "2.0.1779",
     "x-logo": {
       "url": "https://www.lusid.com/app/assets/logo_white.png",
       "backgroundColor": "#415464"
@@ -162308,7 +162308,7 @@
         "tags": [
           "Settlement Activity"
         ],
-        "summary": "[EARLY ACCESS] QuerySettlementActivity: Query Settlement Activity",
+        "summary": "QuerySettlementActivity: Query Settlement Activity",
         "description": "Queries settlement activity (Expected and Settled) for the specified portfolios and/or portfolio groups.",
         "operationId": "QuerySettlementActivity",
         "requestBody": {
@@ -162566,7 +162566,7 @@
             "oauth2": []
           }
         ],
-        "x-fbn-apistatus": "EarlyAccess"
+        "x-fbn-apistatus": "Stable"
       }
     },
     "/api/simpleposition/{scope}": {
@@ -200624,7 +200624,8 @@
                         "RECLAIM-RECEIPT-1"
                       ],
                       "held": 0,
-                      "windfall": 0
+                      "windfall": 0,
+                      "flags": []
                     }
                   ],
                   "href": "https://example.lusid.com/api/withholdingtax/claims/$query",
@@ -200661,7 +200662,8 @@
                         "RECLAIM-RECEIPT-1"
                       ],
                       "held": 0,
-                      "windfall": 0
+                      "windfall": 0,
+                      "flags": []
                     }
                   ],
                   "href": "https://example.lusid.com/api/withholdingtax/claims/$query",
@@ -200698,7 +200700,8 @@
                         "RECLAIM-RECEIPT-1"
                       ],
                       "held": 0,
-                      "windfall": 0
+                      "windfall": 0,
+                      "flags": []
                     }
                   ],
                   "href": "https://example.lusid.com/api/withholdingtax/claims/$query",
@@ -257112,6 +257115,12 @@
                 "format": "int32",
                 "nullable": true
               },
+              "prorationRate": {
+                "type": "number",
+                "description": "The fraction of the instructed units that the issuer allocates. Defaults to 1, the whole instruction.\r\nMust be greater than 0 and less than or equal to 1. The call acts on the instructed units multiplied by\r\nthis rate, rounded down to a whole unit when the rate is less than 1. The units removed, the cash paid,\r\nthe new units and the cost follow the accepted units. The units not accepted stay on the partly-paid\r\nline at their own cost. Send the units that the holder instructed, not the units that the issuer allocated.",
+                "format": "double",
+                "default": 1
+              },
               "instrumentEventType": {
                 "enum": [
                   "TransitionEvent",
@@ -307102,7 +307111,7 @@
             "items": {
               "$ref": "#/components/schemas/AdditionalRecipeReference"
             },
-            "description": "Further recipes to value the same request under, one after another. Each is valued as if it were the recipe\r\nof a separate request and returned as one block of additionalResults. Early access: off unless enabled for the client.",
+            "description": "Further recipes to value the same request under, one after another, each returned as one block of additionalResults as if it were the recipe of a separate request. Early access: off unless enabled for the client.\r\nEach must match the recipe on every setting that changes which rows exist, and groupBy, sort and filters may only use keys whose value is the same under every recipe.",
             "nullable": true
           }
         },
@@ -309087,6 +309096,14 @@
             "type": "string",
             "description": "Why a claim that still owes money has no deadline although its portfolio has a claim deadline dataset: NoDeadlineRow when no claim deadline was in force on the pay date for the tax market of the claim, or NoTaxMarket when the claim has no tax market. The rows of one claim id owe money together, so a row can show a reason when another row of its claim owes. Null for any other claim. Available values: NoDeadlineRow, NoTaxMarket.",
             "nullable": true
+          },
+          "flags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The reasons to look at the claim at the effective datetime of the list, in a fixed order: Expired when the claim still owes money after its deadline, NoDeadline when the claim still owes money and no claim deadline applies to it, CashHeld when a part of the claim holds cash beyond its amount, also when another part still owes money, Overreceived when a correction caused held cash, and CorrectedUp when a correction raised the claim after a write-off. A flag is for the whole claim, so every part of one dividend's claim shows the same flags. Empty when the claim has none. Available values: Expired, NoDeadline, CashHeld, Overreceived, CorrectedUp.",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -309617,7 +309634,7 @@
             "maxLength": 512,
             "minLength": 1,
             "type": "string",
-            "description": "The name of the matching dimension this declaration populates, as it appears in the dataset field schema. A declaration naming a dimension neither dataset has is rejected. The value read for the dimension named investmentCountry is also stamped on the transaction as its tax market, in the property Transaction/system/WhtTaxMarket, so give that dimension a source that reads the instrument's country. The name is case-sensitive: a dimension with any other name gives no tax market, and a name that differs from it only in case is rejected."
+            "description": "The name of the matching dimension this declaration populates, as it appears in the dataset field schema. A declaration naming a dimension neither dataset has is rejected. The value read for the dimension named investmentCountry is also stamped on the transaction as its tax market, in the property Transaction/system/WhtTaxMarket, so give that dimension a source that reads the instrument's country. The name is case-sensitive: a dimension with any other name gives no tax market, and a name that differs from it only in case is rejected. The value read for the dimension named instrumentType is also stamped on the transaction as its instrument type, in the property Transaction/system/WhtInstrumentType, so give that dimension a source that reads your own class of the instrument. The name is case-sensitive: a dimension with any other name gives no instrument type, and a name that differs from it only in case is rejected."
           },
           "source": {
             "maxLength": 512,
