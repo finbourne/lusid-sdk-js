@@ -9,7 +9,7 @@
       "url": "https://www.finbourne.com",
       "email": "info@finbourne.com"
     },
-    "version": "2.0.1776",
+    "version": "2.0.1777",
     "x-logo": {
       "url": "https://www.lusid.com/app/assets/logo_white.png",
       "backgroundColor": "#415464"
@@ -190072,7 +190072,8 @@
                   "actualSettlementDate": "2024-01-01T00:00:00.0000000+00:00",
                   "units": 10,
                   "subHoldingKeyOverrides": {},
-                  "properties": []
+                  "properties": [],
+                  "applyTolerance": false
                 },
                 "request-2": {
                   "settlementInstructionId": "settlementInstructionId-2",
@@ -190111,7 +190112,8 @@
                   "actualSettlementDate": "2024-01-01T00:00:00.0000000+00:00",
                   "units": 10,
                   "subHoldingKeyOverrides": {},
-                  "properties": []
+                  "properties": [],
+                  "applyTolerance": false
                 },
                 "request-2": {
                   "settlementInstructionId": "settlementInstructionId-2",
@@ -190150,7 +190152,8 @@
                   "actualSettlementDate": "2024-01-01T00:00:00.0000000+00:00",
                   "units": 10,
                   "subHoldingKeyOverrides": {},
-                  "properties": []
+                  "properties": [],
+                  "applyTolerance": false
                 },
                 "request-2": {
                   "settlementInstructionId": "settlementInstructionId-2",
@@ -190189,7 +190192,8 @@
                   "actualSettlementDate": "2024-01-01T00:00:00.0000000+00:00",
                   "units": 10,
                   "subHoldingKeyOverrides": {},
-                  "properties": []
+                  "properties": [],
+                  "applyTolerance": false
                 },
                 "request-2": {
                   "settlementInstructionId": "settlementInstructionId-2",
@@ -190427,7 +190431,8 @@
                         "version": {
                           "effectiveFrom": "2023-03-05T00:00:00.0000000+00:00",
                           "asAtDate": "2023-03-04T23:50:00.0000000+00:00"
-                        }
+                        },
+                        "applyTolerance": true
                       },
                       "matchedTransaction": {
                         "transactionId": "TXN-00001",
@@ -190515,7 +190520,8 @@
                         "version": {
                           "effectiveFrom": "2023-03-05T00:00:00.0000000+00:00",
                           "asAtDate": "2023-03-04T23:50:00.0000000+00:00"
-                        }
+                        },
+                        "applyTolerance": true
                       },
                       "matchedTransaction": {
                         "transactionId": "TXN-00001",
@@ -190613,7 +190619,8 @@
                           "effectiveFrom": "2023-03-05T00:00:00.0000000+00:00",
                           "asAtDate": "2023-03-04T23:50:00.0000000+00:00"
                         },
-                        "problemCode": "TransactionNotFound"
+                        "problemCode": "TransactionNotFound",
+                        "applyTolerance": true
                       }
                     }
                   ],
@@ -190686,7 +190693,8 @@
                         "version": {
                           "effectiveFrom": "2023-03-05T00:00:00.0000000+00:00",
                           "asAtDate": "2023-03-04T23:50:00.0000000+00:00"
-                        }
+                        },
+                        "applyTolerance": true
                       },
                       "matchedTransaction": {
                         "transactionId": "TXN-00001",
@@ -190774,7 +190782,8 @@
                         "version": {
                           "effectiveFrom": "2023-03-05T00:00:00.0000000+00:00",
                           "asAtDate": "2023-03-04T23:50:00.0000000+00:00"
-                        }
+                        },
+                        "applyTolerance": true
                       },
                       "matchedTransaction": {
                         "transactionId": "TXN-00001",
@@ -190872,7 +190881,8 @@
                           "effectiveFrom": "2023-03-05T00:00:00.0000000+00:00",
                           "asAtDate": "2023-03-04T23:50:00.0000000+00:00"
                         },
-                        "problemCode": "TransactionNotFound"
+                        "problemCode": "TransactionNotFound",
+                        "applyTolerance": true
                       }
                     }
                   ],
@@ -190945,7 +190955,8 @@
                         "version": {
                           "effectiveFrom": "2023-03-05T00:00:00.0000000+00:00",
                           "asAtDate": "2023-03-04T23:50:00.0000000+00:00"
-                        }
+                        },
+                        "applyTolerance": true
                       },
                       "matchedTransaction": {
                         "transactionId": "TXN-00001",
@@ -191033,7 +191044,8 @@
                         "version": {
                           "effectiveFrom": "2023-03-05T00:00:00.0000000+00:00",
                           "asAtDate": "2023-03-04T23:50:00.0000000+00:00"
-                        }
+                        },
+                        "applyTolerance": true
                       },
                       "matchedTransaction": {
                         "transactionId": "TXN-00001",
@@ -191131,7 +191143,8 @@
                           "effectiveFrom": "2023-03-05T00:00:00.0000000+00:00",
                           "asAtDate": "2023-03-04T23:50:00.0000000+00:00"
                         },
-                        "problemCode": "TransactionNotFound"
+                        "problemCode": "TransactionNotFound",
+                        "applyTolerance": true
                       }
                     }
                   ],
@@ -194641,7 +194654,8 @@
                           "instructionType": "Complete",
                           "actualSettlementDate": "2025-03-01T00:00:00.0000000+00:00",
                           "units": -101000,
-                          "isActive": true
+                          "isActive": true,
+                          "applyTolerance": true
                         }
                       ],
                       "movements": [
@@ -194708,7 +194722,8 @@
                           "instructionType": "Complete",
                           "actualSettlementDate": "2025-03-01T00:00:00.0000000+00:00",
                           "units": -101000,
-                          "isActive": true
+                          "isActive": true,
+                          "applyTolerance": true
                         }
                       ],
                       "movements": [
@@ -194775,7 +194790,8 @@
                           "instructionType": "Complete",
                           "actualSettlementDate": "2025-03-01T00:00:00.0000000+00:00",
                           "units": -101000,
-                          "isActive": true
+                          "isActive": true,
+                          "applyTolerance": true
                         }
                       ],
                       "movements": [
@@ -292171,6 +292187,10 @@
               "$ref": "#/components/schemas/PerpetualProperty"
             },
             "nullable": true
+          },
+          "applyTolerance": {
+            "type": "boolean",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -292326,6 +292346,10 @@
             "items": {
               "$ref": "#/components/schemas/PerpetualProperty"
             },
+            "nullable": true
+          },
+          "applyTolerance": {
+            "type": "boolean",
             "nullable": true
           }
         },
@@ -301233,6 +301257,10 @@
             "type": "string",
             "description": "Why the settlement instruction was not applied. Set only when the status is Invalid, Orphan or Rejected.",
             "nullable": true
+          },
+          "applyTolerance": {
+            "type": "boolean",
+            "description": "Whether the portfolio's settlement tolerance may be applied to this instruction. Defaults to true."
           }
         },
         "additionalProperties": false
