@@ -9,7 +9,7 @@
       "url": "https://www.finbourne.com",
       "email": "info@finbourne.com"
     },
-    "version": "2.0.1780",
+    "version": "2.0.1781",
     "x-logo": {
       "url": "https://www.lusid.com/app/assets/logo_white.png",
       "backgroundColor": "#415464"
@@ -228959,6 +228959,13 @@
             "type": "integer",
             "description": "Defines the number of decimal places the compounded rate (expressed as a decimal) should be rounded to.\r\nThis is an optional field, leaving it blank will mean no rounding takes place in Compounding.",
             "format": "int32",
+            "nullable": true
+          },
+          "resetGridAnchor": {
+            "maxLength": 32,
+            "minLength": 0,
+            "type": "string",
+            "description": "Where the grid of reset dates starts when the reset frequency is longer than one day.\r\nPaymentPeriodStart restarts the grid at each payment period. LegStart runs it on from the leg's start date\r\nby whole multiples of the reset frequency, so a payment period's first and last reset periods can be\r\nstubs of a grid period, each fixing on the grid date (for example weekly CNY FR007 resets).\r\nLegStart cannot be used with CompoundingMethod 'CompoundedIndex' or annualised direct rates.\r\n\r\nDefault value: PaymentPeriodStart. Available values: PaymentPeriodStart, LegStart.",
             "nullable": true
           }
         },
