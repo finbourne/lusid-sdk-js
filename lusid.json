@@ -9,7 +9,7 @@
       "url": "https://www.finbourne.com",
       "email": "info@finbourne.com"
     },
-    "version": "2.0.1785",
+    "version": "2.0.1786",
     "x-logo": {
       "url": "https://www.lusid.com/app/assets/logo_white.png",
       "backgroundColor": "#415464"
@@ -54574,7 +54574,7 @@
           {
             "name": "auditMode",
             "in": "query",
-            "description": "When true, returns the stored valuation address keys instead of running the full aggregation engine, and returns no data if none are stored for the valuation point. Defaults to false.",
+            "description": "When true, builds the valuation from the values stored for the valuation point and does not run the valuation engine. The stored values are aggregated as the request specifies. Returns no data if none are stored, and fails if a requested metric is not among the stored values. Defaults to false.",
             "schema": {
               "type": "boolean",
               "default": false
@@ -240955,6 +240955,12 @@
             },
             "description": "An array of strings denoting calendars used in calculating the option settlement date.",
             "nullable": true
+          },
+          "underlyingFuturePointValue": {
+            "type": "number",
+            "description": "The value of one point of the underlying future's quoted price, per contract of the future, in the option's currency. Optional.\r\nThe option's contract size counts futures, so a point of the option's price is only an amount of money once it is multiplied by this.\r\nIf set, PV, gross trade amount and exposure are scaled by it as well as by the contract size.\r\nIf omitted, the option's own contract size alone scales its price. Set it only on an option whose underlying is a future.",
+            "format": "double",
+            "nullable": true
           }
         },
         "additionalProperties": false,
@@ -256070,13 +256076,13 @@
               },
               "baseCPI": {
                 "type": "number",
-                "description": "BaseCPI value. This is optional, if not provided the BaseCPI value will be calculated from the BaseCPIDate,\r\nif that too is not present the StartDate will be used.\r\n            \r\nIf provided then this value will always set the BaseCPI on this bond.\r\n            \r\nThe BaseCPI of an inflation linked bond is calculated using the following logic:\r\n- If a BaseCPI value is provided, this is used.\r\n- Otherwise, if BaseCPIDate is provided, the CPI for this date is calculated and used.\r\n- Otherwise, the CPI for the StartDate is calculated and used.\r\n            \r\nNote that if both BaseCPI and BaseCPIDate are set, the BaseCPI value will be used and the BaseCPIDate\r\nwill be ignored but can still be added for informative purposes.\r\n            \r\nSome bonds are issued with a BaseCPI date that does not correspond to the StartDate CPI value, in this\r\ncase the value should be provided here or with the BaseCPIDate.",
+                "description": "BaseCPI value. This is optional, if not provided the BaseCPI value will be calculated from the BaseCPIDate,\r\nif that too is not present the StartDate will be used.\r\n            \r\nIf provided then this value will always set the BaseCPI on this bond.\r\n            \r\nThe BaseCPI of an inflation linked bond is calculated using the following logic:\r\n- If a BaseCPI value is provided, this is used.\r\n- Otherwise, if BaseCPIDate is provided, the CPI for this date is calculated and used.\r\n- Otherwise, the CPI for the StartDate is calculated and used.\r\n            \r\nNote that if both BaseCPI and BaseCPIDate are set, the BaseCPI value will be used and the BaseCPIDate\r\nwill be ignored but can still be added for informative purposes.\r\n            \r\nSome bonds are issued with a BaseCPI date that does not correspond to the StartDate CPI value, in this\r\ncase the value should be provided here or with the BaseCPIDate.\r\n            \r\nNot used for a Quarterly bond: its index ratio chains from the quarter of StartDate, so this value is accepted and has no effect.",
                 "format": "double",
                 "nullable": true
               },
               "baseCPIDate": {
                 "type": "string",
-                "description": "BaseCPIDate. This is optional. Gives the date that the BaseCPI is calculated for.\r\n            \r\nNote this is an un-lagged date (similar to StartDate) so the Bond ObservationLag will\r\nbe applied to this date when calculating the CPI.\r\n            \r\nThe BaseCPI of an inflation linked bond is calculated using the following logic:\r\n- If a BaseCPI value is provided, this is used.\r\n- Otherwise, if BaseCPIDate is provided, the CPI for this date is calculated and used.\r\n- Otherwise, the CPI for the StartDate is calculated and used.\r\n            \r\nNote that if both BaseCPI and BaseCPIDate are set, the BaseCPI value will be used and the BaseCPIDate\r\nwill be ignored but can still be added for informative purposes.\r\n            \r\nSome bonds are issued with a BaseCPI date that does not correspond to the StartDate CPI value, in this\r\ncase the value should be provided here or with the actual BaseCPI.",
+                "description": "BaseCPIDate. This is optional. Gives the date that the BaseCPI is calculated for.\r\n            \r\nNote this is an un-lagged date (similar to StartDate) so the Bond ObservationLag will\r\nbe applied to this date when calculating the CPI.\r\n            \r\nThe BaseCPI of an inflation linked bond is calculated using the following logic:\r\n- If a BaseCPI value is provided, this is used.\r\n- Otherwise, if BaseCPIDate is provided, the CPI for this date is calculated and used.\r\n- Otherwise, the CPI for the StartDate is calculated and used.\r\n            \r\nNote that if both BaseCPI and BaseCPIDate are set, the BaseCPI value will be used and the BaseCPIDate\r\nwill be ignored but can still be added for informative purposes.\r\n            \r\nSome bonds are issued with a BaseCPI date that does not correspond to the StartDate CPI value, in this\r\ncase the value should be provided here or with the actual BaseCPI.\r\n            \r\nNot used for a Quarterly bond: its index ratio chains from the quarter of StartDate, so this date is accepted and has no effect.",
                 "format": "date-time",
                 "nullable": true
               },
@@ -256084,7 +256090,7 @@
                 "maxLength": 50,
                 "minLength": 0,
                 "type": "string",
-                "description": "The calculation type applied to the bond coupon and principal amount.\r\nThe default CalculationType is `Standard`.\r\n\r\nSupported string (enumeration) values are: [Standard, Quarterly, Ratio, Brazil, StandardAccruedOnly, RatioAccruedOnly, StandardWithCappedAccruedInterest].",
+                "description": "The calculation type applied to the bond coupon and principal amount.\r\nThe default CalculationType is `Standard`.\r\nA Quarterly index ratio chains from the quarter of StartDate (index factor 100 at issue); BaseCPI and BaseCPIDate are not used.\r\n\r\nSupported string (enumeration) values are: [Standard, Quarterly, Ratio, Brazil, StandardAccruedOnly, RatioAccruedOnly, StandardWithCappedAccruedInterest].",
                 "nullable": true
               },
               "exDividendDays": {
@@ -261048,6 +261054,12 @@
             ],
             "type": "object",
             "properties": {
+              "accruedInterestPerUnit": {
+                "type": "number",
+                "description": "Optional per-unit interest paid within the distribution, on the same basis as the cash offer price, which\r\nthen carries the principal part only. Taken from the distribution notice and never calculated. If supplied\r\nand above zero, one additional cash transaction per holding of eligible units multiplied by this value is\r\nbooked as income, for both partial and final distributions. Bond and complex bond instrument types only.\r\nMust be 0 or more. If left empty or 0, no interest is booked.",
+                "format": "double",
+                "nullable": true
+              },
               "announcementDate": {
                 "type": "string",
                 "description": "The announcement date. Optional; informational only.",
@@ -307160,7 +307172,7 @@
             "items": {
               "$ref": "#/components/schemas/AdditionalRecipeReference"
             },
-            "description": "Further recipes to value the same request under, one after another, each returned as one block of additionalResults as if it were the recipe of a separate request. Early access: off unless enabled for the client.\r\nEach must match the recipe on every setting that changes which rows exist, and groupBy, sort and filters may only use keys whose value is the same under every recipe.",
+            "description": "Further recipes to value the same request under, one after another, each returned as one block of additionalResults as if it were the recipe of a separate request. Early access: off unless enabled for the client.\r\nEach must match the recipe on every setting that changes which rows exist, and groupBy, sort and filters may only use keys whose value is the same under every recipe.\r\n            \r\n| Shared by every block | Per recipe (taken from the block's own recipe) |\r\n| --- | --- |\r\n| portfolios and groups, effective dates, `asAt`, `reportCurrency`, metrics list, `groupBy`, `filters`, `sort`, `marketDataOverrides`, `corporateActionSourceId`, `includeOrderFlow`, `notionalDealingCostTableId`, entitlements | market data rules and scopes, quote intervals, FX source, model rules, pricing basis and named prices, rounding, partial-success tolerance, accrual definition |\r\n            \r\nHolding settings must be equal across recipes, and the call is refused when they differ. The request's `scenario` applies to each block relative to that block's own recipe. Metric aliases resolve once, against the scope of the request's recipe.\r\n            \r\n| Recipe-independent (identify a row) | Recipe-dependent |\r\n| --- | --- |\r\n| keys of the `Instrument`, `Portfolio` and `Transaction` families; `Holding/HoldingId`, `Holding/TaxLotId`, `Holding/Units`, `Holding/default/Units`, `Holding/default/SubHoldingKey`, `Holding/HoldingType`, `Holding/default/Type`, `Analytic/default/ValuationDate` | `Valuation/*`, `Quotes/*`, `Risk/*`, `Aggregation/Errors`, `Analytic/*` except `Analytic/default/ValuationDate`, and every other key (other `Holding/*`, `Commitment/*`, `LegalEntity/*`, `Counterparty/*`, `Lookthrough/*`, `ProfitAndLoss/*`, `Collateral/*`) |\r\n            \r\nJoin each block to the primary result by the groupBy key values, never by row position: blocks are not promised the same number of rows or the same order.",
             "nullable": true
           }
         },
