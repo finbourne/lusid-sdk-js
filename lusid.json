@@ -9,7 +9,7 @@
       "url": "https://www.finbourne.com",
       "email": "info@finbourne.com"
     },
-    "version": "2.0.1784",
+    "version": "2.0.1785",
     "x-logo": {
       "url": "https://www.lusid.com/app/assets/logo_white.png",
       "backgroundColor": "#415464"
@@ -291268,6 +291268,12 @@
           },
           "minIncrement": {
             "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "costAllocationFactor": {
+            "type": "number",
+            "description": "Optional. The share of the cost of the old holding that is carried to this constituent, from 0 to 1. Only supported on a BankruptcyEvent. Supply it on every security constituent of the election or on none. Without a cash constituent the factors must add up to 1 (within 0.000001). With a cash constituent the cash share of the cost is 1 minus the sum of the factors. Without it the cost is split by the units each constituent delivers.",
             "format": "double",
             "nullable": true
           }
