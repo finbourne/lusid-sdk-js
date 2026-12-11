@@ -1061,6 +1061,8 @@ export * from './mbsInterestDeferralEvent';
 export * from './mbsInterestDeferralEventAllOf';
 export * from './mbsInterestShortfallEvent';
 export * from './mbsInterestShortfallEventAllOf';
+export * from './mbsMaturityEvent';
+export * from './mbsMaturityEventAllOf';
 export * from './mbsPrincipalEvent';
 export * from './mbsPrincipalEventAllOf';
 export * from './mbsPrincipalWriteOffEvent';
@@ -3125,6 +3127,8 @@ import { MbsInterestDeferralEvent } from './mbsInterestDeferralEvent';
 import { MbsInterestDeferralEventAllOf } from './mbsInterestDeferralEventAllOf';
 import { MbsInterestShortfallEvent } from './mbsInterestShortfallEvent';
 import { MbsInterestShortfallEventAllOf } from './mbsInterestShortfallEventAllOf';
+import { MbsMaturityEvent } from './mbsMaturityEvent';
+import { MbsMaturityEventAllOf } from './mbsMaturityEventAllOf';
 import { MbsPrincipalEvent } from './mbsPrincipalEvent';
 import { MbsPrincipalEventAllOf } from './mbsPrincipalEventAllOf';
 import { MbsPrincipalWriteOffEvent } from './mbsPrincipalWriteOffEvent';
@@ -4630,6 +4634,8 @@ let enumsMap: {[index: string]: any} = {
         "MbsInterestDeferralEventAllOf.InstrumentEventTypeEnum": MbsInterestDeferralEventAllOf.InstrumentEventTypeEnum,
         "MbsInterestShortfallEvent.InstrumentEventTypeEnum": MbsInterestShortfallEvent.InstrumentEventTypeEnum,
         "MbsInterestShortfallEventAllOf.InstrumentEventTypeEnum": MbsInterestShortfallEventAllOf.InstrumentEventTypeEnum,
+        "MbsMaturityEvent.InstrumentEventTypeEnum": MbsMaturityEvent.InstrumentEventTypeEnum,
+        "MbsMaturityEventAllOf.InstrumentEventTypeEnum": MbsMaturityEventAllOf.InstrumentEventTypeEnum,
         "MbsPrincipalEvent.InstrumentEventTypeEnum": MbsPrincipalEvent.InstrumentEventTypeEnum,
         "MbsPrincipalEventAllOf.InstrumentEventTypeEnum": MbsPrincipalEventAllOf.InstrumentEventTypeEnum,
         "MbsPrincipalWriteOffEvent.InstrumentEventTypeEnum": MbsPrincipalWriteOffEvent.InstrumentEventTypeEnum,
@@ -5965,6 +5971,8 @@ let typeMap: {[index: string]: any} = {
     "MbsInterestDeferralEventAllOf": MbsInterestDeferralEventAllOf,
     "MbsInterestShortfallEvent": MbsInterestShortfallEvent,
     "MbsInterestShortfallEventAllOf": MbsInterestShortfallEventAllOf,
+    "MbsMaturityEvent": MbsMaturityEvent,
+    "MbsMaturityEventAllOf": MbsMaturityEventAllOf,
     "MbsPrincipalEvent": MbsPrincipalEvent,
     "MbsPrincipalEventAllOf": MbsPrincipalEventAllOf,
     "MbsPrincipalWriteOffEvent": MbsPrincipalWriteOffEvent,
