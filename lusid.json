@@ -9,7 +9,7 @@
       "url": "https://www.finbourne.com",
       "email": "info@finbourne.com"
     },
-    "version": "2.0.1786",
+    "version": "2.0.1787",
     "x-logo": {
       "url": "https://www.lusid.com/app/assets/logo_white.png",
       "backgroundColor": "#415464"
@@ -25784,6 +25784,13 @@
                               "instrumentType": "FixedLeg"
                             },
                             "additionalPayments": [],
+                            "tradingConventions": {
+                              "priceScaleFactor": 1,
+                              "minimumOrderSize": 0,
+                              "minimumOrderIncrement": 0,
+                              "priceQuotationType": "Clean",
+                              "priceFractionConvention": "Decimal"
+                            },
                             "instrumentType": "InflationSwap"
                           },
                           {
@@ -25851,6 +25858,13 @@
                               "instrumentType": "FixedLeg"
                             },
                             "additionalPayments": [],
+                            "tradingConventions": {
+                              "priceScaleFactor": 1,
+                              "minimumOrderSize": 0,
+                              "minimumOrderIncrement": 0,
+                              "priceQuotationType": "Clean",
+                              "priceFractionConvention": "Decimal"
+                            },
                             "instrumentType": "InflationSwap"
                           }
                         ],
@@ -26065,6 +26079,13 @@
                               "instrumentType": "FixedLeg"
                             },
                             "additionalPayments": [],
+                            "tradingConventions": {
+                              "priceScaleFactor": 1,
+                              "minimumOrderSize": 0,
+                              "minimumOrderIncrement": 0,
+                              "priceQuotationType": "Clean",
+                              "priceFractionConvention": "Decimal"
+                            },
                             "instrumentType": "InflationSwap"
                           },
                           {
@@ -26132,6 +26153,13 @@
                               "instrumentType": "FixedLeg"
                             },
                             "additionalPayments": [],
+                            "tradingConventions": {
+                              "priceScaleFactor": 1,
+                              "minimumOrderSize": 0,
+                              "minimumOrderIncrement": 0,
+                              "priceQuotationType": "Clean",
+                              "priceFractionConvention": "Decimal"
+                            },
                             "instrumentType": "InflationSwap"
                           }
                         ],
@@ -26346,6 +26374,13 @@
                               "instrumentType": "FixedLeg"
                             },
                             "additionalPayments": [],
+                            "tradingConventions": {
+                              "priceScaleFactor": 1,
+                              "minimumOrderSize": 0,
+                              "minimumOrderIncrement": 0,
+                              "priceQuotationType": "Clean",
+                              "priceFractionConvention": "Decimal"
+                            },
                             "instrumentType": "InflationSwap"
                           },
                           {
@@ -26413,6 +26448,13 @@
                               "instrumentType": "FixedLeg"
                             },
                             "additionalPayments": [],
+                            "tradingConventions": {
+                              "priceScaleFactor": 1,
+                              "minimumOrderSize": 0,
+                              "minimumOrderIncrement": 0,
+                              "priceQuotationType": "Clean",
+                              "priceFractionConvention": "Decimal"
+                            },
                             "instrumentType": "InflationSwap"
                           }
                         ],
@@ -26691,6 +26733,13 @@
                           "instrumentType": "FixedLeg"
                         },
                         "additionalPayments": [],
+                        "tradingConventions": {
+                          "priceScaleFactor": 1,
+                          "minimumOrderSize": 0,
+                          "minimumOrderIncrement": 0,
+                          "priceQuotationType": "Clean",
+                          "priceFractionConvention": "Decimal"
+                        },
                         "instrumentType": "InflationSwap"
                       },
                       {
@@ -26758,6 +26807,13 @@
                           "instrumentType": "FixedLeg"
                         },
                         "additionalPayments": [],
+                        "tradingConventions": {
+                          "priceScaleFactor": 1,
+                          "minimumOrderSize": 0,
+                          "minimumOrderIncrement": 0,
+                          "priceQuotationType": "Clean",
+                          "priceFractionConvention": "Decimal"
+                        },
                         "instrumentType": "InflationSwap"
                       }
                     ],
@@ -26960,6 +27016,13 @@
                           "instrumentType": "FixedLeg"
                         },
                         "additionalPayments": [],
+                        "tradingConventions": {
+                          "priceScaleFactor": 1,
+                          "minimumOrderSize": 0,
+                          "minimumOrderIncrement": 0,
+                          "priceQuotationType": "Clean",
+                          "priceFractionConvention": "Decimal"
+                        },
                         "instrumentType": "InflationSwap"
                       },
                       {
@@ -27027,6 +27090,13 @@
                           "instrumentType": "FixedLeg"
                         },
                         "additionalPayments": [],
+                        "tradingConventions": {
+                          "priceScaleFactor": 1,
+                          "minimumOrderSize": 0,
+                          "minimumOrderIncrement": 0,
+                          "priceQuotationType": "Clean",
+                          "priceFractionConvention": "Decimal"
+                        },
                         "instrumentType": "InflationSwap"
                       }
                     ],
@@ -27229,6 +27299,13 @@
                           "instrumentType": "FixedLeg"
                         },
                         "additionalPayments": [],
+                        "tradingConventions": {
+                          "priceScaleFactor": 1,
+                          "minimumOrderSize": 0,
+                          "minimumOrderIncrement": 0,
+                          "priceQuotationType": "Clean",
+                          "priceFractionConvention": "Decimal"
+                        },
                         "instrumentType": "InflationSwap"
                       },
                       {
@@ -27296,6 +27373,13 @@
                           "instrumentType": "FixedLeg"
                         },
                         "additionalPayments": [],
+                        "tradingConventions": {
+                          "priceScaleFactor": 1,
+                          "minimumOrderSize": 0,
+                          "minimumOrderIncrement": 0,
+                          "priceQuotationType": "Clean",
+                          "priceFractionConvention": "Decimal"
+                        },
                         "instrumentType": "InflationSwap"
                       }
                     ],
@@ -27498,6 +27582,13 @@
                           "instrumentType": "FixedLeg"
                         },
                         "additionalPayments": [],
+                        "tradingConventions": {
+                          "priceScaleFactor": 1,
+                          "minimumOrderSize": 0,
+                          "minimumOrderIncrement": 0,
+                          "priceQuotationType": "Clean",
+                          "priceFractionConvention": "Decimal"
+                        },
                         "instrumentType": "InflationSwap"
                       },
                       {
@@ -27565,6 +27656,13 @@
                           "instrumentType": "FixedLeg"
                         },
                         "additionalPayments": [],
+                        "tradingConventions": {
+                          "priceScaleFactor": 1,
+                          "minimumOrderSize": 0,
+                          "minimumOrderIncrement": 0,
+                          "priceQuotationType": "Clean",
+                          "priceFractionConvention": "Decimal"
+                        },
                         "instrumentType": "InflationSwap"
                       }
                     ],
@@ -54627,7 +54725,8 @@
                 "recipeId": {
                   "scope": "Finbourne-Examples",
                   "code": "SupplementaryReportingRecipe"
-                }
+                },
+                "useNavTypeAdditionalRecipes": false
               }
             },
             "application/json": {
@@ -54672,7 +54771,8 @@
                 "recipeId": {
                   "scope": "Finbourne-Examples",
                   "code": "SupplementaryReportingRecipe"
-                }
+                },
+                "useNavTypeAdditionalRecipes": false
               }
             },
             "text/json": {
@@ -54717,7 +54817,8 @@
                 "recipeId": {
                   "scope": "Finbourne-Examples",
                   "code": "SupplementaryReportingRecipe"
-                }
+                },
+                "useNavTypeAdditionalRecipes": false
               }
             },
             "application/*+json": {
@@ -54762,7 +54863,8 @@
                 "recipeId": {
                   "scope": "Finbourne-Examples",
                   "code": "SupplementaryReportingRecipe"
-                }
+                },
+                "useNavTypeAdditionalRecipes": false
               }
             }
           }
@@ -90732,6 +90834,18 @@
               "maxLength": 256,
               "minLength": 1,
               "type": "string"
+            }
+          },
+          {
+            "name": "instrumentScope",
+            "in": "query",
+            "description": "The scope in which to resolve an instrument that the definition identifies, such as the MasteredInstrument asset of a TotalReturnSwap. When not supplied the scope is 'default'.",
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9\\-_]+$",
+              "type": "string",
+              "default": "default"
             }
           }
         ],
@@ -161795,7 +161909,8 @@
                 "maxValue": 10,
                 "start": 0,
                 "cycle": false,
-                "pattern": "TXN-{{seqValue}}"
+                "pattern": "TXN-{{seqValue}}",
+                "purpose": "TransactionId"
               }
             },
             "application/json": {
@@ -161809,7 +161924,8 @@
                 "maxValue": 10,
                 "start": 0,
                 "cycle": false,
-                "pattern": "TXN-{{seqValue}}"
+                "pattern": "TXN-{{seqValue}}",
+                "purpose": "TransactionId"
               }
             },
             "text/json": {
@@ -161823,7 +161939,8 @@
                 "maxValue": 10,
                 "start": 0,
                 "cycle": false,
-                "pattern": "TXN-{{seqValue}}"
+                "pattern": "TXN-{{seqValue}}",
+                "purpose": "TransactionId"
               }
             },
             "application/*+json": {
@@ -161837,7 +161954,8 @@
                 "maxValue": 10,
                 "start": 0,
                 "cycle": false,
-                "pattern": "TXN-{{seqValue}}"
+                "pattern": "TXN-{{seqValue}}",
+                "purpose": "TransactionId"
               }
             }
           },
@@ -161862,7 +161980,8 @@
                   "start": 1,
                   "value": 3,
                   "cycle": false,
-                  "pattern": "TXN-{{seqValue}}"
+                  "pattern": "TXN-{{seqValue}}",
+                  "purpose": "TransactionId"
                 }
               },
               "application/json": {
@@ -161880,7 +161999,8 @@
                   "start": 1,
                   "value": 3,
                   "cycle": false,
-                  "pattern": "TXN-{{seqValue}}"
+                  "pattern": "TXN-{{seqValue}}",
+                  "purpose": "TransactionId"
                 }
               },
               "text/json": {
@@ -161898,7 +162018,8 @@
                   "start": 1,
                   "value": 3,
                   "cycle": false,
-                  "pattern": "TXN-{{seqValue}}"
+                  "pattern": "TXN-{{seqValue}}",
+                  "purpose": "TransactionId"
                 }
               }
             }
@@ -161995,7 +162116,8 @@
                   "start": 1,
                   "value": 3,
                   "cycle": false,
-                  "pattern": "TXN-{{seqValue}}"
+                  "pattern": "TXN-{{seqValue}}",
+                  "purpose": "TransactionId"
                 }
               },
               "application/json": {
@@ -162013,7 +162135,8 @@
                   "start": 1,
                   "value": 3,
                   "cycle": false,
-                  "pattern": "TXN-{{seqValue}}"
+                  "pattern": "TXN-{{seqValue}}",
+                  "purpose": "TransactionId"
                 }
               },
               "text/json": {
@@ -162031,7 +162154,8 @@
                   "start": 1,
                   "value": 3,
                   "cycle": false,
-                  "pattern": "TXN-{{seqValue}}"
+                  "pattern": "TXN-{{seqValue}}",
+                  "purpose": "TransactionId"
                 }
               }
             }
@@ -162260,6 +162384,180 @@
                     "TXN-1",
                     "TXN-2"
                   ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The details of the input related failure",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": []
+          }
+        ],
+        "x-fbn-apistatus": "EarlyAccess"
+      }
+    },
+    "/api/sequences/{scope}/{code}/purpose": {
+      "put": {
+        "tags": [
+          "Sequences"
+        ],
+        "summary": "[EARLY ACCESS] SetSequencePurpose: Set the purpose of a sequence",
+        "description": "Set, change or clear what an existing sequence is intended to be used for. Nothing else about the sequence changes: it keeps its scope, code, pattern and bounds, and carries on from its last used value.",
+        "operationId": "SetSequencePurpose",
+        "parameters": [
+          {
+            "name": "scope",
+            "in": "path",
+            "description": "Scope of the sequence.",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9\\-_]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "code",
+            "in": "path",
+            "description": "Code of the sequence. This together with stated scope uniquely identifies the sequence.",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9\\-_]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "The purpose to give the sequence",
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetSequencePurposeRequest"
+              },
+              "example": {
+                "purpose": "TransactionId"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetSequencePurposeRequest"
+              },
+              "example": {
+                "purpose": "TransactionId"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetSequencePurposeRequest"
+              },
+              "example": {
+                "purpose": "TransactionId"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetSequencePurposeRequest"
+              },
+              "example": {
+                "purpose": "TransactionId"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The sequence with its new purpose",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/SequenceDefinition"
+                },
+                "example": {
+                  "id": {
+                    "scope": "TestScope",
+                    "code": "TestCode"
+                  },
+                  "increment": 1,
+                  "minValue": 0,
+                  "maxValue": 10,
+                  "start": 1,
+                  "value": 3,
+                  "cycle": false,
+                  "pattern": "TXN-{{seqValue}}",
+                  "purpose": "TransactionId"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SequenceDefinition"
+                },
+                "example": {
+                  "id": {
+                    "scope": "TestScope",
+                    "code": "TestCode"
+                  },
+                  "increment": 1,
+                  "minValue": 0,
+                  "maxValue": 10,
+                  "start": 1,
+                  "value": 3,
+                  "cycle": false,
+                  "pattern": "TXN-{{seqValue}}",
+                  "purpose": "TransactionId"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SequenceDefinition"
+                },
+                "example": {
+                  "id": {
+                    "scope": "TestScope",
+                    "code": "TestCode"
+                  },
+                  "increment": 1,
+                  "minValue": 0,
+                  "maxValue": 10,
+                  "start": 1,
+                  "value": 3,
+                  "cycle": false,
+                  "pattern": "TXN-{{seqValue}}",
+                  "purpose": "TransactionId"
                 }
               }
             }
@@ -224159,6 +224457,9 @@
                 "description": "Holiday calendars for the maturity-to-settlement date calculation.",
                 "nullable": true
               },
+              "tradingConventions": {
+                "$ref": "#/components/schemas/TradingConventions"
+              },
               "underlying": {
                 "$ref": "#/components/schemas/MasteredInstrument"
               },
@@ -229168,7 +229469,7 @@
               },
               "paymentDate": {
                 "type": "string",
-                "description": "Date on which the fee is paid. Required when a CashOfferElection or a fee-bearing ConsentGrantedElection is offered; otherwise must be null.",
+                "description": "Date on which the fee is paid. Required when a CashOfferElection, a SecurityOfferElection or a fee-bearing ConsentGrantedElection is offered; otherwise must be null.",
                 "format": "date-time",
                 "nullable": true
               },
@@ -229210,6 +229511,39 @@
                   "$ref": "#/components/schemas/AbstainElection"
                 },
                 "description": "List of possible abstain elections for this event (ABST).",
+                "nullable": true
+              },
+              "securityOfferElections": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/SecurityOfferElection"
+                },
+                "description": "Options that pay units of the NewInstrument to the holder who chooses them, whatever the vote: for example a consent fee paid only in additional notes. Keys are free-form and unique across all election lists. The UnitsRatio gives the new units per unit held (UnitScaleType must be NEWO or absent). Voluntary events only; a Voluntary event still needs at least one lapse election.",
+                "nullable": true
+              },
+              "newInstrument": {
+                "$ref": "#/components/schemas/NewInstrument"
+              },
+              "fractionalUnitsCashPrice": {
+                "type": "number",
+                "description": "Optional. The cash price per unit paid in lieu of the fractional units of the NewInstrument.",
+                "format": "double",
+                "nullable": true
+              },
+              "fractionalUnitsCashCurrency": {
+                "type": "string",
+                "description": "Optional. The currency of the cash paid in lieu of fractional units of the NewInstrument.",
+                "nullable": true
+              },
+              "fractionalUnitsRoundingConvention": {
+                "type": "string",
+                "description": "The convention used to round the fractional units entitlement. Null defaults to Floor. BuyUp is not supported on this event. Available values: Floor, Ceiling, RoundHalfUp, RoundHalfDown, RoundToDecimalPlaces, BuyUp, BankerRounding.",
+                "nullable": true
+              },
+              "fractionalUnitsDecimalPlaces": {
+                "type": "integer",
+                "description": "The number of decimal places to round to when FractionalUnitsRoundingConvention is RoundToDecimalPlaces.",
+                "format": "int32",
                 "nullable": true
               },
               "instrumentEventType": {
@@ -231833,6 +232167,11 @@
             "pattern": "^[A-Za-z0-9_-]*\\{\\{seqValue\\}\\}[A-Za-z0-9_-]*$",
             "type": "string",
             "description": "The pattern to be used to generate next values in the sequence. Defaults to null if not provided.",
+            "nullable": true
+          },
+          "purpose": {
+            "type": "string",
+            "description": "What the values of the sequence are intended to be used for. The purpose is descriptive and does not restrict where the sequence can be used. Defaults to null if not provided. Available values: TransactionId, SettlementInstructionId, OrderId, BlockId, PlacementId, ExecutionId, AllocationId, PaymentInstructionId, PaymentRecordId.",
             "nullable": true
           }
         },
@@ -246706,6 +247045,9 @@
               "timeZoneConventions": {
                 "$ref": "#/components/schemas/TimeZoneConventions"
               },
+              "tradingConventions": {
+                "$ref": "#/components/schemas/TradingConventions"
+              },
               "instrumentType": {
                 "enum": [
                   "QuotedSecurity",
@@ -250635,6 +250977,18 @@
           },
           "recipeId": {
             "$ref": "#/components/schemas/ResourceId"
+          },
+          "additionalRecipes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdditionalRecipeReference"
+            },
+            "description": "Further recipes to value the same request under, each returned as one block of additionalResults as if it were the NAV type's recipe. Early access: off unless enabled for the client.\r\nEach block keeps the NAV type's portfolios, timeline, closed period, pricing basis and notional dealing cost table. Not supported in audit mode.",
+            "nullable": true
+          },
+          "useNavTypeAdditionalRecipes": {
+            "type": "boolean",
+            "description": "Also value under the additional recipes stored on the NAV type. A NAV type cannot store them yet, so this has no effect today."
           }
         },
         "additionalProperties": false,
@@ -256278,6 +256632,9 @@
               "timeZoneConventions": {
                 "$ref": "#/components/schemas/TimeZoneConventions"
               },
+              "tradingConventions": {
+                "$ref": "#/components/schemas/TradingConventions"
+              },
               "legs": {
                 "type": "array",
                 "items": {
@@ -259427,6 +259784,9 @@
               },
               "cancelSchedule": {
                 "$ref": "#/components/schemas/CancelSchedule"
+              },
+              "tradingConventions": {
+                "$ref": "#/components/schemas/TradingConventions"
               },
               "instrumentType": {
                 "enum": [
@@ -291581,6 +291941,11 @@
             "description": "The pattern to be used to generate next values in the sequence.",
             "nullable": true
           },
+          "purpose": {
+            "type": "string",
+            "description": "What the values of the sequence are intended to be used for. Null if the sequence has no purpose. Available values: TransactionId, SettlementInstructionId, OrderId, BlockId, PlacementId, ExecutionId, AllocationId, PaymentInstructionId, PaymentRecordId.",
+            "nullable": true
+          },
           "links": {
             "type": "array",
             "items": {
@@ -292007,6 +292372,17 @@
               "$ref": "#/components/schemas/Property"
             },
             "description": "Properties to set for a Person. All time-variant properties must have same EffectiveFrom date. Properties not included in the request will not be amended."
+          }
+        },
+        "additionalProperties": false
+      },
+      "SetSequencePurposeRequest": {
+        "type": "object",
+        "properties": {
+          "purpose": {
+            "type": "string",
+            "description": "What the values of the sequence are intended to be used for. Replaces any purpose the sequence already has. Leave out or set to null to clear the purpose. Available values: TransactionId, SettlementInstructionId, OrderId, BlockId, PlacementId, ExecutionId, AllocationId, PaymentInstructionId, PaymentRecordId.",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -294002,7 +294378,7 @@
           },
           "swingDirection": {
             "type": "string",
-            "description": "Offer when a net inflow swung the price up, Bid when a net outflow swung it down. Absent when the price did not swing.",
+            "description": "Offer when a net inflow swung the price up, Bid when a net outflow swung it down. Absent when the price did not swing, and when it moved from a Bid or Offer baseline to the mid.",
             "nullable": true
           },
           "swingFrom": {
@@ -294012,7 +294388,7 @@
           },
           "perValuationSource": {
             "type": "string",
-            "description": "Bid or Offer when the dealing price is that side's share class price read as published, from a Bid or Offer baseline or a Market swing. Absent when the price is the mid or a stored spread was applied to it.",
+            "description": "Bid or Offer when the dealing price is that side's share class price read as published, from a Bid or Offer baseline or a Market swing. Mid when the price moved from a Bid or Offer baseline to the struck mid. Absent when the price is the mid of a Mid baseline or a stored spread was applied to it.",
             "nullable": true
           },
           "spreadBps": {
@@ -294023,7 +294399,7 @@
           },
           "perValuationIncludesNdc": {
             "type": "boolean",
-            "description": "Whether the Bid or Offer price in perValuationSource was read including notional dealing costs. Absent when perValuationSource is.",
+            "description": "Whether the Bid or Offer price in perValuationSource was read including notional dealing costs. Absent when perValuationSource is absent or Mid.",
             "nullable": true
           }
         },
@@ -306371,7 +306747,7 @@
           "type": {
             "minLength": 1,
             "type": "string",
-            "description": "What kind of finding this is. 'OwnershipDrift': a fund structure holder's declared sharing percentage in a held member differs from the share its contributions make of that member's capital by enough to misallocate more of the period's P&L than the holder's drift materiality warning amount allows. 'FeeStrikeFailed': the fees struck when the valuation point was last created or updated failed, so its lines carry no fee transactions and it cannot be accepted until they are struck again. 'FeeInvoiceOutsideTolerance': the invoices booked for a fee in the valuation point's window, tagged with a Transaction/<fund scope>/InvoicedFeeCode property, differ from the fee's accrual for the period they cover by more than its Fee/<scope>/InvoiceTolerance, or else its fund's Fund/<scope>/InvoiceTolerance, allows; they are booked as they are. 'FeeInvoiceNotChecked': such an invoice could not be checked, because no final valuation point holds its period's accrual, it is not in the fee's currency, or the tolerance cannot be read. Neither stops the valuation point. 'PrepaidFeeSplitStale': a partnership fund's prepaid management fee period that ended more than 366 days before the valuation point, outside the year its valuation points re-split, had a transaction other than a fee booked, amended or cancelled in it since its split between the fee payable and the receivable from the manager was written, so the split may be out of date: re-split the period with the fund's fees/$resplit endpoint, which is post-close activity if the period is final. 'PrepaidFeeResplitFailed': a partnership fund's estimate could not re-split the prepaid management fee periods in its year when it was struck, so it was struck on their split as it stood and cannot be accepted until they are re-split: correct the cause and strike the estimate again."
+            "description": "What kind of finding this is. 'OwnershipDrift': a fund structure holder's declared sharing percentage in a held member differs from the share its contributions make of that member's capital by enough to misallocate more of the period's P&L than the holder's drift materiality warning amount allows. 'FeeStrikeFailed': the fees struck when the valuation point was last created or updated failed, so its lines carry no fee transactions and it cannot be accepted until they are struck again. 'FeeInvoiceOutsideTolerance': the invoices booked for a fee in the valuation point's window, tagged with a Transaction/<fund scope>/InvoicedFeeCode property, differ from the fee's accrual for the period they cover by more than its Fee/<scope>/InvoiceTolerance, or else its fund's Fund/<scope>/InvoiceTolerance, allows; they are booked as they are. 'FeeInvoiceNotChecked': such an invoice could not be checked, because no final valuation point holds its period's accrual, it is not in the fee's currency, or the tolerance cannot be read. Neither stops the valuation point. 'PrepaidFeeSplitStale': a partnership fund's prepaid management fee period that ended more than 366 days before the valuation point, outside the year its valuation points re-split, had a transaction other than a fee booked, amended or cancelled in it since its split between the fee payable and the receivable from the manager was written, so the split may be out of date: re-split the period with the fund's fees/$resplit endpoint, which is post-close activity if the period is final. 'PrepaidFeeResplitFailed': a partnership fund's estimate could not re-split the prepaid management fee periods in its year when it was struck, so it was struck on their split as it stood and cannot be accepted until they are re-split: correct the cause and strike the estimate again. 'WithholdingTaxReclaimClaimsFlagged': the fund has withholding tax reclaim claims with a flag at the valuation point's effective date, as the claims list shows them when the valuation point is accepted. 'WithholdingTaxReclaimClaimsNotChecked': the acceptance could not read the fund's reclaim claims. Only the response of an acceptance carries these two, and neither stops it."
           },
           "message": {
             "minLength": 1,
@@ -306384,7 +306760,7 @@
               "type": "string",
               "nullable": true
             },
-            "description": "The values the finding was made on, by name. For 'OwnershipDrift': holder, member, declaredShare, actualShare, delta (actual less declared) and impact (the P&L the drift would misallocate this period). For 'FeeStrikeFailed': failureType and failureMessage, the cause of the failed strike. For 'FeeInvoiceOutsideTolerance': feeCode, feeName, periodEnd (the payable date ending the period), accrualValuationPoint, currency, accrual, invoice, difference (invoice less accrual), differencePercent, tolerancePercent, toleranceFloor, tolerance (the larger of the percentage of the accrual and the floor), toleranceProperty and transactionIds. For 'FeeInvoiceNotChecked': feeCode, feeName, reason (AccrualNotFound, CurrencyMismatch or ToleranceUnreadable), transactionIds, and the figures it was found on. For 'PrepaidFeeSplitStale': prepaidRunId, periodStart, periodEnd and transactionIds (the transactions changed in the period since its split was written). For 'PrepaidFeeResplitFailed': failureType and failureMessage, the cause of the failed re-split.",
+            "description": "The values the finding was made on, by name. For 'OwnershipDrift': holder, member, declaredShare, actualShare, delta (actual less declared) and impact (the P&L the drift would misallocate this period). For 'FeeStrikeFailed': failureType and failureMessage, the cause of the failed strike. For 'FeeInvoiceOutsideTolerance': feeCode, feeName, periodEnd (the payable date ending the period), accrualValuationPoint, currency, accrual, invoice, difference (invoice less accrual), differencePercent, tolerancePercent, toleranceFloor, tolerance (the larger of the percentage of the accrual and the floor), toleranceProperty and transactionIds. For 'FeeInvoiceNotChecked': feeCode, feeName, reason (AccrualNotFound, CurrencyMismatch or ToleranceUnreadable), transactionIds, and the figures it was found on. For 'PrepaidFeeSplitStale': prepaidRunId, periodStart, periodEnd and transactionIds (the transactions changed in the period since its split was written). For 'PrepaidFeeResplitFailed': failureType and failureMessage, the cause of the failed re-split. For 'WithholdingTaxReclaimClaimsFlagged': flaggedClaimCount (the claims with one flag or more, each counted once), and for each flag the number of claims that show it, under the flag's name with a lower case first letter, such as expired or cashHeld.",
             "nullable": true
           }
         },

@@ -1657,6 +1657,7 @@ export * from './setLegalEntityIdentifiersRequest';
 export * from './setLegalEntityPropertiesRequest';
 export * from './setPersonIdentifiersRequest';
 export * from './setPersonPropertiesRequest';
+export * from './setSequencePurposeRequest';
 export * from './setShareClassInstrumentsRequest';
 export * from './settlementActivity';
 export * from './settlementActivityQuery';
@@ -3720,6 +3721,7 @@ import { SetLegalEntityIdentifiersRequest } from './setLegalEntityIdentifiersReq
 import { SetLegalEntityPropertiesRequest } from './setLegalEntityPropertiesRequest';
 import { SetPersonIdentifiersRequest } from './setPersonIdentifiersRequest';
 import { SetPersonPropertiesRequest } from './setPersonPropertiesRequest';
+import { SetSequencePurposeRequest } from './setSequencePurposeRequest';
 import { SetShareClassInstrumentsRequest } from './setShareClassInstrumentsRequest';
 import { SettlementActivity } from './settlementActivity';
 import { SettlementActivityQuery } from './settlementActivityQuery';
@@ -6559,6 +6561,7 @@ let typeMap: {[index: string]: any} = {
     "SetLegalEntityPropertiesRequest": SetLegalEntityPropertiesRequest,
     "SetPersonIdentifiersRequest": SetPersonIdentifiersRequest,
     "SetPersonPropertiesRequest": SetPersonPropertiesRequest,
+    "SetSequencePurposeRequest": SetSequencePurposeRequest,
     "SetShareClassInstrumentsRequest": SetShareClassInstrumentsRequest,
     "SettlementActivity": SettlementActivity,
     "SettlementActivityQuery": SettlementActivityQuery,
