@@ -683,6 +683,7 @@ export * from './facilityReseedFlow';
 export * from './facilityReseedResult';
 export * from './fee';
 export * from './feeAccrual';
+export * from './feeCalculationBaseKey';
 export * from './feeCalculationDetails';
 export * from './feeCalculationRequest';
 export * from './feeDefinition';
@@ -1520,6 +1521,7 @@ export * from './resourceListOfConstituentsAdjustmentHeader';
 export * from './resourceListOfCorporateAction';
 export * from './resourceListOfDataType';
 export * from './resourceListOfExecution';
+export * from './resourceListOfFeeCalculationBaseKey';
 export * from './resourceListOfFeeRule';
 export * from './resourceListOfFundTaxExceptionItem';
 export * from './resourceListOfGetCounterpartyAgreementResponse';
@@ -2752,6 +2754,7 @@ import { FacilityReseedFlow } from './facilityReseedFlow';
 import { FacilityReseedResult } from './facilityReseedResult';
 import { Fee } from './fee';
 import { FeeAccrual } from './feeAccrual';
+import { FeeCalculationBaseKey } from './feeCalculationBaseKey';
 import { FeeCalculationDetails } from './feeCalculationDetails';
 import { FeeCalculationRequest } from './feeCalculationRequest';
 import { FeeDefinition } from './feeDefinition';
@@ -3589,6 +3592,7 @@ import { ResourceListOfConstituentsAdjustmentHeader } from './resourceListOfCons
 import { ResourceListOfCorporateAction } from './resourceListOfCorporateAction';
 import { ResourceListOfDataType } from './resourceListOfDataType';
 import { ResourceListOfExecution } from './resourceListOfExecution';
+import { ResourceListOfFeeCalculationBaseKey } from './resourceListOfFeeCalculationBaseKey';
 import { ResourceListOfFeeRule } from './resourceListOfFeeRule';
 import { ResourceListOfFundTaxExceptionItem } from './resourceListOfFundTaxExceptionItem';
 import { ResourceListOfGetCounterpartyAgreementResponse } from './resourceListOfGetCounterpartyAgreementResponse';
@@ -5599,6 +5603,7 @@ let typeMap: {[index: string]: any} = {
     "FacilityReseedResult": FacilityReseedResult,
     "Fee": Fee,
     "FeeAccrual": FeeAccrual,
+    "FeeCalculationBaseKey": FeeCalculationBaseKey,
     "FeeCalculationDetails": FeeCalculationDetails,
     "FeeCalculationRequest": FeeCalculationRequest,
     "FeeDefinition": FeeDefinition,
@@ -6436,6 +6441,7 @@ let typeMap: {[index: string]: any} = {
     "ResourceListOfCorporateAction": ResourceListOfCorporateAction,
     "ResourceListOfDataType": ResourceListOfDataType,
     "ResourceListOfExecution": ResourceListOfExecution,
+    "ResourceListOfFeeCalculationBaseKey": ResourceListOfFeeCalculationBaseKey,
     "ResourceListOfFeeRule": ResourceListOfFeeRule,
     "ResourceListOfFundTaxExceptionItem": ResourceListOfFundTaxExceptionItem,
     "ResourceListOfGetCounterpartyAgreementResponse": ResourceListOfGetCounterpartyAgreementResponse,

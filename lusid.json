@@ -9,7 +9,7 @@
       "url": "https://www.finbourne.com",
       "email": "info@finbourne.com"
     },
-    "version": "2.0.1791",
+    "version": "2.0.1792",
     "x-logo": {
       "url": "https://www.lusid.com/app/assets/logo_white.png",
       "backgroundColor": "#415464"
@@ -59558,6 +59558,391 @@
               "text/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ManagementFeeResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The details of the input related failure",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": []
+          }
+        ],
+        "x-fbn-apistatus": "EarlyAccess"
+      }
+    },
+    "/api/funds/{scope}/{code}/fees/$calculationbasekeys": {
+      "get": {
+        "tags": [
+          "Funds"
+        ],
+        "summary": "[EARLY ACCESS] ListFeeCalculationBaseKeys: List the keys the calculation base of a Fee can use.",
+        "description": "List every key the CalculationBase of a Fee of the specified Fund can use, with the ids its FundConfiguration defines.",
+        "operationId": "ListFeeCalculationBaseKeys",
+        "parameters": [
+          {
+            "name": "scope",
+            "in": "path",
+            "description": "The scope of the Fund.",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9\\-_]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "code",
+            "in": "path",
+            "description": "The code of the Fund. Together with the scope this uniquely identifies the Fund.",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9\\-_]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "navTypeCode",
+            "in": "query",
+            "description": "When provided, lists the keys of a Fee against the specified NAV Type, with the bucket ids of the bucket sets that apply to it, otherwise the Primary NAV Type will be used.",
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9\\-_]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "asAt",
+            "in": "query",
+            "description": "The asAt datetime at which to read the Fund and its FundConfiguration. Defaults to returning the latest version if not specified.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "x-nullable": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The keys the calculation base of a Fee of the requested Fund can use.",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResourceListOfFeeCalculationBaseKey"
+                },
+                "example": {
+                  "values": [
+                    {
+                      "key": "GAV",
+                      "feeLevel": "Fund",
+                      "isPrevious": false,
+                      "valueType": "Amount",
+                      "currency": "Fund",
+                      "isDeprecated": false,
+                      "displayName": "GAV",
+                      "displayGroup": "Current / Fund"
+                    },
+                    {
+                      "key": "Previous.Dealing[{index}]",
+                      "feeLevel": "Fund",
+                      "isPrevious": true,
+                      "indexType": "FundConfigurationId",
+                      "indexValues": [
+                        "Redemptions",
+                        "Subscriptions"
+                      ],
+                      "valueType": "Amount",
+                      "currency": "Fund",
+                      "isDeprecated": false,
+                      "displayName": "Dealing (bucket)",
+                      "displayGroup": "Previous / Fund"
+                    },
+                    {
+                      "key": "Fees[{index}].PreviousAccrual",
+                      "feeLevel": "Fund",
+                      "isPrevious": false,
+                      "indexType": "FeeCode",
+                      "valueType": "Amount",
+                      "currency": "Fund",
+                      "isDeprecated": true,
+                      "displayName": "Fee accrual brought forward, old term (fee)",
+                      "displayGroup": "Current / Fund"
+                    },
+                    {
+                      "key": "ShareClass.Properties[{index}]",
+                      "feeLevel": "ShareClass",
+                      "isPrevious": false,
+                      "indexType": "PropertyKey",
+                      "propertyDomain": "Instrument",
+                      "isDeprecated": false,
+                      "displayName": "Share class property (property)",
+                      "displayGroup": "Current / Share class"
+                    },
+                    {
+                      "key": "ShareClass.CapitalRatio",
+                      "feeLevel": "ShareClass",
+                      "isPrevious": false,
+                      "valueType": "Ratio",
+                      "isDeprecated": false,
+                      "displayName": "Capital ratio",
+                      "displayGroup": "Current / Share class"
+                    },
+                    {
+                      "key": "ShareClass.Previous.UnitPrice",
+                      "feeLevel": "ShareClass",
+                      "isPrevious": true,
+                      "valueType": "Price",
+                      "currency": "ShareClass",
+                      "isDeprecated": false,
+                      "displayName": "Unit price",
+                      "displayGroup": "Previous / Share class"
+                    },
+                    {
+                      "key": "ShareClass.Holdings['{index}'].ShareClassCcyMarketValue",
+                      "feeLevel": "ShareClass",
+                      "isPrevious": false,
+                      "indexType": "HoldingsFilter",
+                      "filterPropertyDomains": [
+                        "Instrument",
+                        "Transaction"
+                      ],
+                      "filterBuiltInKeys": [
+                        "Instrument/default/LusidInstrumentId",
+                        "Instrument/default/InstrumentType"
+                      ],
+                      "valueType": "Amount",
+                      "currency": "ShareClass",
+                      "isDeprecated": false,
+                      "displayName": "Market value of holdings (filter, class currency)",
+                      "displayGroup": "Current / Share class"
+                    }
+                  ],
+                  "href": "http://example.com/api/funds/FundScope/FundCode/fees/$calculationbasekeys",
+                  "links": []
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResourceListOfFeeCalculationBaseKey"
+                },
+                "example": {
+                  "values": [
+                    {
+                      "key": "GAV",
+                      "feeLevel": "Fund",
+                      "isPrevious": false,
+                      "valueType": "Amount",
+                      "currency": "Fund",
+                      "isDeprecated": false,
+                      "displayName": "GAV",
+                      "displayGroup": "Current / Fund"
+                    },
+                    {
+                      "key": "Previous.Dealing[{index}]",
+                      "feeLevel": "Fund",
+                      "isPrevious": true,
+                      "indexType": "FundConfigurationId",
+                      "indexValues": [
+                        "Redemptions",
+                        "Subscriptions"
+                      ],
+                      "valueType": "Amount",
+                      "currency": "Fund",
+                      "isDeprecated": false,
+                      "displayName": "Dealing (bucket)",
+                      "displayGroup": "Previous / Fund"
+                    },
+                    {
+                      "key": "Fees[{index}].PreviousAccrual",
+                      "feeLevel": "Fund",
+                      "isPrevious": false,
+                      "indexType": "FeeCode",
+                      "valueType": "Amount",
+                      "currency": "Fund",
+                      "isDeprecated": true,
+                      "displayName": "Fee accrual brought forward, old term (fee)",
+                      "displayGroup": "Current / Fund"
+                    },
+                    {
+                      "key": "ShareClass.Properties[{index}]",
+                      "feeLevel": "ShareClass",
+                      "isPrevious": false,
+                      "indexType": "PropertyKey",
+                      "propertyDomain": "Instrument",
+                      "isDeprecated": false,
+                      "displayName": "Share class property (property)",
+                      "displayGroup": "Current / Share class"
+                    },
+                    {
+                      "key": "ShareClass.CapitalRatio",
+                      "feeLevel": "ShareClass",
+                      "isPrevious": false,
+                      "valueType": "Ratio",
+                      "isDeprecated": false,
+                      "displayName": "Capital ratio",
+                      "displayGroup": "Current / Share class"
+                    },
+                    {
+                      "key": "ShareClass.Previous.UnitPrice",
+                      "feeLevel": "ShareClass",
+                      "isPrevious": true,
+                      "valueType": "Price",
+                      "currency": "ShareClass",
+                      "isDeprecated": false,
+                      "displayName": "Unit price",
+                      "displayGroup": "Previous / Share class"
+                    },
+                    {
+                      "key": "ShareClass.Holdings['{index}'].ShareClassCcyMarketValue",
+                      "feeLevel": "ShareClass",
+                      "isPrevious": false,
+                      "indexType": "HoldingsFilter",
+                      "filterPropertyDomains": [
+                        "Instrument",
+                        "Transaction"
+                      ],
+                      "filterBuiltInKeys": [
+                        "Instrument/default/LusidInstrumentId",
+                        "Instrument/default/InstrumentType"
+                      ],
+                      "valueType": "Amount",
+                      "currency": "ShareClass",
+                      "isDeprecated": false,
+                      "displayName": "Market value of holdings (filter, class currency)",
+                      "displayGroup": "Current / Share class"
+                    }
+                  ],
+                  "href": "http://example.com/api/funds/FundScope/FundCode/fees/$calculationbasekeys",
+                  "links": []
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResourceListOfFeeCalculationBaseKey"
+                },
+                "example": {
+                  "values": [
+                    {
+                      "key": "GAV",
+                      "feeLevel": "Fund",
+                      "isPrevious": false,
+                      "valueType": "Amount",
+                      "currency": "Fund",
+                      "isDeprecated": false,
+                      "displayName": "GAV",
+                      "displayGroup": "Current / Fund"
+                    },
+                    {
+                      "key": "Previous.Dealing[{index}]",
+                      "feeLevel": "Fund",
+                      "isPrevious": true,
+                      "indexType": "FundConfigurationId",
+                      "indexValues": [
+                        "Redemptions",
+                        "Subscriptions"
+                      ],
+                      "valueType": "Amount",
+                      "currency": "Fund",
+                      "isDeprecated": false,
+                      "displayName": "Dealing (bucket)",
+                      "displayGroup": "Previous / Fund"
+                    },
+                    {
+                      "key": "Fees[{index}].PreviousAccrual",
+                      "feeLevel": "Fund",
+                      "isPrevious": false,
+                      "indexType": "FeeCode",
+                      "valueType": "Amount",
+                      "currency": "Fund",
+                      "isDeprecated": true,
+                      "displayName": "Fee accrual brought forward, old term (fee)",
+                      "displayGroup": "Current / Fund"
+                    },
+                    {
+                      "key": "ShareClass.Properties[{index}]",
+                      "feeLevel": "ShareClass",
+                      "isPrevious": false,
+                      "indexType": "PropertyKey",
+                      "propertyDomain": "Instrument",
+                      "isDeprecated": false,
+                      "displayName": "Share class property (property)",
+                      "displayGroup": "Current / Share class"
+                    },
+                    {
+                      "key": "ShareClass.CapitalRatio",
+                      "feeLevel": "ShareClass",
+                      "isPrevious": false,
+                      "valueType": "Ratio",
+                      "isDeprecated": false,
+                      "displayName": "Capital ratio",
+                      "displayGroup": "Current / Share class"
+                    },
+                    {
+                      "key": "ShareClass.Previous.UnitPrice",
+                      "feeLevel": "ShareClass",
+                      "isPrevious": true,
+                      "valueType": "Price",
+                      "currency": "ShareClass",
+                      "isDeprecated": false,
+                      "displayName": "Unit price",
+                      "displayGroup": "Previous / Share class"
+                    },
+                    {
+                      "key": "ShareClass.Holdings['{index}'].ShareClassCcyMarketValue",
+                      "feeLevel": "ShareClass",
+                      "isPrevious": false,
+                      "indexType": "HoldingsFilter",
+                      "filterPropertyDomains": [
+                        "Instrument",
+                        "Transaction"
+                      ],
+                      "filterBuiltInKeys": [
+                        "Instrument/default/LusidInstrumentId",
+                        "Instrument/default/InstrumentType"
+                      ],
+                      "valueType": "Amount",
+                      "currency": "ShareClass",
+                      "isDeprecated": false,
+                      "displayName": "Market value of holdings (filter, class currency)",
+                      "displayGroup": "Current / Share class"
+                    }
+                  ],
+                  "href": "http://example.com/api/funds/FundScope/FundCode/fees/$calculationbasekeys",
+                  "links": []
                 }
               }
             }
@@ -243664,7 +244049,7 @@
             "maxLength": 1024,
             "minLength": 0,
             "type": "string",
-            "description": "The calculation base for a Fee that is calculated using a percentage (TotalAnnualAccrualAmount and CalculationBase cannot both be present). An arithmetic expression (+, -, *, /, numeric literals) over data points from the valuation point being calculated and from the previous valuation point (via the \"Previous.\" prefix; these resolve to zero at a fund's first valuation point). All values are in the fund currency unless stated otherwise. When the Fee is a NonShareClassSpecific Fee (i.e: when ShareClasses contains no values), the available data points are: \"GAV\", \"NAVPreFees\" (GAV adjusted for external fees, before any fee accruals), \"Amount\" (the previous valuation point's NAV), \"Dealing[dealingFilterId]\", \"BackOut[backOutFilterId]\", \"PnL[pnlFilterId]\", \"ExternalFees[externalFeeFilterId]\", \"Fees[feeCode].Amount|TotalAccrual|PreviousTotalAccrual|CalculationBase\", \"Properties[Fund/scope/code]\" (numeric, non-derived fund properties), and under the \"Previous.\" prefix: \"Previous.GAV\", \"Previous.NAV\", \"Previous.Dealing[id]\", \"Previous.BackOut[id]\", \"Previous.PnL[id]\", \"Previous.ExternalFees[id]\" and \"Previous.Fees[feeCode].Amount|TotalAccrual|CalculationBase\". \"GAV\" is the gross asset value before any external fees, whereas \"Previous.GAV\" is the previous valuation point's reported GAV, which is after any external fees that apply to a PnL bucket; for a like-for-like period comparison use \"NAVPreFees\" against \"Previous.NAV\". \"ExternalFees[id]\" is the sum of the fund level external fees (positive amounts) and the share class external fees (booked as negative movements) matching the filter. Each id must be one the fund configuration defines: a filter id, or on a fund configuration with bucket sets, a bucket id of the apportionment bucket set of the matching bucket type (BackOut is not available with bucket sets). For example: \"10000.00\", \"GAV\", \"GAV - Fees[FeeCode1].Amount\", \"Previous.NAV - Dealing[Redemptions] + Dealing[Subscriptions]\". When the Fee is a ShareClass Fee (i.e: when ShareClasses contains at least one value), the same data points are available for the share class under the \"ShareClass.\" prefix (e.g. \"ShareClass.GAV\", \"ShareClass.Previous.NAV\", \"ShareClass.Fees[FeeCode1].Amount\"), with \"ShareClass.PreviousNAV\" as the previous NAV, plus \"ShareClass.DealingUnits[id]\", \"ShareClass.CapitalRatio\", \"ShareClass.Previous.SharesInIssue\", \"ShareClass.Previous.UnitPrice\", and the share class currency data points \"ShareClass.ShareClassCcyGAV\", \"ShareClass.ShareClassCcyPreviousNAV\", \"ShareClass.ShareClassCcyNAVPreFees\", \"ShareClass.ShareClassCcyGAVPreManagementFees\", \"ShareClass.ShareClassCcyPerformanceFeeGAV\", \"ShareClass.ShareClassToFundFxRate\", \"ShareClass.PreviousShareClassToFundFxRate\", \"ShareClass.Previous.ShareClassCcyGAV\" and \"ShareClass.Previous.ShareClassCcyNAV\". The expression must evaluate to a fund currency amount, so convert any share class currency data point explicitly, e.g. \"ShareClass.Previous.ShareClassCcyNAV * ShareClass.ShareClassToFundFxRate\". \"ShareClass.ExternalFees[id]\" and \"ShareClass.Previous.ExternalFees[id]\" are both the external fees booked to the share class itself. Two pre-defined bases control the order fees are calculated in: fees are calculated in three tiers, and a fee's tier is fixed by its calculation base at creation. \"GAVPreManagementFees\" (NAVPreFees less the accruals of all Ordinary tier fees) makes the fee a Management tier fee, calculated after all Ordinary fees. \"PerformanceFeeGAV\" (NAVPreFees less the accruals of all Ordinary and Management tier fees) makes the fee a Performance tier fee, calculated last. Any other base makes the fee an Ordinary tier fee. Fees in the same tier see the same pre-defined base value regardless of creation order, so each pre-defined base is the value of the fund after all external fees and all earlier tier fees have been applied, and a fee cannot reference the accrual of a fee in a later tier. The ShareClass forms (\"ShareClass.GAVPreManagementFees\", \"ShareClass.PerformanceFeeGAV\") use the share class NAVPreFees less that share class's earlier tier fee accruals, including its capital ratio share of fund level fees; their share class currency forms (\"ShareClass.ShareClassCcyGAVPreManagementFees\", \"ShareClass.ShareClassCcyPerformanceFeeGAV\") put the fee in the same tier. No floor is applied to any calculation base: a negative base produces a negative accrual.",
+            "description": "The calculation base for a Fee that is calculated using a percentage (TotalAnnualAccrualAmount and CalculationBase cannot both be present). An arithmetic expression (+, -, *, /, numeric literals) over data points from the valuation point being calculated and from the previous valuation point (via the \"Previous.\" prefix; these resolve to zero at a fund's first valuation point). All values are in the fund currency unless stated otherwise. When the Fee is a NonShareClassSpecific Fee (i.e: when ShareClasses contains no values), the available data points are: \"GAV\", \"NAVPreFees\" (GAV adjusted for external fees, before any fee accruals), \"Amount\" (the previous valuation point's NAV), \"Dealing[dealingFilterId]\", \"BackOut[backOutFilterId]\", \"PnL[pnlFilterId]\", \"ExternalFees[externalFeeFilterId]\", \"Fees[feeCode].Amount|TotalAccrual|PreviousTotalAccrual|CalculationBase\", \"Properties[Fund/scope/code]\" (numeric, non-derived fund properties), and under the \"Previous.\" prefix: \"Previous.GAV\", \"Previous.NAV\", \"Previous.Dealing[id]\", \"Previous.BackOut[id]\", \"Previous.PnL[id]\", \"Previous.ExternalFees[id]\" and \"Previous.Fees[feeCode].Amount|TotalAccrual|CalculationBase\". \"GAV\" is the gross asset value before any external fees, whereas \"Previous.GAV\" is the previous valuation point's reported GAV, which is after any external fees that apply to a PnL bucket; for a like-for-like period comparison use \"NAVPreFees\" against \"Previous.NAV\". \"ExternalFees[id]\" is the sum of the fund level external fees (positive amounts) and the share class external fees (booked as negative movements) matching the filter. Each id must be one the fund configuration defines: a filter id, or on a fund configuration with bucket sets, a bucket id of the matching bucket type in a bucket set that applies to the Fee's NAV type: the apportionment bucket set, or any other bucket set whose NavTypes are empty or include it (BackOut is not available with bucket sets). A bucket of a bucket set other than the apportionment bucket set is read as its movement in the period at the valuation point, on the fund or on the share class, and a Fees bucket as a positive amount that on a share class includes the share class's part of the fund level fees. A term can name the bucket set as well as the bucket, as \"BucketSets[bucketSetCode].Dealing[bucketId]\", \"BucketSets[bucketSetCode].PnL[bucketId]\" or \"BucketSets[bucketSetCode].ExternalFees[bucketId]\", also under the \"Previous.\" prefix, and then reads that bucket set alone. A bucket id that more than one of those bucket sets defines must name its bucket set: a new Fee that names only the bucket is refused. A Fee stored before that naming only the bucket reads the apportionment bucket set, and otherwise the first to define it in the fund configuration's order. \"DealingUnits[id]\" takes the buckets of the apportionment bucket set only. While a Fee uses a bucket, its fund configuration cannot remove the bucket, remove its bucket set or stop the bucket set applying to the Fee's NAV type. For example: \"10000.00\", \"GAV\", \"GAV - Fees[FeeCode1].Amount\", \"Previous.NAV - Dealing[Redemptions] + Dealing[Subscriptions]\". When the Fee is a ShareClass Fee (i.e: when ShareClasses contains at least one value), the same data points are available for the share class under the \"ShareClass.\" prefix (e.g. \"ShareClass.GAV\", \"ShareClass.Previous.NAV\", \"ShareClass.Fees[FeeCode1].Amount\"), with \"ShareClass.PreviousNAV\" as the previous NAV, plus \"ShareClass.DealingUnits[id]\", \"ShareClass.CapitalRatio\", \"ShareClass.Previous.SharesInIssue\", \"ShareClass.Previous.UnitPrice\" (a price per unit in the share class currency), and the share class currency data points \"ShareClass.ShareClassCcyGAV\", \"ShareClass.ShareClassCcyPreviousNAV\", \"ShareClass.ShareClassCcyNAVPreFees\", \"ShareClass.ShareClassCcyGAVPreManagementFees\", \"ShareClass.ShareClassCcyPerformanceFeeGAV\", \"ShareClass.ShareClassToFundFxRate\", \"ShareClass.PreviousShareClassToFundFxRate\", \"ShareClass.Previous.ShareClassCcyGAV\" and \"ShareClass.Previous.ShareClassCcyNAV\". The expression must evaluate to a fund currency amount, so convert any share class currency data point explicitly, e.g. \"ShareClass.Previous.ShareClassCcyNAV * ShareClass.ShareClassToFundFxRate\". A ratio, a rate, a number of units or a price (\"ShareClass.CapitalRatio\", the FX rates, \"ShareClass.DealingUnits[id]\", \"ShareClass.Previous.SharesInIssue\", \"ShareClass.Previous.UnitPrice\") can only multiply or divide an amount, e.g. \"ShareClass.GAV * ShareClass.CapitalRatio\": a new Fee whose expression adds one to an amount or subtracts one from an amount is refused. \"ShareClass.ExternalFees[id]\" and \"ShareClass.Previous.ExternalFees[id]\" are both the external fees booked to the share class itself. Two pre-defined bases control the order fees are calculated in: fees are calculated in three tiers, and a fee's tier is fixed by its calculation base at creation. \"GAVPreManagementFees\" (NAVPreFees less the accruals of all Ordinary tier fees) makes the fee a Management tier fee, calculated after all Ordinary fees. \"PerformanceFeeGAV\" (NAVPreFees less the accruals of all Ordinary and Management tier fees) makes the fee a Performance tier fee, calculated last. Any other base makes the fee an Ordinary tier fee. Fees in the same tier see the same pre-defined base value regardless of creation order, so each pre-defined base is the value of the fund after all external fees and all earlier tier fees have been applied, and a fee cannot reference the accrual of a fee in a later tier. The ShareClass forms (\"ShareClass.GAVPreManagementFees\", \"ShareClass.PerformanceFeeGAV\") use the share class NAVPreFees less that share class's earlier tier fee accruals, including its capital ratio share of fund level fees; their share class currency forms (\"ShareClass.ShareClassCcyGAVPreManagementFees\", \"ShareClass.ShareClassCcyPerformanceFeeGAV\") put the fee in the same tier. No floor is applied to any calculation base: a negative base produces a negative accrual.",
             "nullable": true
           },
           "accrualCurrency": {
@@ -243897,6 +244282,92 @@
         },
         "additionalProperties": false
       },
+      "FeeCalculationBaseKey": {
+        "required": [
+          "displayGroup",
+          "displayName",
+          "feeLevel",
+          "isDeprecated",
+          "isPrevious",
+          "key"
+        ],
+        "type": "object",
+        "properties": {
+          "key": {
+            "minLength": 1,
+            "type": "string",
+            "description": "The key as it is written in the CalculationBase of a Fee, for example 'GAV' or 'ShareClass.Previous.Dealing[{index}]'. Where the key takes an index, replace '{index}' with the value to index by. A holding-level index is a quoted string, so write any single quote within it twice. A key that names a bucket set, for example 'BucketSets[tax].PnL[{index}]', reads the buckets of that bucket set alone, and is listed once for each bucket set that applies to the NAV Type the keys are listed for."
+          },
+          "feeLevel": {
+            "minLength": 1,
+            "type": "string",
+            "description": "The Fees that can use the key: 'Fund' for a Fee with no ShareClasses, 'ShareClass' for a Fee with ShareClasses."
+          },
+          "isPrevious": {
+            "type": "boolean",
+            "description": "True when the key is read from the previous valuation point through the 'Previous.' prefix."
+          },
+          "indexType": {
+            "type": "string",
+            "description": "What the '{index}' of the key takes: 'FundConfigurationId' (an id the Fund's FundConfiguration defines, listed in IndexValues), 'FeeCode' (the code of another Fee of the Fund), 'PropertyKey' (the key of a numeric property), 'HoldingsFilter' (a filter over the Fund's holdings), 'HoldingIdentifier' (comma-separated key=value pairs naming one holding: an instrument identifier, optionally followed by sub-holding keys) or 'Text'. Absent when the key takes no index.",
+            "nullable": true
+          },
+          "indexValues": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The values the '{index}' of the key accepts, when the Fund's FundConfiguration defines them. On a FundConfiguration with bucket sets they are, for a key that names a bucket set, the bucket ids of that bucket set, and for any other key the bucket ids that exactly one of the bucket sets applying to the NAV Type the keys are listed for defines: a bucket id that several of them define is listed only under the keys that name its bucket set. Empty when the FundConfiguration defines none, in which case no Fee of the Fund on that NAV Type can use the key. Absent for every other IndexType.",
+            "nullable": true
+          },
+          "filterPropertyDomains": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The domains of the properties a holding-level index can match holdings on. Absent when the key is not holding-level.",
+            "nullable": true
+          },
+          "filterBuiltInKeys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The keys a holding-level index can match holdings on without a property definition. Absent when the key is not holding-level.",
+            "nullable": true
+          },
+          "valueType": {
+            "type": "string",
+            "description": "The kind of value the key yields: 'Amount' (a money value), 'Ratio' (a proportion, such as a share class's capital ratio of 0.25), 'Rate' (a rate applied to an amount, such as an FX rate), 'Units' (a number of units) or 'Price' (a price per unit). A Ratio, Rate, Units or Price is multiply only: it can multiply or divide an Amount, for example ShareClass.GAV * ShareClass.CapitalRatio = 1,000,000 * 0.25 = 250,000, and a new Fee whose CalculationBase adds it to an Amount or subtracts it from an Amount is refused. Absent where the kind depends on what the key refers to: a property key, or the CalculationBase of another Fee. Available values: Amount, Ratio, Rate, Units, Price.",
+            "nullable": true
+          },
+          "currency": {
+            "type": "string",
+            "description": "The currency of an Amount or a Price: 'Fund' (the base currency of the Fund) or 'ShareClass' (the share class's own currency, for example GBP for a GBP share class of a USD Fund). Absent for a Ratio, a Rate and Units, and where the ValueType is absent. Available values: Fund, ShareClass.",
+            "nullable": true
+          },
+          "propertyDomain": {
+            "type": "string",
+            "description": "The domain of the properties a 'PropertyKey' index reads: 'Fund' or 'Instrument' (the share class instrument). A property of another domain is accepted but resolves to zero. Absent for every other key. Available values: Fund, Instrument.",
+            "nullable": true
+          },
+          "isDeprecated": {
+            "type": "boolean",
+            "description": "True when the key is still accepted but has been superseded. It should not be offered when a new Fee is created, and should be shown, marked as deprecated, on an existing Fee that uses it."
+          },
+          "displayName": {
+            "minLength": 1,
+            "type": "string",
+            "description": "The default name to show the key under, for example 'GAV before management fees'. Where the key takes an index the name ends with what the index is: '(bucket)', '(fee)', '(property)', '(filter)' or '(holding)'. '(class currency)' marks an amount in the share class's own currency. The name of a key that names a bucket set starts with the code of the bucket set, for example 'tax / P&L (bucket)'. A name is unique within its DisplayGroup."
+          },
+          "displayGroup": {
+            "minLength": 1,
+            "type": "string",
+            "description": "The group to show the key in: 'Current / Fund', 'Previous / Fund', 'Current / Share class' or 'Previous / Share class'. 'Previous' holds the keys read from the previous valuation point, and 'Share class' the keys of a Fee with ShareClasses."
+          }
+        },
+        "additionalProperties": false
+      },
       "FeeCalculationDetails": {
         "required": [
           "holdings",
@@ -244117,7 +244588,7 @@
             "maxLength": 1024,
             "minLength": 0,
             "type": "string",
-            "description": "The calculation base for a Fee that is calculated using a percentage (TotalAnnualAccrualAmount and CalculationBase cannot both be present). An arithmetic expression (+, -, *, /, numeric literals) over data points from the valuation point being calculated and from the previous valuation point (via the \"Previous.\" prefix; these resolve to zero at a fund's first valuation point). All values are in the fund currency unless stated otherwise. When the Fee is a NonShareClassSpecific Fee (i.e: when ShareClasses contains no values), the available data points are: \"GAV\", \"NAVPreFees\" (GAV adjusted for external fees, before any fee accruals), \"Amount\" (the previous valuation point's NAV), \"Dealing[dealingFilterId]\", \"BackOut[backOutFilterId]\", \"PnL[pnlFilterId]\", \"ExternalFees[externalFeeFilterId]\", \"Fees[feeCode].Amount|TotalAccrual|PreviousTotalAccrual|CalculationBase\", \"Properties[Fund/scope/code]\" (numeric, non-derived fund properties), and under the \"Previous.\" prefix: \"Previous.GAV\", \"Previous.NAV\", \"Previous.Dealing[id]\", \"Previous.BackOut[id]\", \"Previous.PnL[id]\", \"Previous.ExternalFees[id]\" and \"Previous.Fees[feeCode].Amount|TotalAccrual|CalculationBase\". \"GAV\" is the gross asset value before any external fees, whereas \"Previous.GAV\" is the previous valuation point's reported GAV, which is after any external fees that apply to a PnL bucket; for a like-for-like period comparison use \"NAVPreFees\" against \"Previous.NAV\". \"ExternalFees[id]\" is the sum of the fund level external fees (positive amounts) and the share class external fees (booked as negative movements) matching the filter. Each id must be one the fund configuration defines: a filter id, or on a fund configuration with bucket sets, a bucket id of the apportionment bucket set of the matching bucket type (BackOut is not available with bucket sets). For example: \"10000.00\", \"GAV\", \"GAV - Fees[FeeCode1].Amount\", \"Previous.NAV - Dealing[Redemptions] + Dealing[Subscriptions]\". When the Fee is a ShareClass Fee (i.e: when ShareClasses contains at least one value), the same data points are available for the share class under the \"ShareClass.\" prefix (e.g. \"ShareClass.GAV\", \"ShareClass.Previous.NAV\", \"ShareClass.Fees[FeeCode1].Amount\"), with \"ShareClass.PreviousNAV\" as the previous NAV, plus \"ShareClass.DealingUnits[id]\", \"ShareClass.CapitalRatio\", \"ShareClass.Previous.SharesInIssue\", \"ShareClass.Previous.UnitPrice\", and the share class currency data points \"ShareClass.ShareClassCcyGAV\", \"ShareClass.ShareClassCcyPreviousNAV\", \"ShareClass.ShareClassCcyNAVPreFees\", \"ShareClass.ShareClassCcyGAVPreManagementFees\", \"ShareClass.ShareClassCcyPerformanceFeeGAV\", \"ShareClass.ShareClassToFundFxRate\", \"ShareClass.PreviousShareClassToFundFxRate\", \"ShareClass.Previous.ShareClassCcyGAV\" and \"ShareClass.Previous.ShareClassCcyNAV\". The expression must evaluate to a fund currency amount, so convert any share class currency data point explicitly, e.g. \"ShareClass.Previous.ShareClassCcyNAV * ShareClass.ShareClassToFundFxRate\". \"ShareClass.ExternalFees[id]\" and \"ShareClass.Previous.ExternalFees[id]\" are both the external fees booked to the share class itself. Two pre-defined bases control the order fees are calculated in: fees are calculated in three tiers, and a fee's tier is fixed by its calculation base at creation. \"GAVPreManagementFees\" (NAVPreFees less the accruals of all Ordinary tier fees) makes the fee a Management tier fee, calculated after all Ordinary fees. \"PerformanceFeeGAV\" (NAVPreFees less the accruals of all Ordinary and Management tier fees) makes the fee a Performance tier fee, calculated last. Any other base makes the fee an Ordinary tier fee. Fees in the same tier see the same pre-defined base value regardless of creation order, so each pre-defined base is the value of the fund after all external fees and all earlier tier fees have been applied, and a fee cannot reference the accrual of a fee in a later tier. The ShareClass forms (\"ShareClass.GAVPreManagementFees\", \"ShareClass.PerformanceFeeGAV\") use the share class NAVPreFees less that share class's earlier tier fee accruals, including its capital ratio share of fund level fees; their share class currency forms (\"ShareClass.ShareClassCcyGAVPreManagementFees\", \"ShareClass.ShareClassCcyPerformanceFeeGAV\") put the fee in the same tier. No floor is applied to any calculation base: a negative base produces a negative accrual.",
+            "description": "The calculation base for a Fee that is calculated using a percentage (TotalAnnualAccrualAmount and CalculationBase cannot both be present). An arithmetic expression (+, -, *, /, numeric literals) over data points from the valuation point being calculated and from the previous valuation point (via the \"Previous.\" prefix; these resolve to zero at a fund's first valuation point). All values are in the fund currency unless stated otherwise. When the Fee is a NonShareClassSpecific Fee (i.e: when ShareClasses contains no values), the available data points are: \"GAV\", \"NAVPreFees\" (GAV adjusted for external fees, before any fee accruals), \"Amount\" (the previous valuation point's NAV), \"Dealing[dealingFilterId]\", \"BackOut[backOutFilterId]\", \"PnL[pnlFilterId]\", \"ExternalFees[externalFeeFilterId]\", \"Fees[feeCode].Amount|TotalAccrual|PreviousTotalAccrual|CalculationBase\", \"Properties[Fund/scope/code]\" (numeric, non-derived fund properties), and under the \"Previous.\" prefix: \"Previous.GAV\", \"Previous.NAV\", \"Previous.Dealing[id]\", \"Previous.BackOut[id]\", \"Previous.PnL[id]\", \"Previous.ExternalFees[id]\" and \"Previous.Fees[feeCode].Amount|TotalAccrual|CalculationBase\". \"GAV\" is the gross asset value before any external fees, whereas \"Previous.GAV\" is the previous valuation point's reported GAV, which is after any external fees that apply to a PnL bucket; for a like-for-like period comparison use \"NAVPreFees\" against \"Previous.NAV\". \"ExternalFees[id]\" is the sum of the fund level external fees (positive amounts) and the share class external fees (booked as negative movements) matching the filter. Each id must be one the fund configuration defines: a filter id, or on a fund configuration with bucket sets, a bucket id of the matching bucket type in a bucket set that applies to the Fee's NAV type: the apportionment bucket set, or any other bucket set whose NavTypes are empty or include it (BackOut is not available with bucket sets). A bucket of a bucket set other than the apportionment bucket set is read as its movement in the period at the valuation point, on the fund or on the share class, and a Fees bucket as a positive amount that on a share class includes the share class's part of the fund level fees. A term can name the bucket set as well as the bucket, as \"BucketSets[bucketSetCode].Dealing[bucketId]\", \"BucketSets[bucketSetCode].PnL[bucketId]\" or \"BucketSets[bucketSetCode].ExternalFees[bucketId]\", also under the \"Previous.\" prefix, and then reads that bucket set alone. A bucket id that more than one of those bucket sets defines must name its bucket set: a new Fee that names only the bucket is refused. A Fee stored before that naming only the bucket reads the apportionment bucket set, and otherwise the first to define it in the fund configuration's order. \"DealingUnits[id]\" takes the buckets of the apportionment bucket set only. While a Fee uses a bucket, its fund configuration cannot remove the bucket, remove its bucket set or stop the bucket set applying to the Fee's NAV type. For example: \"10000.00\", \"GAV\", \"GAV - Fees[FeeCode1].Amount\", \"Previous.NAV - Dealing[Redemptions] + Dealing[Subscriptions]\". When the Fee is a ShareClass Fee (i.e: when ShareClasses contains at least one value), the same data points are available for the share class under the \"ShareClass.\" prefix (e.g. \"ShareClass.GAV\", \"ShareClass.Previous.NAV\", \"ShareClass.Fees[FeeCode1].Amount\"), with \"ShareClass.PreviousNAV\" as the previous NAV, plus \"ShareClass.DealingUnits[id]\", \"ShareClass.CapitalRatio\", \"ShareClass.Previous.SharesInIssue\", \"ShareClass.Previous.UnitPrice\" (a price per unit in the share class currency), and the share class currency data points \"ShareClass.ShareClassCcyGAV\", \"ShareClass.ShareClassCcyPreviousNAV\", \"ShareClass.ShareClassCcyNAVPreFees\", \"ShareClass.ShareClassCcyGAVPreManagementFees\", \"ShareClass.ShareClassCcyPerformanceFeeGAV\", \"ShareClass.ShareClassToFundFxRate\", \"ShareClass.PreviousShareClassToFundFxRate\", \"ShareClass.Previous.ShareClassCcyGAV\" and \"ShareClass.Previous.ShareClassCcyNAV\". The expression must evaluate to a fund currency amount, so convert any share class currency data point explicitly, e.g. \"ShareClass.Previous.ShareClassCcyNAV * ShareClass.ShareClassToFundFxRate\". A ratio, a rate, a number of units or a price (\"ShareClass.CapitalRatio\", the FX rates, \"ShareClass.DealingUnits[id]\", \"ShareClass.Previous.SharesInIssue\", \"ShareClass.Previous.UnitPrice\") can only multiply or divide an amount, e.g. \"ShareClass.GAV * ShareClass.CapitalRatio\": a new Fee whose expression adds one to an amount or subtracts one from an amount is refused. \"ShareClass.ExternalFees[id]\" and \"ShareClass.Previous.ExternalFees[id]\" are both the external fees booked to the share class itself. Two pre-defined bases control the order fees are calculated in: fees are calculated in three tiers, and a fee's tier is fixed by its calculation base at creation. \"GAVPreManagementFees\" (NAVPreFees less the accruals of all Ordinary tier fees) makes the fee a Management tier fee, calculated after all Ordinary fees. \"PerformanceFeeGAV\" (NAVPreFees less the accruals of all Ordinary and Management tier fees) makes the fee a Performance tier fee, calculated last. Any other base makes the fee an Ordinary tier fee. Fees in the same tier see the same pre-defined base value regardless of creation order, so each pre-defined base is the value of the fund after all external fees and all earlier tier fees have been applied, and a fee cannot reference the accrual of a fee in a later tier. The ShareClass forms (\"ShareClass.GAVPreManagementFees\", \"ShareClass.PerformanceFeeGAV\") use the share class NAVPreFees less that share class's earlier tier fee accruals, including its capital ratio share of fund level fees; their share class currency forms (\"ShareClass.ShareClassCcyGAVPreManagementFees\", \"ShareClass.ShareClassCcyPerformanceFeeGAV\") put the fee in the same tier. No floor is applied to any calculation base: a negative base produces a negative accrual.",
             "nullable": true
           },
           "accrualCurrency": {
@@ -248484,7 +248955,7 @@
             "items": {
               "$ref": "#/components/schemas/BucketSetDefinition"
             },
-            "description": "The ordered set of component bucket set definitions for this fund configuration. Each bucket set defines how JE lines are grouped into buckets at VP finalisation.",
+            "description": "The ordered set of component bucket set definitions for this fund configuration. Each bucket set defines how JE lines are grouped into buckets at VP finalisation. A change is refused while a Fee of a Fund that uses this fund configuration reads a bucket the change would remove, or would have it read from another bucket set.",
             "nullable": true
           },
           "apportionmentBucketSet": {
@@ -248622,7 +249093,7 @@
             "items": {
               "$ref": "#/components/schemas/BucketSetDefinition"
             },
-            "description": "The ordered set of component bucket set definitions for this fund configuration. Each bucket set defines how JE lines are grouped into buckets at VP finalisation.",
+            "description": "The ordered set of component bucket set definitions for this fund configuration. Each bucket set defines how JE lines are grouped into buckets at VP finalisation. A change is refused while a Fee of a Fund that uses this fund configuration reads a bucket the change would remove, or would have it read from another bucket set.",
             "nullable": true
           },
           "properties": {
@@ -255903,7 +256374,7 @@
                 "items": {
                   "$ref": "#/components/schemas/LusidInstrument"
                 },
-                "description": "The set of instruments that define the curve.\r\nThe only supported instrument type is: [InflationSwap].\r\nEach is a zero-coupon swap starting on the build date. Their maturities form a contiguous monthly run (one per CPI month, each maturing on the index's inflationRollDay), then whole-year pillars one year apart; either part may be empty, and a curve with no monthly run starts at 1Y.\r\nA pillar on a month whose index print is already published is ignored and the print is used instead; no warning is given. When a carry roll moves the build date, monthly pillars keep their CPI month and annual pillars keep their tenor, so the monthly run shortens as it rolls. Quarterly (3M) indices take whole-year pillars only. A solved index that moves more than 25% from one period to the next (a forward rate above about 1,355% a year for a monthly index, 144% for a quarterly one) fails the curve build; published prints are exempt."
+                "description": "The set of instruments that define the curve.\r\nThe only supported instrument type is: [InflationSwap].\r\nEach is a zero-coupon swap starting on the build date. Their maturities form a contiguous monthly run (one per CPI month, each maturing on the index's inflationRollDay), then whole-year pillars in ascending order, any number of years apart (for example 1Y to 10Y, then 12Y, 15Y, 20Y, 30Y); either part may be empty. Between two whole-year pillars the curve has one constant forward inflation rate.\r\nA pillar on a month whose index print is already published is ignored and the print is used instead; no warning is given. When a carry roll moves the build date, monthly pillars keep their CPI month and annual pillars keep their tenor, so the monthly run shortens as it rolls. Quarterly (3M) indices take whole-year pillars only. A solved index that moves more than 25% from one period to the next (a forward rate above about 1,355% a year for a monthly index, 144% for a quarterly one) fails the curve build; published prints are exempt."
               },
               "quotes": {
                 "type": "array",
@@ -287804,6 +288275,41 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Execution"
+            }
+          },
+          "href": {
+            "type": "string",
+            "format": "uri",
+            "nullable": true
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Link"
+            },
+            "nullable": true
+          },
+          "nextPage": {
+            "type": "string",
+            "nullable": true
+          },
+          "previousPage": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ResourceListOfFeeCalculationBaseKey": {
+        "required": [
+          "values"
+        ],
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FeeCalculationBaseKey"
             }
           },
           "href": {
