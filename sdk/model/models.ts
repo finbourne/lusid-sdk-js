@@ -2028,6 +2028,7 @@ export * from './withholdingTaxAlternativeMatch';
 export * from './withholdingTaxClaim';
 export * from './withholdingTaxClaimDeadline';
 export * from './withholdingTaxClaimFutureBooking';
+export * from './withholdingTaxClaimInstruction';
 export * from './withholdingTaxClaimPart';
 export * from './withholdingTaxConfiguration';
 export * from './withholdingTaxDataset';
@@ -4096,6 +4097,7 @@ import { WithholdingTaxAlternativeMatch } from './withholdingTaxAlternativeMatch
 import { WithholdingTaxClaim } from './withholdingTaxClaim';
 import { WithholdingTaxClaimDeadline } from './withholdingTaxClaimDeadline';
 import { WithholdingTaxClaimFutureBooking } from './withholdingTaxClaimFutureBooking';
+import { WithholdingTaxClaimInstruction } from './withholdingTaxClaimInstruction';
 import { WithholdingTaxClaimPart } from './withholdingTaxClaimPart';
 import { WithholdingTaxConfiguration } from './withholdingTaxConfiguration';
 import { WithholdingTaxDataset } from './withholdingTaxDataset';
@@ -6941,6 +6943,7 @@ let typeMap: {[index: string]: any} = {
     "WithholdingTaxClaim": WithholdingTaxClaim,
     "WithholdingTaxClaimDeadline": WithholdingTaxClaimDeadline,
     "WithholdingTaxClaimFutureBooking": WithholdingTaxClaimFutureBooking,
+    "WithholdingTaxClaimInstruction": WithholdingTaxClaimInstruction,
     "WithholdingTaxClaimPart": WithholdingTaxClaimPart,
     "WithholdingTaxConfiguration": WithholdingTaxConfiguration,
     "WithholdingTaxDataset": WithholdingTaxDataset,

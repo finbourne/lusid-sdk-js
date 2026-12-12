@@ -9,7 +9,7 @@
       "url": "https://www.finbourne.com",
       "email": "info@finbourne.com"
     },
-    "version": "2.0.1790",
+    "version": "2.0.1791",
     "x-logo": {
       "url": "https://www.lusid.com/app/assets/logo_white.png",
       "backgroundColor": "#415464"
@@ -200777,7 +200777,7 @@
           "Withholding Tax"
         ],
         "summary": "[EARLY ACCESS] QueryWithholdingTaxClaims: Query the Withholding Tax reclaim claims of portfolios.",
-        "description": "Lists the reclaim claims of the dividends that trade in the given portfolios and portfolio groups. A claim is\r\nall the dividends of one instrument event in one portfolio at one custodian account, and a dividend that is\r\nnot from an event is a claim by itself. Each claim shows the amount to reclaim, what was received and written\r\noff, what is still owed, its status and age, and its parts: one for each dividend and sub-holding key. Each\r\nclaim also shows its tax market, its deadline, and why it has no deadline when it still owes money. Each claim\r\nis shown as it stands at the effective datetime, with the bookings that are dated after it. A claim that still\r\nowes money or holds cash is listed even when its trade date is before tradeDateFrom. The claims are in the\r\norder of the portfolios in the request, then by trade date and claim id.\r\n            \r\nThe request is refused if the caller may not read one of the portfolios, the withholding tax configuration of\r\na portfolio, the claim deadline dataset that the configuration names, one of the withholding tax properties\r\nthat the list reads from a dividend or a settlement instruction, or the alternative matching property of a\r\nportfolio. To read the next page, send the same\r\nrequest body with the page token of the previous response. The token keeps the effective datetime and the asAt\r\ndatetime of the first page, so every page reads the same claims.",
+        "description": "Lists the reclaim claims of the dividends that trade in the given portfolios and portfolio groups. A claim is\r\nall the dividends of one instrument event in one portfolio at one custodian account, and a dividend that is\r\nnot from an event is a claim by itself. Each claim shows the amount to reclaim, what was received and written\r\noff, what is still owed, its status and age, and its parts: one for each dividend and sub-holding key. Each\r\nclaim also shows its tax market, its deadline, and why it has no deadline when it still owes money. Each claim\r\nis shown as it stands at the effective datetime, with the bookings that are dated after it. Each claim also\r\nlists the receipts, write-offs and confirmations of held cash that name it, dated up to the effective datetime,\r\neach with what LUSID did with it. A claim that still owes money or holds cash is listed even when its trade\r\ndate is before tradeDateFrom. The claims are in the order of the portfolios in the request, then by trade date\r\nand claim id.\r\n            \r\nThe request is refused if the caller may not read one of the portfolios, the withholding tax configuration of\r\na portfolio, the claim deadline dataset that the configuration names, one of the withholding tax properties\r\nthat the list reads from a dividend or a settlement instruction, or the alternative matching property of a\r\nportfolio. To read the next page, send the same\r\nrequest body with the page token of the previous response. The token keeps the effective datetime and the asAt\r\ndatetime of the first page, so every page reads the same claims.",
         "operationId": "QueryWithholdingTaxClaims",
         "parameters": [
           {
@@ -200941,7 +200941,16 @@
                           "windfall": 0
                         }
                       ],
-                      "futureBookings": []
+                      "futureBookings": [],
+                      "instructions": [
+                        {
+                          "instructionId": "RECLAIM-RECEIPT-1",
+                          "kind": "Receipt",
+                          "amount": 300,
+                          "date": "2026-04-10T00:00:00.0000000+00:00",
+                          "status": "Applied"
+                        }
+                      ]
                     }
                   ],
                   "href": "https://example.lusid.com/api/withholdingtax/claims/$query",
@@ -200997,7 +201006,16 @@
                           "windfall": 0
                         }
                       ],
-                      "futureBookings": []
+                      "futureBookings": [],
+                      "instructions": [
+                        {
+                          "instructionId": "RECLAIM-RECEIPT-1",
+                          "kind": "Receipt",
+                          "amount": 300,
+                          "date": "2026-04-10T00:00:00.0000000+00:00",
+                          "status": "Applied"
+                        }
+                      ]
                     }
                   ],
                   "href": "https://example.lusid.com/api/withholdingtax/claims/$query",
@@ -201053,7 +201071,16 @@
                           "windfall": 0
                         }
                       ],
-                      "futureBookings": []
+                      "futureBookings": [],
+                      "instructions": [
+                        {
+                          "instructionId": "RECLAIM-RECEIPT-1",
+                          "kind": "Receipt",
+                          "amount": 300,
+                          "date": "2026-04-10T00:00:00.0000000+00:00",
+                          "status": "Applied"
+                        }
+                      ]
                     }
                   ],
                   "href": "https://example.lusid.com/api/withholdingtax/claims/$query",
@@ -240740,7 +240767,7 @@
           "decisionPrice": {
             "minLength": 1,
             "type": "string",
-            "description": "The unit price the swing decision was taken on. 'EstimatePrice' is the price struck at this valuation point; 'LastOfficialPrice' is the unit price the previous valuation point published or, for a share class that has not published one yet, the launch price the class was set up with."
+            "description": "The unit price the swing decision was taken on. 'EstimatePrice' is the price struck at this valuation point; 'LastOfficialPrice' is the unit price the share class last published at an earlier valuation point or, for a share class that has not published one yet, the launch price the class was set up with."
           },
           "atEstimatePrice": {
             "$ref": "#/components/schemas/DealingFlowValuation"
@@ -283159,7 +283186,7 @@
           },
           "tradeDateTo": {
             "type": "string",
-            "description": "The latest dividend trade date to list claims for, as a datetime or cut label. Defaults to the effective datetime, and a later date also lists up to the effective datetime.",
+            "description": "The latest dividend trade date to list claims for, as a datetime or cut label. Defaults to the effective datetime, and a later date also lists up to the effective datetime. A claim is listed by the earliest trade date of its dividends, so a listed claim also shows its dividends that trade after this date.",
             "format": "dateorcutlabel",
             "nullable": true
           },
@@ -292414,7 +292441,6 @@
         "required": [
           "capitalRatio",
           "nav",
-          "navPerUnit",
           "pnl",
           "previousNav",
           "seriesIdentifier",
@@ -292439,8 +292465,9 @@
           },
           "navPerUnit": {
             "type": "number",
-            "description": "The series NAV per unit in the share class currency, rounded as the share class unit price is.",
-            "format": "double"
+            "description": "The series NAV per unit in the share class currency, rounded as the share class unit price is. May be absent: a series with no units in issue has no NAV per unit.",
+            "format": "double",
+            "nullable": true
           },
           "capitalRatio": {
             "type": "number",
@@ -303631,8 +303658,7 @@
       "UnitisationData": {
         "required": [
           "netDealingUnits",
-          "sharesInIssue",
-          "unitPrice"
+          "sharesInIssue"
         ],
         "type": "object",
         "properties": {
@@ -303643,8 +303669,9 @@
           },
           "unitPrice": {
             "type": "number",
-            "description": "The price of one unit of the share class at a valuation point.",
-            "format": "double"
+            "description": "The price of one unit of the share class at a valuation point. May be absent: a share class with no units in issue has no unit price.",
+            "format": "double",
+            "nullable": true
           },
           "netDealingUnits": {
             "type": "number",
@@ -309816,6 +309843,7 @@
           "currency",
           "futureBookings",
           "instructionIds",
+          "instructions",
           "lusidInstrumentId",
           "outstanding",
           "parts",
@@ -309963,6 +309991,13 @@
               "$ref": "#/components/schemas/WithholdingTaxClaimFutureBooking"
             },
             "description": "The receipts, write-offs and confirmations of held cash that are booked on the claim for a datetime after the effective datetime of the list, in date order. The list shows what is booked: the amounts and the status of the claim do not count them, and a booking is not shared over the parts. A booking that names an event shows on each claim of the event that it can settle, with its whole amount, so one booking can show on more than one claim. Empty when the claim has none."
+          },
+          "instructions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WithholdingTaxClaimInstruction"
+            },
+            "description": "The receipts, write-offs and confirmations of held cash that name the claim, dated up to the effective datetime of the list, in date order. Each one shows what LUSID did with it. Empty when the claim has none."
           }
         },
         "additionalProperties": false
@@ -310043,6 +310078,65 @@
             "type": "string",
             "description": "The actual settlement datetime of the booking.",
             "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "WithholdingTaxClaimInstruction": {
+        "required": [
+          "date",
+          "instructionId",
+          "kind",
+          "status"
+        ],
+        "type": "object",
+        "properties": {
+          "instructionId": {
+            "minLength": 1,
+            "type": "string",
+            "description": "The id of the settlement instruction."
+          },
+          "kind": {
+            "minLength": 1,
+            "type": "string",
+            "description": "What the instruction is: Receipt for cash, WriteOff for a write-off, or HeldConfirmation for a confirmation of held cash as windfall. Available values: Receipt, WriteOff, HeldConfirmation."
+          },
+          "amount": {
+            "type": "number",
+            "description": "The amount that the instruction states, in the claim currency. For a receipt in another currency that states no amount in the claim currency: the amount that LUSID applied to this claim, or null when LUSID did not apply it.",
+            "format": "double",
+            "nullable": true
+          },
+          "date": {
+            "type": "string",
+            "description": "The actual settlement datetime of the instruction.",
+            "format": "date-time"
+          },
+          "status": {
+            "minLength": 1,
+            "type": "string",
+            "description": "What LUSID did with the instruction: Applied, Rejected when LUSID refused it on the claim, Invalid when LUSID could not put it on the claim, or Inactive when it was cancelled. Available values: Applied, Rejected, Invalid, Inactive."
+          },
+          "problemCode": {
+            "type": "string",
+            "description": "Why LUSID did not apply the instruction. Null when the instruction is Applied or Inactive.",
+            "nullable": true
+          },
+          "reasonCode": {
+            "type": "string",
+            "description": "The reason code of a write-off or of a confirmation of held cash. Null for a receipt.",
+            "nullable": true
+          },
+          "paidCurrency": {
+            "type": "string",
+            "description": "The currency of the cash paid, for a receipt in another currency than the claim currency. Null otherwise.",
+            "nullable": true
+          },
+          "paidAmount": {
+            "type": "number",
+            "description": "The cash paid, in the paid currency, for a receipt in another currency than the claim currency. Null otherwise.",
+            "format": "double",
+            "nullable": true
           }
         },
         "additionalProperties": false
