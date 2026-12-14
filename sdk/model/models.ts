@@ -70,6 +70,7 @@ export * from './allocationEventBookingError';
 export * from './allocationEventBookingWarning';
 export * from './allocationEventComponent';
 export * from './allocationEventDealFunding';
+export * from './allocationEventDealReset';
 export * from './allocationEventDefaulter';
 export * from './allocationEventDefaulterRequest';
 export * from './allocationEventEqualisation';
@@ -254,6 +255,11 @@ export * from './bucketSetShareClassDetails';
 export * from './bucketedCashFlowRequest';
 export * from './bucketedCashFlowResponse';
 export * from './bucketingSchedule';
+export * from './buildComplexMarketDataRequest';
+export * from './buildComplexMarketDataResponse';
+export * from './builtCurveInputDiagnostic';
+export * from './builtCurvePoint';
+export * from './builtCurveReadOptions';
 export * from './calculationInfo';
 export * from './calendar';
 export * from './calendarDate';
@@ -550,6 +556,7 @@ export * from './decoratedComplianceRunSummary';
 export * from './decoratedComplianceRunSummaryRequest';
 export * from './decreaseInValueEvent';
 export * from './decreaseInValueEventAllOf';
+export * from './deemedDisposalSelection';
 export * from './deleteAccountsResponse';
 export * from './deleteCustodianAccountsResponse';
 export * from './deleteInstrumentPropertiesResponse';
@@ -2141,6 +2148,7 @@ import { AllocationEventBookingError } from './allocationEventBookingError';
 import { AllocationEventBookingWarning } from './allocationEventBookingWarning';
 import { AllocationEventComponent } from './allocationEventComponent';
 import { AllocationEventDealFunding } from './allocationEventDealFunding';
+import { AllocationEventDealReset } from './allocationEventDealReset';
 import { AllocationEventDefaulter } from './allocationEventDefaulter';
 import { AllocationEventDefaulterRequest } from './allocationEventDefaulterRequest';
 import { AllocationEventEqualisation } from './allocationEventEqualisation';
@@ -2325,6 +2333,11 @@ import { BucketSetShareClassDetails } from './bucketSetShareClassDetails';
 import { BucketedCashFlowRequest } from './bucketedCashFlowRequest';
 import { BucketedCashFlowResponse } from './bucketedCashFlowResponse';
 import { BucketingSchedule } from './bucketingSchedule';
+import { BuildComplexMarketDataRequest } from './buildComplexMarketDataRequest';
+import { BuildComplexMarketDataResponse } from './buildComplexMarketDataResponse';
+import { BuiltCurveInputDiagnostic } from './builtCurveInputDiagnostic';
+import { BuiltCurvePoint } from './builtCurvePoint';
+import { BuiltCurveReadOptions } from './builtCurveReadOptions';
 import { CalculationInfo } from './calculationInfo';
 import { Calendar } from './calendar';
 import { CalendarDate } from './calendarDate';
@@ -2621,6 +2634,7 @@ import { DecoratedComplianceRunSummary } from './decoratedComplianceRunSummary';
 import { DecoratedComplianceRunSummaryRequest } from './decoratedComplianceRunSummaryRequest';
 import { DecreaseInValueEvent } from './decreaseInValueEvent';
 import { DecreaseInValueEventAllOf } from './decreaseInValueEventAllOf';
+import { DeemedDisposalSelection } from './deemedDisposalSelection';
 import { DeleteAccountsResponse } from './deleteAccountsResponse';
 import { DeleteCustodianAccountsResponse } from './deleteCustodianAccountsResponse';
 import { DeleteInstrumentPropertiesResponse } from './deleteInstrumentPropertiesResponse';
@@ -4991,6 +5005,7 @@ let typeMap: {[index: string]: any} = {
     "AllocationEventBookingWarning": AllocationEventBookingWarning,
     "AllocationEventComponent": AllocationEventComponent,
     "AllocationEventDealFunding": AllocationEventDealFunding,
+    "AllocationEventDealReset": AllocationEventDealReset,
     "AllocationEventDefaulter": AllocationEventDefaulter,
     "AllocationEventDefaulterRequest": AllocationEventDefaulterRequest,
     "AllocationEventEqualisation": AllocationEventEqualisation,
@@ -5175,6 +5190,11 @@ let typeMap: {[index: string]: any} = {
     "BucketedCashFlowRequest": BucketedCashFlowRequest,
     "BucketedCashFlowResponse": BucketedCashFlowResponse,
     "BucketingSchedule": BucketingSchedule,
+    "BuildComplexMarketDataRequest": BuildComplexMarketDataRequest,
+    "BuildComplexMarketDataResponse": BuildComplexMarketDataResponse,
+    "BuiltCurveInputDiagnostic": BuiltCurveInputDiagnostic,
+    "BuiltCurvePoint": BuiltCurvePoint,
+    "BuiltCurveReadOptions": BuiltCurveReadOptions,
     "CalculationInfo": CalculationInfo,
     "Calendar": Calendar,
     "CalendarDate": CalendarDate,
@@ -5470,6 +5490,7 @@ let typeMap: {[index: string]: any} = {
     "DecoratedComplianceRunSummaryRequest": DecoratedComplianceRunSummaryRequest,
     "DecreaseInValueEvent": DecreaseInValueEvent,
     "DecreaseInValueEventAllOf": DecreaseInValueEventAllOf,
+    "DeemedDisposalSelection": DeemedDisposalSelection,
     "DeleteAccountsResponse": DeleteAccountsResponse,
     "DeleteCustodianAccountsResponse": DeleteCustodianAccountsResponse,
     "DeleteInstrumentPropertiesResponse": DeleteInstrumentPropertiesResponse,

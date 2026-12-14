@@ -9,7 +9,7 @@
       "url": "https://www.finbourne.com",
       "email": "info@finbourne.com"
     },
-    "version": "2.0.1792",
+    "version": "2.0.1793",
     "x-logo": {
       "url": "https://www.lusid.com/app/assets/logo_white.png",
       "backgroundColor": "#415464"
@@ -6949,7 +6949,8 @@
                       "receipts": [],
                       "refundPayments": [],
                       "transferees": [],
-                      "defaulters": []
+                      "defaulters": [],
+                      "dealResets": []
                     }
                   ],
                   "links": []
@@ -7011,7 +7012,8 @@
                       "receipts": [],
                       "refundPayments": [],
                       "transferees": [],
-                      "defaulters": []
+                      "defaulters": [],
+                      "dealResets": []
                     }
                   ],
                   "links": []
@@ -7073,7 +7075,8 @@
                       "receipts": [],
                       "refundPayments": [],
                       "transferees": [],
-                      "defaulters": []
+                      "defaulters": [],
+                      "dealResets": []
                     }
                   ],
                   "links": []
@@ -7346,7 +7349,8 @@
                   "receipts": [],
                   "refundPayments": [],
                   "transferees": [],
-                  "defaulters": []
+                  "defaulters": [],
+                  "dealResets": []
                 }
               },
               "application/json": {
@@ -7403,7 +7407,8 @@
                   "receipts": [],
                   "refundPayments": [],
                   "transferees": [],
-                  "defaulters": []
+                  "defaulters": [],
+                  "dealResets": []
                 }
               },
               "text/json": {
@@ -7460,7 +7465,8 @@
                   "receipts": [],
                   "refundPayments": [],
                   "transferees": [],
-                  "defaulters": []
+                  "defaulters": [],
+                  "dealResets": []
                 }
               }
             }
@@ -7615,7 +7621,8 @@
                   "receipts": [],
                   "refundPayments": [],
                   "transferees": [],
-                  "defaulters": []
+                  "defaulters": [],
+                  "dealResets": []
                 }
               },
               "application/json": {
@@ -7672,7 +7679,8 @@
                   "receipts": [],
                   "refundPayments": [],
                   "transferees": [],
-                  "defaulters": []
+                  "defaulters": [],
+                  "dealResets": []
                 }
               },
               "text/json": {
@@ -7729,7 +7737,8 @@
                   "receipts": [],
                   "refundPayments": [],
                   "transferees": [],
-                  "defaulters": []
+                  "defaulters": [],
+                  "dealResets": []
                 }
               }
             }
@@ -8009,7 +8018,8 @@
                   "receipts": [],
                   "refundPayments": [],
                   "transferees": [],
-                  "defaulters": []
+                  "defaulters": [],
+                  "dealResets": []
                 }
               },
               "application/json": {
@@ -8066,7 +8076,8 @@
                   "receipts": [],
                   "refundPayments": [],
                   "transferees": [],
-                  "defaulters": []
+                  "defaulters": [],
+                  "dealResets": []
                 }
               },
               "text/json": {
@@ -8123,7 +8134,8 @@
                   "receipts": [],
                   "refundPayments": [],
                   "transferees": [],
-                  "defaulters": []
+                  "defaulters": [],
+                  "dealResets": []
                 }
               }
             }
@@ -8678,7 +8690,8 @@
                   "receipts": [],
                   "refundPayments": [],
                   "transferees": [],
-                  "defaulters": []
+                  "defaulters": [],
+                  "dealResets": []
                 }
               },
               "application/json": {
@@ -8735,7 +8748,8 @@
                   "receipts": [],
                   "refundPayments": [],
                   "transferees": [],
-                  "defaulters": []
+                  "defaulters": [],
+                  "dealResets": []
                 }
               },
               "text/json": {
@@ -8792,7 +8806,8 @@
                   "receipts": [],
                   "refundPayments": [],
                   "transferees": [],
-                  "defaulters": []
+                  "defaulters": [],
+                  "dealResets": []
                 }
               }
             }
@@ -9317,7 +9332,8 @@
                   "receipts": [],
                   "refundPayments": [],
                   "transferees": [],
-                  "defaulters": []
+                  "defaulters": [],
+                  "dealResets": []
                 }
               },
               "application/json": {
@@ -9374,7 +9390,8 @@
                   "receipts": [],
                   "refundPayments": [],
                   "transferees": [],
-                  "defaulters": []
+                  "defaulters": [],
+                  "dealResets": []
                 }
               },
               "text/json": {
@@ -9431,7 +9448,8 @@
                   "receipts": [],
                   "refundPayments": [],
                   "transferees": [],
-                  "defaulters": []
+                  "defaulters": [],
+                  "dealResets": []
                 }
               }
             }
@@ -9630,7 +9648,8 @@
                   "receipts": [],
                   "refundPayments": [],
                   "transferees": [],
-                  "defaulters": []
+                  "defaulters": [],
+                  "dealResets": []
                 }
               },
               "application/json": {
@@ -9687,7 +9706,8 @@
                   "receipts": [],
                   "refundPayments": [],
                   "transferees": [],
-                  "defaulters": []
+                  "defaulters": [],
+                  "dealResets": []
                 }
               },
               "text/json": {
@@ -9744,7 +9764,8 @@
                   "receipts": [],
                   "refundPayments": [],
                   "transferees": [],
-                  "defaulters": []
+                  "defaulters": [],
+                  "dealResets": []
                 }
               }
             }
@@ -10052,7 +10073,8 @@
                   "receipts": [],
                   "refundPayments": [],
                   "transferees": [],
-                  "defaulters": []
+                  "defaulters": [],
+                  "dealResets": []
                 }
               },
               "application/json": {
@@ -10109,7 +10131,8 @@
                   "receipts": [],
                   "refundPayments": [],
                   "transferees": [],
-                  "defaulters": []
+                  "defaulters": [],
+                  "dealResets": []
                 }
               },
               "text/json": {
@@ -10166,7 +10189,8 @@
                   "receipts": [],
                   "refundPayments": [],
                   "transferees": [],
-                  "defaulters": []
+                  "defaulters": [],
+                  "dealResets": []
                 }
               }
             }
@@ -10353,7 +10377,8 @@
                   "receipts": [],
                   "refundPayments": [],
                   "transferees": [],
-                  "defaulters": []
+                  "defaulters": [],
+                  "dealResets": []
                 }
               },
               "application/json": {
@@ -10410,7 +10435,8 @@
                   "receipts": [],
                   "refundPayments": [],
                   "transferees": [],
-                  "defaulters": []
+                  "defaulters": [],
+                  "dealResets": []
                 }
               },
               "text/json": {
@@ -10467,7 +10493,8 @@
                   "receipts": [],
                   "refundPayments": [],
                   "transferees": [],
-                  "defaulters": []
+                  "defaulters": [],
+                  "dealResets": []
                 }
               }
             }
@@ -10650,7 +10677,8 @@
                   "receipts": [],
                   "refundPayments": [],
                   "transferees": [],
-                  "defaulters": []
+                  "defaulters": [],
+                  "dealResets": []
                 }
               },
               "application/json": {
@@ -10707,7 +10735,8 @@
                   "receipts": [],
                   "refundPayments": [],
                   "transferees": [],
-                  "defaulters": []
+                  "defaulters": [],
+                  "dealResets": []
                 }
               },
               "text/json": {
@@ -10764,7 +10793,8 @@
                   "receipts": [],
                   "refundPayments": [],
                   "transferees": [],
-                  "defaulters": []
+                  "defaulters": [],
+                  "dealResets": []
                 }
               }
             }
@@ -27868,6 +27898,192 @@
               "text/json": {
                 "schema": {
                   "$ref": "#/components/schemas/UpsertSingleStructuredDataResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The details of the input related failure",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": []
+          }
+        ],
+        "x-fbn-apistatus": "EarlyAccess"
+      }
+    },
+    "/api/complexmarketdata/{scope}/$build": {
+      "post": {
+        "tags": [
+          "Complex Market Data"
+        ],
+        "summary": "[EARLY ACCESS] BuildComplexMarketData: Build a curve and read its values.",
+        "description": "Build a curve as a valuation builds it, and return its values at the curve's own nodes and at any further\r\ndates or tenors asked for, with diagnostics on how well the build reproduces its inputs. Nothing is stored.\r\n            \r\nThe curve is named in one of two ways. By its stored identity, the stored curve is built on its own; a curve\r\nthat needs other market data to build cannot be named this way. By a recipe and a market data key, the curve\r\nis built exactly as a valuation under that recipe is given it, with any curves it depends on and any\r\nmarket data overrides in the request.\r\n            \r\nA node is the date of one of the curve's inputs. The values at each point depend on the family of the curve:\r\ndiscount factor, zero rate and forward rate for a rates curve; index level and inflation rates for an\r\ninflation curve; forward rate and forward points for an FX forward curve; survival probability and hazard\r\nrate for a credit curve; forward price for an equity curve. Volatility surfaces and cubes are not supported.\r\n            \r\nA point that cannot be read, for example one beyond the last node of a curve whose extrapolation is None,\r\nis returned with the reason in place of its values. The other points are unaffected.",
+        "operationId": "BuildComplexMarketData",
+        "parameters": [
+          {
+            "name": "scope",
+            "in": "path",
+            "description": "The scope of the stored curve, when the curve is named by its stored identity.\r\n             When the curve is named by recipe, the recipe's market data rules decide the scope and this is not used.",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9\\-_]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "asAt",
+            "in": "query",
+            "description": "The asAt datetime at which to read the curve, the recipe and the market data the curve\r\n             depends on. Defaults to the latest if not specified.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "x-nullable": true
+          }
+        ],
+        "requestBody": {
+          "description": "The curve to build, the further points to read and the conventions for rates.",
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/BuildComplexMarketDataRequest"
+              },
+              "example": {
+                "effectiveAt": "2021-01-20T00:00:00.0000000+00:00",
+                "recipeId": {
+                  "scope": "MyRecipeScope",
+                  "code": "MyRecipeCode"
+                },
+                "marketDataKey": "Rates.USD.USDOIS",
+                "tenors": [
+                  "2Y",
+                  "5Y",
+                  "10Y"
+                ],
+                "options": {
+                  "compounding": "Annual",
+                  "forwardPeriod": "6M"
+                }
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BuildComplexMarketDataRequest"
+              },
+              "example": {
+                "effectiveAt": "2021-01-20T00:00:00.0000000+00:00",
+                "recipeId": {
+                  "scope": "MyRecipeScope",
+                  "code": "MyRecipeCode"
+                },
+                "marketDataKey": "Rates.USD.USDOIS",
+                "tenors": [
+                  "2Y",
+                  "5Y",
+                  "10Y"
+                ],
+                "options": {
+                  "compounding": "Annual",
+                  "forwardPeriod": "6M"
+                }
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BuildComplexMarketDataRequest"
+              },
+              "example": {
+                "effectiveAt": "2021-01-20T00:00:00.0000000+00:00",
+                "recipeId": {
+                  "scope": "MyRecipeScope",
+                  "code": "MyRecipeCode"
+                },
+                "marketDataKey": "Rates.USD.USDOIS",
+                "tenors": [
+                  "2Y",
+                  "5Y",
+                  "10Y"
+                ],
+                "options": {
+                  "compounding": "Annual",
+                  "forwardPeriod": "6M"
+                }
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/BuildComplexMarketDataRequest"
+              },
+              "example": {
+                "effectiveAt": "2021-01-20T00:00:00.0000000+00:00",
+                "recipeId": {
+                  "scope": "MyRecipeScope",
+                  "code": "MyRecipeCode"
+                },
+                "marketDataKey": "Rates.USD.USDOIS",
+                "tenors": [
+                  "2Y",
+                  "5Y",
+                  "10Y"
+                ],
+                "options": {
+                  "compounding": "Annual",
+                  "forwardPeriod": "6M"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The built curve read at its nodes and at the points asked for",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/BuildComplexMarketDataResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BuildComplexMarketDataResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BuildComplexMarketDataResponse"
                 }
               }
             }
@@ -49559,48 +49775,10 @@
                 "code": "FundConfigurationCode",
                 "displayName": "My Fund Configuration",
                 "description": "Standard Fund Configuration",
-                "dealingFilters": [
-                  {
-                    "filterId": "SUB",
-                    "filter": "account.code startswith '3001'"
-                  },
-                  {
-                    "filterId": "RED",
-                    "filter": "account.code startswith '3002'"
-                  }
-                ],
-                "pnlFilters": [
-                  {
-                    "filterId": "SUB",
-                    "filter": "account.code startswith '3001'"
-                  },
-                  {
-                    "filterId": "RED",
-                    "filter": "account.code startswith '3002'"
-                  }
-                ],
-                "backOutFilters": [
-                  {
-                    "filterId": "SUB",
-                    "filter": "account.code startswith '3001'"
-                  },
-                  {
-                    "filterId": "RED",
-                    "filter": "account.code startswith '3002'"
-                  }
-                ],
-                "externalFeeFilters": [
-                  {
-                    "filterId": "ShareClassAFee",
-                    "filter": "account.code eq 'ShareClassAFees'",
-                    "appliesTo": "Fees"
-                  },
-                  {
-                    "filterId": "ShareClassAPnLAdjustment",
-                    "filter": "account.code eq 'ShareClassAPnl'",
-                    "appliesTo": "PnLBucket"
-                  }
-                ],
+                "dealingFilters": [],
+                "pnlFilters": [],
+                "backOutFilters": [],
+                "externalFeeFilters": [],
                 "bucketSets": [
                   {
                     "code": "INCOME_CAPITAL",
@@ -49617,6 +49795,91 @@
                         "bucketId": "income",
                         "displayName": "Income",
                         "filterExpression": "account.code startswith '4001'",
+                        "bucketType": "PnL"
+                      }
+                    ]
+                  },
+                  {
+                    "code": "TAX_TREATMENT",
+                    "displayName": "Tax treatment",
+                    "unitised": false,
+                    "buckets": [
+                      {
+                        "bucketId": "TaxProvisionPostings",
+                        "displayName": "Corporation tax charge and compensation (excluded from the calculation)",
+                        "filterExpression": "account.code startswith '7001'",
+                        "bucketType": "PnL"
+                      },
+                      {
+                        "bucketId": "TaxableRevenueOTTDividends",
+                        "displayName": "Taxable (revenue) – overseas dividends taxed (OTT)",
+                        "filterExpression": "account.code startswith '4002'",
+                        "bucketType": "PnL"
+                      },
+                      {
+                        "bucketId": "TaxableRevenuePID",
+                        "displayName": "Taxable (revenue) – property income distributions (PID)",
+                        "filterExpression": "account.code startswith '4003'",
+                        "bucketType": "PnL"
+                      },
+                      {
+                        "bucketId": "CreditableOverseasTaxOTT",
+                        "displayName": "Creditable overseas tax – OTT dividends only",
+                        "filterExpression": "account.code startswith '6001'",
+                        "bucketType": "PnL"
+                      },
+                      {
+                        "bucketId": "CreditableIncomeTaxPID",
+                        "displayName": "Creditable income tax deducted from PIDs",
+                        "filterExpression": "account.code startswith '6002'",
+                        "bucketType": "PnL"
+                      },
+                      {
+                        "bucketId": "TaxableRevenue",
+                        "displayName": "Taxable (revenue)",
+                        "filterExpression": "account.code startswith '4001'",
+                        "bucketType": "PnL"
+                      },
+                      {
+                        "bucketId": "TaxableCapital",
+                        "displayName": "Taxable (capital)",
+                        "filterExpression": "account.code startswith '4101'",
+                        "bucketType": "PnL"
+                      },
+                      {
+                        "bucketId": "NonTaxableRevenue",
+                        "displayName": "Non-taxable (revenue)",
+                        "filterExpression": "account.code startswith '4201'",
+                        "bucketType": "PnL"
+                      },
+                      {
+                        "bucketId": "NonTaxableCapital",
+                        "displayName": "Non-taxable (capital)",
+                        "filterExpression": "account.code startswith '4301'",
+                        "bucketType": "PnL"
+                      },
+                      {
+                        "bucketId": "AllowableExpensesRevenue",
+                        "displayName": "Allowable expenses (revenue)",
+                        "filterExpression": "account.code startswith '5001'",
+                        "bucketType": "PnL"
+                      },
+                      {
+                        "bucketId": "AllowableExpensesCapital",
+                        "displayName": "Allowable expenses (capital)",
+                        "filterExpression": "account.code startswith '5101'",
+                        "bucketType": "PnL"
+                      },
+                      {
+                        "bucketId": "NonAllowableExpensesRevenue",
+                        "displayName": "Non-allowable expenses (revenue)",
+                        "filterExpression": "account.code startswith '5201'",
+                        "bucketType": "PnL"
+                      },
+                      {
+                        "bucketId": "NonAllowableExpensesCapital",
+                        "displayName": "Non-allowable expenses (capital)",
+                        "filterExpression": "account.code startswith '5301'",
                         "bucketType": "PnL"
                       }
                     ]
@@ -49651,7 +49914,10 @@
                       "roundingType": "Nearest"
                     }
                   }
-                ]
+                ],
+                "bucketSetMappings": {
+                  "UKCorporationTax": "TAX_TREATMENT"
+                }
               }
             },
             "application/json": {
@@ -49662,48 +49928,10 @@
                 "code": "FundConfigurationCode",
                 "displayName": "My Fund Configuration",
                 "description": "Standard Fund Configuration",
-                "dealingFilters": [
-                  {
-                    "filterId": "SUB",
-                    "filter": "account.code startswith '3001'"
-                  },
-                  {
-                    "filterId": "RED",
-                    "filter": "account.code startswith '3002'"
-                  }
-                ],
-                "pnlFilters": [
-                  {
-                    "filterId": "SUB",
-                    "filter": "account.code startswith '3001'"
-                  },
-                  {
-                    "filterId": "RED",
-                    "filter": "account.code startswith '3002'"
-                  }
-                ],
-                "backOutFilters": [
-                  {
-                    "filterId": "SUB",
-                    "filter": "account.code startswith '3001'"
-                  },
-                  {
-                    "filterId": "RED",
-                    "filter": "account.code startswith '3002'"
-                  }
-                ],
-                "externalFeeFilters": [
-                  {
-                    "filterId": "ShareClassAFee",
-                    "filter": "account.code eq 'ShareClassAFees'",
-                    "appliesTo": "Fees"
-                  },
-                  {
-                    "filterId": "ShareClassAPnLAdjustment",
-                    "filter": "account.code eq 'ShareClassAPnl'",
-                    "appliesTo": "PnLBucket"
-                  }
-                ],
+                "dealingFilters": [],
+                "pnlFilters": [],
+                "backOutFilters": [],
+                "externalFeeFilters": [],
                 "bucketSets": [
                   {
                     "code": "INCOME_CAPITAL",
@@ -49720,6 +49948,91 @@
                         "bucketId": "income",
                         "displayName": "Income",
                         "filterExpression": "account.code startswith '4001'",
+                        "bucketType": "PnL"
+                      }
+                    ]
+                  },
+                  {
+                    "code": "TAX_TREATMENT",
+                    "displayName": "Tax treatment",
+                    "unitised": false,
+                    "buckets": [
+                      {
+                        "bucketId": "TaxProvisionPostings",
+                        "displayName": "Corporation tax charge and compensation (excluded from the calculation)",
+                        "filterExpression": "account.code startswith '7001'",
+                        "bucketType": "PnL"
+                      },
+                      {
+                        "bucketId": "TaxableRevenueOTTDividends",
+                        "displayName": "Taxable (revenue) – overseas dividends taxed (OTT)",
+                        "filterExpression": "account.code startswith '4002'",
+                        "bucketType": "PnL"
+                      },
+                      {
+                        "bucketId": "TaxableRevenuePID",
+                        "displayName": "Taxable (revenue) – property income distributions (PID)",
+                        "filterExpression": "account.code startswith '4003'",
+                        "bucketType": "PnL"
+                      },
+                      {
+                        "bucketId": "CreditableOverseasTaxOTT",
+                        "displayName": "Creditable overseas tax – OTT dividends only",
+                        "filterExpression": "account.code startswith '6001'",
+                        "bucketType": "PnL"
+                      },
+                      {
+                        "bucketId": "CreditableIncomeTaxPID",
+                        "displayName": "Creditable income tax deducted from PIDs",
+                        "filterExpression": "account.code startswith '6002'",
+                        "bucketType": "PnL"
+                      },
+                      {
+                        "bucketId": "TaxableRevenue",
+                        "displayName": "Taxable (revenue)",
+                        "filterExpression": "account.code startswith '4001'",
+                        "bucketType": "PnL"
+                      },
+                      {
+                        "bucketId": "TaxableCapital",
+                        "displayName": "Taxable (capital)",
+                        "filterExpression": "account.code startswith '4101'",
+                        "bucketType": "PnL"
+                      },
+                      {
+                        "bucketId": "NonTaxableRevenue",
+                        "displayName": "Non-taxable (revenue)",
+                        "filterExpression": "account.code startswith '4201'",
+                        "bucketType": "PnL"
+                      },
+                      {
+                        "bucketId": "NonTaxableCapital",
+                        "displayName": "Non-taxable (capital)",
+                        "filterExpression": "account.code startswith '4301'",
+                        "bucketType": "PnL"
+                      },
+                      {
+                        "bucketId": "AllowableExpensesRevenue",
+                        "displayName": "Allowable expenses (revenue)",
+                        "filterExpression": "account.code startswith '5001'",
+                        "bucketType": "PnL"
+                      },
+                      {
+                        "bucketId": "AllowableExpensesCapital",
+                        "displayName": "Allowable expenses (capital)",
+                        "filterExpression": "account.code startswith '5101'",
+                        "bucketType": "PnL"
+                      },
+                      {
+                        "bucketId": "NonAllowableExpensesRevenue",
+                        "displayName": "Non-allowable expenses (revenue)",
+                        "filterExpression": "account.code startswith '5201'",
+                        "bucketType": "PnL"
+                      },
+                      {
+                        "bucketId": "NonAllowableExpensesCapital",
+                        "displayName": "Non-allowable expenses (capital)",
+                        "filterExpression": "account.code startswith '5301'",
                         "bucketType": "PnL"
                       }
                     ]
@@ -49754,7 +50067,10 @@
                       "roundingType": "Nearest"
                     }
                   }
-                ]
+                ],
+                "bucketSetMappings": {
+                  "UKCorporationTax": "TAX_TREATMENT"
+                }
               }
             },
             "text/json": {
@@ -49765,48 +50081,10 @@
                 "code": "FundConfigurationCode",
                 "displayName": "My Fund Configuration",
                 "description": "Standard Fund Configuration",
-                "dealingFilters": [
-                  {
-                    "filterId": "SUB",
-                    "filter": "account.code startswith '3001'"
-                  },
-                  {
-                    "filterId": "RED",
-                    "filter": "account.code startswith '3002'"
-                  }
-                ],
-                "pnlFilters": [
-                  {
-                    "filterId": "SUB",
-                    "filter": "account.code startswith '3001'"
-                  },
-                  {
-                    "filterId": "RED",
-                    "filter": "account.code startswith '3002'"
-                  }
-                ],
-                "backOutFilters": [
-                  {
-                    "filterId": "SUB",
-                    "filter": "account.code startswith '3001'"
-                  },
-                  {
-                    "filterId": "RED",
-                    "filter": "account.code startswith '3002'"
-                  }
-                ],
-                "externalFeeFilters": [
-                  {
-                    "filterId": "ShareClassAFee",
-                    "filter": "account.code eq 'ShareClassAFees'",
-                    "appliesTo": "Fees"
-                  },
-                  {
-                    "filterId": "ShareClassAPnLAdjustment",
-                    "filter": "account.code eq 'ShareClassAPnl'",
-                    "appliesTo": "PnLBucket"
-                  }
-                ],
+                "dealingFilters": [],
+                "pnlFilters": [],
+                "backOutFilters": [],
+                "externalFeeFilters": [],
                 "bucketSets": [
                   {
                     "code": "INCOME_CAPITAL",
@@ -49823,6 +50101,91 @@
                         "bucketId": "income",
                         "displayName": "Income",
                         "filterExpression": "account.code startswith '4001'",
+                        "bucketType": "PnL"
+                      }
+                    ]
+                  },
+                  {
+                    "code": "TAX_TREATMENT",
+                    "displayName": "Tax treatment",
+                    "unitised": false,
+                    "buckets": [
+                      {
+                        "bucketId": "TaxProvisionPostings",
+                        "displayName": "Corporation tax charge and compensation (excluded from the calculation)",
+                        "filterExpression": "account.code startswith '7001'",
+                        "bucketType": "PnL"
+                      },
+                      {
+                        "bucketId": "TaxableRevenueOTTDividends",
+                        "displayName": "Taxable (revenue) – overseas dividends taxed (OTT)",
+                        "filterExpression": "account.code startswith '4002'",
+                        "bucketType": "PnL"
+                      },
+                      {
+                        "bucketId": "TaxableRevenuePID",
+                        "displayName": "Taxable (revenue) – property income distributions (PID)",
+                        "filterExpression": "account.code startswith '4003'",
+                        "bucketType": "PnL"
+                      },
+                      {
+                        "bucketId": "CreditableOverseasTaxOTT",
+                        "displayName": "Creditable overseas tax – OTT dividends only",
+                        "filterExpression": "account.code startswith '6001'",
+                        "bucketType": "PnL"
+                      },
+                      {
+                        "bucketId": "CreditableIncomeTaxPID",
+                        "displayName": "Creditable income tax deducted from PIDs",
+                        "filterExpression": "account.code startswith '6002'",
+                        "bucketType": "PnL"
+                      },
+                      {
+                        "bucketId": "TaxableRevenue",
+                        "displayName": "Taxable (revenue)",
+                        "filterExpression": "account.code startswith '4001'",
+                        "bucketType": "PnL"
+                      },
+                      {
+                        "bucketId": "TaxableCapital",
+                        "displayName": "Taxable (capital)",
+                        "filterExpression": "account.code startswith '4101'",
+                        "bucketType": "PnL"
+                      },
+                      {
+                        "bucketId": "NonTaxableRevenue",
+                        "displayName": "Non-taxable (revenue)",
+                        "filterExpression": "account.code startswith '4201'",
+                        "bucketType": "PnL"
+                      },
+                      {
+                        "bucketId": "NonTaxableCapital",
+                        "displayName": "Non-taxable (capital)",
+                        "filterExpression": "account.code startswith '4301'",
+                        "bucketType": "PnL"
+                      },
+                      {
+                        "bucketId": "AllowableExpensesRevenue",
+                        "displayName": "Allowable expenses (revenue)",
+                        "filterExpression": "account.code startswith '5001'",
+                        "bucketType": "PnL"
+                      },
+                      {
+                        "bucketId": "AllowableExpensesCapital",
+                        "displayName": "Allowable expenses (capital)",
+                        "filterExpression": "account.code startswith '5101'",
+                        "bucketType": "PnL"
+                      },
+                      {
+                        "bucketId": "NonAllowableExpensesRevenue",
+                        "displayName": "Non-allowable expenses (revenue)",
+                        "filterExpression": "account.code startswith '5201'",
+                        "bucketType": "PnL"
+                      },
+                      {
+                        "bucketId": "NonAllowableExpensesCapital",
+                        "displayName": "Non-allowable expenses (capital)",
+                        "filterExpression": "account.code startswith '5301'",
                         "bucketType": "PnL"
                       }
                     ]
@@ -49857,7 +50220,10 @@
                       "roundingType": "Nearest"
                     }
                   }
-                ]
+                ],
+                "bucketSetMappings": {
+                  "UKCorporationTax": "TAX_TREATMENT"
+                }
               }
             },
             "application/*+json": {
@@ -49868,48 +50234,10 @@
                 "code": "FundConfigurationCode",
                 "displayName": "My Fund Configuration",
                 "description": "Standard Fund Configuration",
-                "dealingFilters": [
-                  {
-                    "filterId": "SUB",
-                    "filter": "account.code startswith '3001'"
-                  },
-                  {
-                    "filterId": "RED",
-                    "filter": "account.code startswith '3002'"
-                  }
-                ],
-                "pnlFilters": [
-                  {
-                    "filterId": "SUB",
-                    "filter": "account.code startswith '3001'"
-                  },
-                  {
-                    "filterId": "RED",
-                    "filter": "account.code startswith '3002'"
-                  }
-                ],
-                "backOutFilters": [
-                  {
-                    "filterId": "SUB",
-                    "filter": "account.code startswith '3001'"
-                  },
-                  {
-                    "filterId": "RED",
-                    "filter": "account.code startswith '3002'"
-                  }
-                ],
-                "externalFeeFilters": [
-                  {
-                    "filterId": "ShareClassAFee",
-                    "filter": "account.code eq 'ShareClassAFees'",
-                    "appliesTo": "Fees"
-                  },
-                  {
-                    "filterId": "ShareClassAPnLAdjustment",
-                    "filter": "account.code eq 'ShareClassAPnl'",
-                    "appliesTo": "PnLBucket"
-                  }
-                ],
+                "dealingFilters": [],
+                "pnlFilters": [],
+                "backOutFilters": [],
+                "externalFeeFilters": [],
                 "bucketSets": [
                   {
                     "code": "INCOME_CAPITAL",
@@ -49926,6 +50254,91 @@
                         "bucketId": "income",
                         "displayName": "Income",
                         "filterExpression": "account.code startswith '4001'",
+                        "bucketType": "PnL"
+                      }
+                    ]
+                  },
+                  {
+                    "code": "TAX_TREATMENT",
+                    "displayName": "Tax treatment",
+                    "unitised": false,
+                    "buckets": [
+                      {
+                        "bucketId": "TaxProvisionPostings",
+                        "displayName": "Corporation tax charge and compensation (excluded from the calculation)",
+                        "filterExpression": "account.code startswith '7001'",
+                        "bucketType": "PnL"
+                      },
+                      {
+                        "bucketId": "TaxableRevenueOTTDividends",
+                        "displayName": "Taxable (revenue) – overseas dividends taxed (OTT)",
+                        "filterExpression": "account.code startswith '4002'",
+                        "bucketType": "PnL"
+                      },
+                      {
+                        "bucketId": "TaxableRevenuePID",
+                        "displayName": "Taxable (revenue) – property income distributions (PID)",
+                        "filterExpression": "account.code startswith '4003'",
+                        "bucketType": "PnL"
+                      },
+                      {
+                        "bucketId": "CreditableOverseasTaxOTT",
+                        "displayName": "Creditable overseas tax – OTT dividends only",
+                        "filterExpression": "account.code startswith '6001'",
+                        "bucketType": "PnL"
+                      },
+                      {
+                        "bucketId": "CreditableIncomeTaxPID",
+                        "displayName": "Creditable income tax deducted from PIDs",
+                        "filterExpression": "account.code startswith '6002'",
+                        "bucketType": "PnL"
+                      },
+                      {
+                        "bucketId": "TaxableRevenue",
+                        "displayName": "Taxable (revenue)",
+                        "filterExpression": "account.code startswith '4001'",
+                        "bucketType": "PnL"
+                      },
+                      {
+                        "bucketId": "TaxableCapital",
+                        "displayName": "Taxable (capital)",
+                        "filterExpression": "account.code startswith '4101'",
+                        "bucketType": "PnL"
+                      },
+                      {
+                        "bucketId": "NonTaxableRevenue",
+                        "displayName": "Non-taxable (revenue)",
+                        "filterExpression": "account.code startswith '4201'",
+                        "bucketType": "PnL"
+                      },
+                      {
+                        "bucketId": "NonTaxableCapital",
+                        "displayName": "Non-taxable (capital)",
+                        "filterExpression": "account.code startswith '4301'",
+                        "bucketType": "PnL"
+                      },
+                      {
+                        "bucketId": "AllowableExpensesRevenue",
+                        "displayName": "Allowable expenses (revenue)",
+                        "filterExpression": "account.code startswith '5001'",
+                        "bucketType": "PnL"
+                      },
+                      {
+                        "bucketId": "AllowableExpensesCapital",
+                        "displayName": "Allowable expenses (capital)",
+                        "filterExpression": "account.code startswith '5101'",
+                        "bucketType": "PnL"
+                      },
+                      {
+                        "bucketId": "NonAllowableExpensesRevenue",
+                        "displayName": "Non-allowable expenses (revenue)",
+                        "filterExpression": "account.code startswith '5201'",
+                        "bucketType": "PnL"
+                      },
+                      {
+                        "bucketId": "NonAllowableExpensesCapital",
+                        "displayName": "Non-allowable expenses (capital)",
+                        "filterExpression": "account.code startswith '5301'",
                         "bucketType": "PnL"
                       }
                     ]
@@ -49960,7 +50373,10 @@
                       "roundingType": "Nearest"
                     }
                   }
-                ]
+                ],
+                "bucketSetMappings": {
+                  "UKCorporationTax": "TAX_TREATMENT"
+                }
               }
             }
           },
@@ -50257,7 +50673,7 @@
           "Fund Configuration"
         ],
         "summary": "[EARLY ACCESS] PatchFundConfiguration: Patch Fund Configuration.",
-        "description": "Create or update certain fields for a particular FundConfiguration.\r\nThe behaviour is defined by the JSON Patch specification.\r\n\r\nCurrently supported fields are: DisplayName, Description, DealingFilters, PnlFilters, BackOutFilters, ExternalFeeFilters, BucketSets, ApportionmentBucketSet, ApportionmentMethodProperty, PartnershipAccounting, FundTerms, Closings, SplitMappings.",
+        "description": "Create or update certain fields for a particular FundConfiguration.\r\nThe behaviour is defined by the JSON Patch specification.\r\n\r\nCurrently supported fields are: DisplayName, Description, DealingFilters, PnlFilters, BackOutFilters, ExternalFeeFilters, BucketSets, ApportionmentBucketSet, ApportionmentMethodProperty, PartnershipAccounting, FundTerms, Closings, SplitMappings, BucketSetMappings.",
         "operationId": "PatchFundConfiguration",
         "parameters": [
           {
@@ -54672,7 +55088,7 @@
           {
             "name": "auditMode",
             "in": "query",
-            "description": "When true, builds the valuation from the values stored for the valuation point and does not run the valuation engine. The stored values are aggregated as the request specifies. Returns no data if none are stored, and fails if a requested metric is not among the stored values. Defaults to false.",
+            "description": "When true, builds the valuation from the values stored for the valuation point and does not run the valuation engine. The stored values are aggregated as the request specifies. Returns no data if none are stored. A requested metric with no stored value is named in a warning. With no metrics, returns every stored key that has a value, under the operation its valuation template gives it; a key with no value on any holding is not returned. Defaults to false.",
             "schema": {
               "type": "boolean",
               "default": false
@@ -70025,7 +70441,8 @@
                 "applyDeemedDisposals": [
                   {
                     "scope": "DeemedDisposals",
-                    "code": "NonBaseCurrencyCash"
+                    "code": "NonBaseCurrencyCash",
+                    "mode": "Fixed"
                   }
                 ]
               }
@@ -70048,7 +70465,8 @@
                 "applyDeemedDisposals": [
                   {
                     "scope": "DeemedDisposals",
-                    "code": "NonBaseCurrencyCash"
+                    "code": "NonBaseCurrencyCash",
+                    "mode": "Fixed"
                   }
                 ]
               }
@@ -70071,7 +70489,8 @@
                 "applyDeemedDisposals": [
                   {
                     "scope": "DeemedDisposals",
-                    "code": "NonBaseCurrencyCash"
+                    "code": "NonBaseCurrencyCash",
+                    "mode": "Fixed"
                   }
                 ]
               }
@@ -70094,7 +70513,8 @@
                 "applyDeemedDisposals": [
                   {
                     "scope": "DeemedDisposals",
-                    "code": "NonBaseCurrencyCash"
+                    "code": "NonBaseCurrencyCash",
+                    "mode": "Fixed"
                   }
                 ]
               }
@@ -70302,7 +70722,8 @@
                 "applyDeemedDisposals": [
                   {
                     "scope": "DeemedDisposals",
-                    "code": "NonBaseCurrencyCash"
+                    "code": "NonBaseCurrencyCash",
+                    "mode": "Fixed"
                   }
                 ]
               }
@@ -70335,7 +70756,8 @@
                 "applyDeemedDisposals": [
                   {
                     "scope": "DeemedDisposals",
-                    "code": "NonBaseCurrencyCash"
+                    "code": "NonBaseCurrencyCash",
+                    "mode": "Fixed"
                   }
                 ]
               }
@@ -70368,7 +70790,8 @@
                 "applyDeemedDisposals": [
                   {
                     "scope": "DeemedDisposals",
-                    "code": "NonBaseCurrencyCash"
+                    "code": "NonBaseCurrencyCash",
+                    "mode": "Fixed"
                   }
                 ]
               }
@@ -70401,7 +70824,8 @@
                 "applyDeemedDisposals": [
                   {
                     "scope": "DeemedDisposals",
-                    "code": "NonBaseCurrencyCash"
+                    "code": "NonBaseCurrencyCash",
+                    "mode": "Fixed"
                   }
                 ]
               }
@@ -71855,7 +72279,8 @@
                 "applyDeemedDisposals": [
                   {
                     "scope": "DeemedDisposals",
-                    "code": "NonBaseCurrencyCash"
+                    "code": "NonBaseCurrencyCash",
+                    "mode": "Fixed"
                   }
                 ]
               }
@@ -71894,7 +72319,8 @@
                 "applyDeemedDisposals": [
                   {
                     "scope": "DeemedDisposals",
-                    "code": "NonBaseCurrencyCash"
+                    "code": "NonBaseCurrencyCash",
+                    "mode": "Fixed"
                   }
                 ]
               }
@@ -71933,7 +72359,8 @@
                 "applyDeemedDisposals": [
                   {
                     "scope": "DeemedDisposals",
-                    "code": "NonBaseCurrencyCash"
+                    "code": "NonBaseCurrencyCash",
+                    "mode": "Fixed"
                   }
                 ]
               }
@@ -71972,7 +72399,8 @@
                 "applyDeemedDisposals": [
                   {
                     "scope": "DeemedDisposals",
-                    "code": "NonBaseCurrencyCash"
+                    "code": "NonBaseCurrencyCash",
+                    "mode": "Fixed"
                   }
                 ]
               }
@@ -210977,6 +211405,14 @@
             "format": "double",
             "nullable": true
           },
+          "dealResets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AllocationEventDealReset"
+            },
+            "description": "For an Equalisation event, what the close moved of each commitment line's paid-in in each deal and at fund level, so that after it every line holds its share, by paid-in after the close, of each deal's total and of fund level. LUSID works these out when the event is computed; they cannot be supplied. Empty on every other event, and on an Equalisation computed before they were kept.",
+            "nullable": true
+          },
           "links": {
             "type": "array",
             "items": {
@@ -211033,6 +211469,22 @@
             "pattern": "^[a-zA-Z0-9\\-_]+$",
             "type": "string",
             "description": "The investor record the warning concerns, or absent when it concerns the event as a whole.",
+            "nullable": true
+          },
+          "commitmentLineId": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9\\-_]+$",
+            "type": "string",
+            "description": "The commitment (register) line the warning concerns, for example the line a DealPaidInLineWeighsNothing warning found with nothing paid into the deal. Absent when the warning concerns the investor record or the event as a whole.",
+            "nullable": true
+          },
+          "originMemberShortCode": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9\\-_]+$",
+            "type": "string",
+            "description": "The deal the warning concerns, as the short code of the structure member it originates from, for example the deal a DealPaidInLineWeighsNothing warning's line has paid nothing into. Absent when the warning concerns no one deal.",
             "nullable": true
           }
         },
@@ -211122,7 +211574,7 @@
             "minLength": 1,
             "pattern": "^[a-zA-Z0-9\\-_]+$",
             "type": "string",
-            "description": "The member of the structure the component originates from, for a basis measured per deal such as PaidInForDeal. Absent means the map's own member.",
+            "description": "The deal the component is for, as the short code of the structure member it originates from. A component weighted on PaidInForDeal is shared by what each participant has paid into this deal, and is refused when no deal is named here unless a basis value is supplied for every participant.",
             "nullable": true
           },
           "waterfallTier": {
@@ -211189,6 +211641,38 @@
         },
         "additionalProperties": false,
         "description": "The details of a DealFunding Allocation Event: the deal the vehicle funds, where the money came from and which\r\ninvestor records are excused from it."
+      },
+      "AllocationEventDealReset": {
+        "type": "object",
+        "properties": {
+          "investorRecordId": {
+            "type": "string",
+            "description": "The investor record that holds the line.",
+            "nullable": true
+          },
+          "commitmentLineId": {
+            "type": "string",
+            "description": "The commitment line whose paid-in moved.",
+            "nullable": true
+          },
+          "originMemberShortCode": {
+            "type": "string",
+            "description": "The deal the paid-in moved in. Absent means fund level: paid-in that no call named a deal for.",
+            "nullable": true
+          },
+          "amount": {
+            "type": "number",
+            "description": "What the line gained in the deal or at fund level, in the event currency; negative where it gave up.",
+            "format": "double"
+          },
+          "unroundedShare": {
+            "type": "number",
+            "description": "What the line holds in the deal or at fund level after the close, before rounding to the currency's minor unit. Later events that weight on paid-in for a deal use this figure.",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false,
+        "description": "What an Equalisation event moved of one commitment line's paid-in in one deal, or at fund level, so that after the close the line holds its paid-in share there."
       },
       "AllocationEventDefaulter": {
         "type": "object",
@@ -212823,7 +213307,7 @@
         "properties": {
           "kind": {
             "type": "string",
-            "description": "How the event is weighted between the participants. ValueWeighted apportions pro rata to each participant's value; PropertyWeighted apportions pro rata to the property named in 'property'; FixedPercentage apportions by the factors in fixedFactors; FixedAmount takes the supplied basis values as the shares themselves. Committed, CommittedExGP, UncalledCommitment, PaidIn, PaidInForDeal, Recallable and FeeWeightedCommitment apportion pro rata to the corresponding balance on each participant's register line at the event date. Available values: ValueWeighted, PropertyWeighted, FixedPercentage, Committed, CommittedExGP, UncalledCommitment, PaidIn, PaidInForDeal, Recallable, FeeWeightedCommitment, FixedAmount.",
+            "description": "How the event is weighted between the participants. ValueWeighted apportions pro rata to each participant's value; PropertyWeighted apportions pro rata to the property named in 'property'; FixedPercentage apportions by the factors in fixedFactors; FixedAmount takes the supplied basis values as the shares themselves. Committed, CommittedExGP, UncalledCommitment, PaidIn, Recallable and FeeWeightedCommitment apportion pro rata to the corresponding balance on each participant's register line at the event date. PaidInForDeal apportions pro rata to what each participant's line has paid into the deal the event names, measured as the partner allocation's deal pools measure it: receipts against capital calls on the Investment and Recall components for the deal, less returns of excess, plus equalisation catch-up and transfers of interest. It needs the deal named and at least one participant with paid-in for it; otherwise the event is refused unless basis values are supplied. Available values: ValueWeighted, PropertyWeighted, FixedPercentage, Committed, CommittedExGP, UncalledCommitment, PaidIn, PaidInForDeal, Recallable, FeeWeightedCommitment, FixedAmount.",
             "nullable": true
           },
           "property": {
@@ -217834,6 +218318,12 @@
                 "description": "When true, a floating ComplexBond's unfixed coupons are reported projected off the index projection curve,\r\nor the discounting curve when the recipe resolves none, as the yield, duration and z-spread analytics project\r\nthem, instead of the last fixing carried flat. This applies to every floating index: an IBOR or RFR coupon is\r\nprojected as its forward, and a swap-rate (CMS) coupon as the forward par swap rate when its index convention\r\ncarries the swap's fixed leg.\r\nAffects GetPortfolioCashFlows, GetPortfolioCashLadder, GetPortfolioCashStatement and GetBucketedCashFlows only.\r\nGetUpsertableCashFlows, instrument events, and any transactions generated or booked from them keep the last\r\nfixing carried flat.\r\nDefaults to false - the last fixing carried flat - when not supplied.",
                 "nullable": true
               },
+              "inflationIndexRatioBusinessDayOffset": {
+                "type": "integer",
+                "description": "For an InflationLinkedBond, the signed number of business days, on the bond's payment calendars, from the\r\nvaluation date to the date whose index ratio is used. With 1, a linker valued on date D uses the index ratio of\r\nthe next business day, as markets that index to the T+1 settlement date do. The accrued interest and the\r\nindexed principal in the market value both use that ratio, and the daily inflation indexation memos are\r\nbooked one per business day, each with trade date D and settlement date that many business days later.\r\nQuarterly linkers and coupons known at the start of their period are unchanged. Other instruments ignore it.\r\nBetween -10 and 10. Defaults to 0, which keeps the ratio of the valuation date itself.",
+                "format": "int32",
+                "nullable": true
+              },
               "modelOptionsType": {
                 "enum": [
                   "Invalid",
@@ -219879,6 +220369,211 @@
         },
         "additionalProperties": false,
         "description": "Identifying detail for the share class a bucket set node is for."
+      },
+      "BuildComplexMarketDataRequest": {
+        "required": [
+          "effectiveAt"
+        ],
+        "type": "object",
+        "properties": {
+          "effectiveAt": {
+            "minLength": 1,
+            "type": "string",
+            "description": "The effective datetime or cut label on which to build the curve.",
+            "format": "dateorcutlabel"
+          },
+          "marketDataId": {
+            "$ref": "#/components/schemas/ComplexMarketDataId"
+          },
+          "recipeId": {
+            "$ref": "#/components/schemas/ResourceId"
+          },
+          "marketDataKey": {
+            "maxLength": 512,
+            "minLength": 0,
+            "type": "string",
+            "description": "The market data key a pricer would ask for, in full and without wildcards, for example \"Rates.USD.USDOIS\".\r\nRequires `recipeId`.",
+            "nullable": true
+          },
+          "marketDataOverrides": {
+            "$ref": "#/components/schemas/MarketDataOverrides"
+          },
+          "dates": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "description": "Further dates at which to read the curve, beyond its own nodes, which are always returned.\r\nDates and tenors together may number at most 200.",
+            "nullable": true
+          },
+          "tenors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Further points at which to read the curve, as tenors from the curve's base date, for example \"5Y\".\r\nFor more information on tenors, see [Specifying tenors in LUSID](https://support.lusid.com/docs/specifying-tenors-in-lusid)\r\nDates and tenors together may number at most 200.",
+            "nullable": true
+          },
+          "options": {
+            "$ref": "#/components/schemas/BuiltCurveReadOptions"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Names a curve to build and read. The curve is named in one of two ways, and exactly one must be given:\r\nby its stored identity (`marketDataId`), or by a recipe and a market data key (`recipeId` and `marketDataKey`)."
+      },
+      "BuildComplexMarketDataResponse": {
+        "type": "object",
+        "properties": {
+          "curveType": {
+            "type": "string",
+            "description": "The type of the built curve.",
+            "nullable": true
+          },
+          "curveFamily": {
+            "type": "string",
+            "description": "The family the curve belongs to, which decides the values returned at each point.\r\nRates: DiscountFactor, ZeroRate, ForwardRate.\r\nInflation: IndexLevel, ZeroCouponInflationRate, AnnualForwardInflationRate.\r\nFxForward: ForwardFxRate, ForwardPoints.\r\nCredit: SurvivalProbability, HazardRate.\r\nEquity: ForwardPrice.\r\n            \r\nAvailable values are: [Rates, Inflation, FxForward, Credit, Equity].",
+            "nullable": true
+          },
+          "baseDate": {
+            "type": "string",
+            "description": "The base date of the curve. Tenors are measured from it.",
+            "format": "date-time"
+          },
+          "interpolation": {
+            "type": "string",
+            "description": "The interpolation in force between the curve's nodes.",
+            "nullable": true
+          },
+          "frontExtrapolation": {
+            "type": "string",
+            "description": "The extrapolation in force before the curve's first node.",
+            "nullable": true
+          },
+          "backExtrapolation": {
+            "type": "string",
+            "description": "The extrapolation in force after the curve's last node.",
+            "nullable": true
+          },
+          "points": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BuiltCurvePoint"
+            },
+            "description": "The curve's own nodes in date order, followed by the points asked for in the order they were asked for.",
+            "nullable": true
+          },
+          "inputDiagnostics": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BuiltCurveInputDiagnostic"
+            },
+            "description": "For a curve built from instruments: for each input instrument, the quote given and the value the built\r\ncurve gives it. Empty for a curve stored as values.",
+            "nullable": true
+          },
+          "diagnosticsNote": {
+            "type": "string",
+            "description": "Says why there are no input diagnostics, when there are none.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "A curve as built, read at its own nodes and at any further points asked for, with diagnostics on how well\r\nthe build reproduces its inputs. The values are those a valuation uses."
+      },
+      "BuiltCurveInputDiagnostic": {
+        "type": "object",
+        "properties": {
+          "input": {
+            "type": "string",
+            "description": "The input instrument, by type and maturity.",
+            "nullable": true
+          },
+          "maturity": {
+            "type": "string",
+            "description": "The maturity of the input instrument.",
+            "format": "date-time"
+          },
+          "quote": {
+            "type": "number",
+            "description": "The quote given for the instrument.",
+            "format": "double"
+          },
+          "builtValue": {
+            "type": "number",
+            "description": "The value the built curve gives the instrument, on the same terms as the quote.",
+            "format": "double"
+          },
+          "difference": {
+            "type": "number",
+            "description": "The built value less the quote.",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false,
+        "description": "How well a built curve reproduces one of the instruments it was built from."
+      },
+      "BuiltCurvePoint": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "description": "The date of the point.",
+            "format": "date-time"
+          },
+          "tenor": {
+            "type": "string",
+            "description": "The tenor from the curve's base date, when the point was asked for as a tenor.",
+            "nullable": true
+          },
+          "isNode": {
+            "type": "boolean",
+            "description": "True for one of the curve's own nodes: the date of one of the inputs it was built from.\r\nFalse for a point that was asked for."
+          },
+          "values": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number",
+              "format": "double"
+            },
+            "description": "The values at the point, by name. Which names are present depends on the curve family.\r\nAbsent when the point could not be read.",
+            "nullable": true
+          },
+          "failure": {
+            "type": "string",
+            "description": "Why the point could not be read, for example a point beyond the last node of a curve whose extrapolation\r\nis None. The other points are unaffected.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "The values of a built curve at one date."
+      },
+      "BuiltCurveReadOptions": {
+        "type": "object",
+        "properties": {
+          "compounding": {
+            "maxLength": 32,
+            "minLength": 0,
+            "type": "string",
+            "description": "The compounding of the zero rate. Optional and, if omitted, Continuous.\r\n            \r\nSupported string (enumeration) values are: [Continuous, Annual, SemiAnnual].",
+            "nullable": true
+          },
+          "forwardPeriod": {
+            "maxLength": 32,
+            "minLength": 0,
+            "type": "string",
+            "description": "The period of the forward rate, as a tenor, for example \"6M\". Optional and, if omitted, 3M.",
+            "nullable": true
+          },
+          "dayCount": {
+            "maxLength": 50,
+            "minLength": 0,
+            "type": "string",
+            "description": "The day count convention that turns dates into times for the zero rate and forward rate, for example\r\nAct365F. Optional and, if omitted, the curve's own.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Conventions for the zero rate and forward rate read off a rates curve. They do not change the curve."
       },
       "CalculationInfo": {
         "required": [
@@ -229770,7 +230465,7 @@
             "maxLength": 32,
             "minLength": 0,
             "type": "string",
-            "description": "Where the grid of reset dates starts when the reset frequency is longer than one day.\r\nPaymentPeriodStart restarts the grid at each payment period. LegStart runs it on from the leg's start date\r\nby whole multiples of the reset frequency, so a payment period's first and last reset periods can be\r\nstubs of a grid period, each fixing on the grid date (for example weekly CNY FR007 resets).\r\nLegStart cannot be used with CompoundingMethod 'CompoundedIndex' or annualised direct rates.\r\n\r\nDefault value: PaymentPeriodStart. Available values: PaymentPeriodStart, LegStart.",
+            "description": "Where the grid of reset dates starts when the reset frequency is longer than one day.\r\nPaymentPeriodStart restarts the grid at each payment period. LegStart runs it on from the leg's start date\r\nby whole multiples of the reset frequency, so a payment period's first and last reset periods can be\r\nstubs of a grid period. The first fixes on the payment period's start date and the last on its grid date (for example weekly CNY FR007 resets).\r\nLegStart cannot be used with CompoundingMethod 'CompoundedIndex' or annualised direct rates.\r\n\r\nDefault value: PaymentPeriodStart. Available values: PaymentPeriodStart, LegStart.",
             "nullable": true
           }
         },
@@ -233234,9 +233929,9 @@
           "applyDeemedDisposals": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/ResourceId"
+              "$ref": "#/components/schemas/DeemedDisposalSelection"
             },
-            "description": "Defaults to none. The deemed disposal definitions, each given by scope and code, that this valuation point applies when it is struck, in the order they run. Each definition must exist and may be named once. Each estimate variant carries its own selection.",
+            "description": "Defaults to none. The deemed disposal definitions, each given by scope and code, that this valuation point applies when it is struck, in the order they run. Each definition must exist and may be named once. Each may carry a mode, 'Recalculate' or 'Fixed'; one given without a mode is 'Recalculate'. Each estimate variant carries its own selection.",
             "nullable": true
           }
         },
@@ -236103,6 +236798,36 @@
           }
         ],
         "description": "Decrease in Value Event (DECR) — a reduction in the face value of a single share or the value of fund assets, with\r\nthe number of shares in circulation unchanged. The data on the event chooses its shape: with cash elections the\r\nholder is repaid cash, as on a capital distribution; with a new instrument the holding moves to the new ISIN like\r\nfor like, as on a change; with neither only the par value changes and nothing is booked. One event carries one\r\nshape: load a notification with a cash and a new-identifier option as two events."
+      },
+      "DeemedDisposalSelection": {
+        "required": [
+          "code",
+          "scope"
+        ],
+        "type": "object",
+        "properties": {
+          "scope": {
+            "maxLength": 512,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9\\-_]+$",
+            "type": "string",
+            "description": "The scope of the deemed disposal definition."
+          },
+          "code": {
+            "maxLength": 512,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9\\-_]+$",
+            "type": "string",
+            "description": "The code of the deemed disposal definition."
+          },
+          "mode": {
+            "type": "string",
+            "description": "Defaults to 'Recalculate'. How the deemed disposals of this definition are kept once the Valuation Point is final. 'Recalculate' works them out again on every read, so a later correction reverses them and trues them up. 'Fixed' keeps them as they were booked when the Valuation Point was made final. Available values: Recalculate, Fixed.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "A deemed disposal definition a Valuation Point applies, and how its deemed disposals are kept once the Valuation Point is final."
       },
       "DeleteAccountsResponse": {
         "type": "object",
@@ -241271,9 +241996,9 @@
           "applyDeemedDisposals": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/ResourceId"
+              "$ref": "#/components/schemas/DeemedDisposalSelection"
             },
-            "description": "The deemed disposal definitions the Valuation Point applies, in the order they run. Empty when it applies none.",
+            "description": "The deemed disposal definitions the Valuation Point applies, in the order they run, each with its mode, 'Recalculate' or 'Fixed'. Empty when it applies none.",
             "nullable": true
           },
           "properties": {
@@ -245575,9 +246300,9 @@
               "applyDeemedDisposals": {
                 "type": "array",
                 "items": {
-                  "$ref": "#/components/schemas/ResourceId"
+                  "$ref": "#/components/schemas/DeemedDisposalSelection"
                 },
-                "description": "The deemed disposal definitions the Valuation Point applies, in the order they run. Empty when it applies none.",
+                "description": "The deemed disposal definitions the Valuation Point applies, in the order they run, each with its mode, 'Recalculate' or 'Fixed'. Empty when it applies none.",
                 "nullable": true
               },
               "properties": {
@@ -248575,9 +249300,9 @@
           "applyDeemedDisposals": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/ResourceId"
+              "$ref": "#/components/schemas/DeemedDisposalSelection"
             },
-            "description": "The deemed disposal definitions the Valuation Point applies, in the order they run. Empty when it applies none.",
+            "description": "The deemed disposal definitions the Valuation Point applies, in the order they run, each with its mode, 'Recalculate' or 'Fixed'. Empty when it applies none.",
             "nullable": true
           },
           "properties": {
@@ -248988,6 +249713,15 @@
             "description": "How transactions are split into price components, by transaction class. Each mapping names the transaction classes it applies to, the bucket set whose per-unit values give the rates, and the buckets to split out. A transaction whose type requests a split but whose class has no mapping is not split.",
             "nullable": true
           },
+          "bucketSetMappings": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "nullable": true
+            },
+            "description": "Maps a usage that LUSID knows, for example UKCorporationTax, to the code of the bucket set on this FundConfiguration that serves it.",
+            "nullable": true
+          },
           "links": {
             "type": "array",
             "items": {
@@ -249134,6 +249868,15 @@
               "$ref": "#/components/schemas/SplitMapping"
             },
             "description": "How transactions are split into price components, by transaction class. Each mapping names the transaction classes it applies to, the bucket set whose per-unit values give the rates, and the buckets to split out. A transaction whose type requests a split but whose class has no mapping is not split.",
+            "nullable": true
+          },
+          "bucketSetMappings": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "nullable": true
+            },
+            "description": "Maps a usage that LUSID knows, for example UKCorporationTax, to the code of the bucket set on this FundConfiguration that serves it.",
             "nullable": true
           }
         },
@@ -256645,6 +257388,12 @@
                 "type": "number",
                 "description": "The day's change in indexed face per unit: the un-indexed face per unit multiplied by\r\n(index ratio after minus index ratio before).",
                 "format": "double"
+              },
+              "settlementDate": {
+                "type": "string",
+                "description": "The date the indexation settles. LUSID sets it on the events it generates when the recipe's bond lookup pricer\r\nreads the index ratio a number of business days after the valuation date\r\n(InflationIndexRatioBusinessDayOffset): it is then the date whose ratio the event books. When not set, the\r\nindexation settles on the event date. An upserted event may give it with any offset; it is normalised to UTC\r\nwhen stored.",
+                "format": "date-time",
+                "nullable": true
               },
               "instrumentEventType": {
                 "enum": [
@@ -291623,9 +292372,9 @@
           "applyDeemedDisposals": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/ResourceId"
+              "$ref": "#/components/schemas/DeemedDisposalSelection"
             },
-            "description": "The deemed disposal definitions this variant of the Valuation Point applies, in the order they run. Empty when it applies none.",
+            "description": "The deemed disposal definitions this variant of the Valuation Point applies, in the order they run, each with its mode, 'Recalculate' or 'Fixed'. Empty when it applies none.",
             "nullable": true
           },
           "effectiveAt": {
@@ -293802,21 +294551,23 @@
           "settlementInstructionId": {
             "maxLength": 64,
             "minLength": 1,
-            "type": "string"
+            "type": "string",
+            "description": "The instruction identifier. Unique within the portfolio."
           },
           "transactionId": {
             "maxLength": 1024,
             "minLength": 1,
-            "type": "string"
+            "type": "string",
+            "description": "The ID for the transaction being instructed."
           },
           "settlementCategory": {
             "minLength": 1,
             "type": "string",
-            "description": "Available values: StockSettlement, CashSettlement, DeferredCashReceipt."
+            "description": "A category representing the set of movement types that this instruction applies to. Available values: StockSettlement, CashSettlement, DeferredCashReceipt."
           },
           "instructionType": {
             "type": "string",
-            "description": "Available values: Complete, CancelAutomatic, Partial.",
+            "description": "The type of instruction which can be Complete or CancelAutomatic. Complete means that the instruction is intended to completely settle a settlement bucket. CancelAutomatic means that it is intended to cancel Automatic settlement. Available values: Complete, CancelAutomatic, Partial.",
             "nullable": true
           },
           "instrumentIdentifiers": {
@@ -293824,19 +294575,23 @@
             "additionalProperties": {
               "type": "string",
               "nullable": true
-            }
+            },
+            "description": "A set of instrument identifiers that can resolve the settlement instruction to a unique instrument."
           },
           "contractualSettlementDate": {
             "type": "string",
+            "description": "The contractual settlement date. Used to match the instruction to the correct settlement bucket. Required when the portfolio's settlement method for the instruction's settlement category is Automatic, or when that category has an override settlement method, whatever value the override returns and whatever the transaction type. An instruction without the date is then refused. The date can be left out only when the settlement method for the category is Instructed and the category has no override settlement method. An instruction of type CancelAutomatic always needs the date, and it must equal the actual settlement date. A date that differs from the transaction's settlement date is accepted, but the instruction then does not match the settlement bucket and does not settle it.",
             "format": "date-time",
             "nullable": true
           },
           "actualSettlementDate": {
             "type": "string",
+            "description": "The date that settlement takes place.",
             "format": "date-time"
           },
           "units": {
             "type": "number",
+            "description": "The number of units for the instruction.",
             "format": "double"
           },
           "subHoldingKeyOverrides": {
@@ -293844,6 +294599,7 @@
             "additionalProperties": {
               "$ref": "#/components/schemas/PerpetualProperty"
             },
+            "description": "Allows one or more sub-holding keys to be overridden for any movement being settled by an instruction. Providing a key and value will set the sub-holding key to the specified value; Providing a key only will nullify the sub-holding key. Not referenced sub-holding keys will not be impacted. ",
             "nullable": true
           },
           "custodianAccountOverride": {
@@ -293851,6 +294607,7 @@
           },
           "instructionToPortfolioRate": {
             "type": "number",
+            "description": "The exchange rate between the Settlement Instruction and Portfolio.",
             "format": "double",
             "nullable": true
           },
@@ -293862,10 +294619,12 @@
             "items": {
               "$ref": "#/components/schemas/PerpetualProperty"
             },
+            "description": "A list of unique settlement instruction properties and associated values to store for the instruction. Each property must be from the 'SettlementInstruction' domain.",
             "nullable": true
           },
           "applyTolerance": {
             "type": "boolean",
+            "description": "Whether the portfolio's settlement tolerance may be applied to this instruction. If not provided, a new instruction defaults to true and an existing instruction keeps its current value.",
             "nullable": true
           }
         },
@@ -301806,7 +302565,7 @@
             "items": {
               "type": "string"
             },
-            "description": "Allows extra specifications for the movement. The options currently available are 'DirectAdjustment', 'IncludesTradedInterest', 'Virtual', 'Income', 'Expense', 'Bought', 'Sold', 'Coupon', 'Dividend', 'Fee', 'Tax', 'TaxLotAdjustment' and 'Registry'. More than one option may be given. A movement type of 'StockMovement' with an option of 'DirectAdjusment' will allow you to adjust the units of a holding without affecting its cost base. You will, therefore, be able to reflect the impact of a stock split by loading a Transaction. A movement type of 'Carry' with the option as 'Expense' will not impact the interest accrual for cash-type holdings such loans, loan facilities and deposits. 'Bought' and 'Sold' declare the direction of traded interest and are only valid alongside 'IncludesTradedInterest' on a 'Carry' or 'CarryAsPnl' movement; without them the direction is inferred from the sign of the amount. 'Coupon' and 'Dividend' declare the kind of income and are valid alongside 'Income' for the gross income line, or alongside 'Fee' or 'Tax' on a 'Carry' or 'CarryAsPnl' movement for a charge taken out of that income, such as withholding tax on a dividend. 'Fee' and 'Tax' declare the kind of charge and are valid on 'Fee', 'Capital', 'Carry' and 'CarryAsPnl' movements; on a 'Carry' or 'CarryAsPnl' movement they must be declared alongside 'Expense', 'Coupon' or 'Dividend', and they cannot be combined with 'Income' or 'IncludesTradedInterest'. 'Income', 'Expense' and 'IncludesTradedInterest' are mutually exclusive, as are 'Bought' and 'Sold', 'Coupon' and 'Dividend', and 'Fee' and 'Tax'. 'TaxLotAdjustment' is valid only on its own on a 'StockMovement'. It sets the amortised cost of the tax lot named by 'Transaction/default/TargetTaxlotId', or apportions one across the holding's open lots when no lot is named, from 'Transaction/default/TargetAmortisedCostPerUnit' or 'Transaction/default/TargetIncomeToAmortisePerUnit', anchored at the transaction's date or, given in 'Transaction/default/AmortisationAnchorDate' for a named lot, at the lot's amortisation start date, and books no units, cost or cash. The outcome is reported on the output transaction as 'Transaction/system/TaxLotAdjustmentResult'. 'Registry' applies the movement to the portfolio's registry collection, where the partner register lines of a partnership live, instead of its holdings: the line takes the units, cost and capital balances but is never a holding, is never valued and never appears in the holdings output. It is valid only on a movement type that includes 'Traded', such as 'StockMovement'; declared beside 'Virtual' on a zero-unit movement with holding property deltas it moves the line's capital balances without booking cost.",
+            "description": "Allows extra specifications for the movement. The options currently available are 'DirectAdjustment', 'IncludesTradedInterest', 'Virtual', 'Income', 'Expense', 'Bought', 'Sold', 'Coupon', 'Dividend', 'Fee', 'Tax', 'TaxLotAdjustment', 'Registry' and 'ReturnOfCapital'. More than one option may be given. A movement type of 'StockMovement' with an option of 'DirectAdjusment' will allow you to adjust the units of a holding without affecting its cost base. You will, therefore, be able to reflect the impact of a stock split by loading a Transaction. A movement type of 'Carry' with the option as 'Expense' will not impact the interest accrual for cash-type holdings such loans, loan facilities and deposits. 'Bought' and 'Sold' declare the direction of traded interest and are only valid alongside 'IncludesTradedInterest' on a 'Carry' or 'CarryAsPnl' movement; without them the direction is inferred from the sign of the amount. 'Coupon' and 'Dividend' declare the kind of income and are valid alongside 'Income' for the gross income line, or alongside 'Fee' or 'Tax' on a 'Carry' or 'CarryAsPnl' movement for a charge taken out of that income, such as withholding tax on a dividend. 'Fee' and 'Tax' declare the kind of charge and are valid on 'Fee', 'Capital', 'Carry' and 'CarryAsPnl' movements; on a 'Carry' or 'CarryAsPnl' movement they must be declared alongside 'Expense', 'Coupon' or 'Dividend', and they cannot be combined with 'Income' or 'IncludesTradedInterest'. 'Income', 'Expense' and 'IncludesTradedInterest' are mutually exclusive, as are 'Bought' and 'Sold', 'Coupon' and 'Dividend', and 'Fee' and 'Tax'. 'TaxLotAdjustment' is valid only on its own on a 'StockMovement'. It sets the amortised cost of the tax lot named by 'Transaction/default/TargetTaxlotId', or apportions one across the holding's open lots when no lot is named, from 'Transaction/default/TargetAmortisedCostPerUnit' or 'Transaction/default/TargetIncomeToAmortisePerUnit', anchored at the transaction's date or, given in 'Transaction/default/AmortisationAnchorDate' for a named lot, at the lot's amortisation start date, and books no units, cost or cash. The outcome is reported on the output transaction as 'Transaction/system/TaxLotAdjustmentResult'. 'Registry' applies the movement to the portfolio's registry collection, where the partner register lines of a partnership live, instead of its holdings: the line takes the units, cost and capital balances but is never a holding, is never valued and never appears in the holdings output. It is valid only on a movement type that includes 'Traded', such as 'StockMovement'; declared beside 'Virtual' on a zero-unit movement with holding property deltas it moves the line's capital balances without booking cost. 'ReturnOfCapital' is valid only alongside 'Registry', and not with 'Virtual'. It books the cost the movement takes off a partner register line to the 'CA_Capital' economic bucket in place of 'NA_Cost': the partners' capital a fund returns, so that a valuation lowers NAV by the amount paid.",
             "nullable": true
           }
         },
@@ -301886,7 +302645,7 @@
             "items": {
               "type": "string"
             },
-            "description": "Allows extra specifications for the movement. The options currently available are 'DirectAdjustment', 'IncludesTradedInterest', 'Virtual', 'Income', 'Expense', 'Bought', 'Sold', 'Coupon', 'Dividend', 'Fee', 'Tax', 'TaxLotAdjustment' and 'Registry'. More than one option may be given. A movement type of 'StockMovement' with an option of 'DirectAdjusment' will allow you to adjust the units of a holding without affecting its cost base. You will, therefore, be able to reflect the impact of a stock split by loading a Transaction. A movement type of 'Carry' with the option as 'Expense' will not impact the interest accrual for cash-type holdings such loans, loan facilities and deposits. 'Bought' and 'Sold' declare the direction of traded interest and are only valid alongside 'IncludesTradedInterest' on a 'Carry' or 'CarryAsPnl' movement; without them the direction is inferred from the sign of the amount. 'Coupon' and 'Dividend' declare the kind of income and are valid alongside 'Income' for the gross income line, or alongside 'Fee' or 'Tax' on a 'Carry' or 'CarryAsPnl' movement for a charge taken out of that income, such as withholding tax on a dividend. 'Fee' and 'Tax' declare the kind of charge and are valid on 'Fee', 'Capital', 'Carry' and 'CarryAsPnl' movements; on a 'Carry' or 'CarryAsPnl' movement they must be declared alongside 'Expense', 'Coupon' or 'Dividend', and they cannot be combined with 'Income' or 'IncludesTradedInterest'. 'Income', 'Expense' and 'IncludesTradedInterest' are mutually exclusive, as are 'Bought' and 'Sold', 'Coupon' and 'Dividend', and 'Fee' and 'Tax'. 'TaxLotAdjustment' is valid only on its own on a 'StockMovement'. It sets the amortised cost of the tax lot named by 'Transaction/default/TargetTaxlotId', or apportions one across the holding's open lots when no lot is named, from 'Transaction/default/TargetAmortisedCostPerUnit' or 'Transaction/default/TargetIncomeToAmortisePerUnit', anchored at the transaction's date or, given in 'Transaction/default/AmortisationAnchorDate' for a named lot, at the lot's amortisation start date, and books no units, cost or cash. The outcome is reported on the output transaction as 'Transaction/system/TaxLotAdjustmentResult'. 'Registry' applies the movement to the portfolio's registry collection, where the partner register lines of a partnership live, instead of its holdings: the line takes the units, cost and capital balances but is never a holding, is never valued and never appears in the holdings output. It is valid only on a movement type that includes 'Traded', such as 'StockMovement'; declared beside 'Virtual' on a zero-unit movement with holding property deltas it moves the line's capital balances without booking cost.",
+            "description": "Allows extra specifications for the movement. The options currently available are 'DirectAdjustment', 'IncludesTradedInterest', 'Virtual', 'Income', 'Expense', 'Bought', 'Sold', 'Coupon', 'Dividend', 'Fee', 'Tax', 'TaxLotAdjustment', 'Registry' and 'ReturnOfCapital'. More than one option may be given. A movement type of 'StockMovement' with an option of 'DirectAdjusment' will allow you to adjust the units of a holding without affecting its cost base. You will, therefore, be able to reflect the impact of a stock split by loading a Transaction. A movement type of 'Carry' with the option as 'Expense' will not impact the interest accrual for cash-type holdings such loans, loan facilities and deposits. 'Bought' and 'Sold' declare the direction of traded interest and are only valid alongside 'IncludesTradedInterest' on a 'Carry' or 'CarryAsPnl' movement; without them the direction is inferred from the sign of the amount. 'Coupon' and 'Dividend' declare the kind of income and are valid alongside 'Income' for the gross income line, or alongside 'Fee' or 'Tax' on a 'Carry' or 'CarryAsPnl' movement for a charge taken out of that income, such as withholding tax on a dividend. 'Fee' and 'Tax' declare the kind of charge and are valid on 'Fee', 'Capital', 'Carry' and 'CarryAsPnl' movements; on a 'Carry' or 'CarryAsPnl' movement they must be declared alongside 'Expense', 'Coupon' or 'Dividend', and they cannot be combined with 'Income' or 'IncludesTradedInterest'. 'Income', 'Expense' and 'IncludesTradedInterest' are mutually exclusive, as are 'Bought' and 'Sold', 'Coupon' and 'Dividend', and 'Fee' and 'Tax'. 'TaxLotAdjustment' is valid only on its own on a 'StockMovement'. It sets the amortised cost of the tax lot named by 'Transaction/default/TargetTaxlotId', or apportions one across the holding's open lots when no lot is named, from 'Transaction/default/TargetAmortisedCostPerUnit' or 'Transaction/default/TargetIncomeToAmortisePerUnit', anchored at the transaction's date or, given in 'Transaction/default/AmortisationAnchorDate' for a named lot, at the lot's amortisation start date, and books no units, cost or cash. The outcome is reported on the output transaction as 'Transaction/system/TaxLotAdjustmentResult'. 'Registry' applies the movement to the portfolio's registry collection, where the partner register lines of a partnership live, instead of its holdings: the line takes the units, cost and capital balances but is never a holding, is never valued and never appears in the holdings output. It is valid only on a movement type that includes 'Traded', such as 'StockMovement'; declared beside 'Virtual' on a zero-unit movement with holding property deltas it moves the line's capital balances without booking cost. 'ReturnOfCapital' is valid only alongside 'Registry', and not with 'Virtual'. It books the cost the movement takes off a partner register line to the 'CA_Capital' economic bucket in place of 'NA_Cost': the partners' capital a fund returns, so that a valuation lowers NAV by the amount paid.",
             "nullable": true
           }
         },
@@ -303101,6 +303860,17 @@
             "description": "The scope in which the transaction type exists.",
             "nullable": true
           },
+          "metadata": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/ResponseMetaData"
+              }
+            },
+            "description": "Contains warnings related to the transaction type as saved, such as a copy of a platform transaction type whose movement lacks an option the platform's type now carries.",
+            "nullable": true
+          },
           "links": {
             "type": "array",
             "items": {
@@ -303289,7 +304059,7 @@
             "items": {
               "type": "string"
             },
-            "description": "Allows extra specifications for the movement. The options currently available are 'DirectAdjustment', 'IncludesTradedInterest', 'Virtual', 'Income', 'Expense', 'Bought', 'Sold', 'Coupon', 'Dividend', 'Fee', 'Tax', 'TaxLotAdjustment' and 'Registry'. More than one option may be given. A movement type of 'StockMovement' with an option of 'DirectAdjusment' will allow you to adjust the units of a holding without affecting its cost base. You will, therefore, be able to reflect the impact of a stock split by loading a Transaction. A movement type of 'Carry' with the option as 'Expense' will not impact the interest accrual for cash-type holdings such loans, loan facilities and deposits. 'Bought' and 'Sold' declare the direction of traded interest and are only valid alongside 'IncludesTradedInterest' on a 'Carry' or 'CarryAsPnl' movement; without them the direction is inferred from the sign of the amount. 'Coupon' and 'Dividend' declare the kind of income and are valid alongside 'Income' for the gross income line, or alongside 'Fee' or 'Tax' on a 'Carry' or 'CarryAsPnl' movement for a charge taken out of that income, such as withholding tax on a dividend. 'Fee' and 'Tax' declare the kind of charge and are valid on 'Fee', 'Capital', 'Carry' and 'CarryAsPnl' movements; on a 'Carry' or 'CarryAsPnl' movement they must be declared alongside 'Expense', 'Coupon' or 'Dividend', and they cannot be combined with 'Income' or 'IncludesTradedInterest'. 'Income', 'Expense' and 'IncludesTradedInterest' are mutually exclusive, as are 'Bought' and 'Sold', 'Coupon' and 'Dividend', and 'Fee' and 'Tax'. 'TaxLotAdjustment' is valid only on its own on a 'StockMovement'. It sets the amortised cost of the tax lot named by 'Transaction/default/TargetTaxlotId', or apportions one across the holding's open lots when no lot is named, from 'Transaction/default/TargetAmortisedCostPerUnit' or 'Transaction/default/TargetIncomeToAmortisePerUnit', anchored at the transaction's date or, given in 'Transaction/default/AmortisationAnchorDate' for a named lot, at the lot's amortisation start date, and books no units, cost or cash. The outcome is reported on the output transaction as 'Transaction/system/TaxLotAdjustmentResult'. 'Registry' applies the movement to the portfolio's registry collection, where the partner register lines of a partnership live, instead of its holdings: the line takes the units, cost and capital balances but is never a holding, is never valued and never appears in the holdings output. It is valid only on a movement type that includes 'Traded', such as 'StockMovement'; declared beside 'Virtual' on a zero-unit movement with holding property deltas it moves the line's capital balances without booking cost.",
+            "description": "Allows extra specifications for the movement. The options currently available are 'DirectAdjustment', 'IncludesTradedInterest', 'Virtual', 'Income', 'Expense', 'Bought', 'Sold', 'Coupon', 'Dividend', 'Fee', 'Tax', 'TaxLotAdjustment', 'Registry' and 'ReturnOfCapital'. More than one option may be given. A movement type of 'StockMovement' with an option of 'DirectAdjusment' will allow you to adjust the units of a holding without affecting its cost base. You will, therefore, be able to reflect the impact of a stock split by loading a Transaction. A movement type of 'Carry' with the option as 'Expense' will not impact the interest accrual for cash-type holdings such loans, loan facilities and deposits. 'Bought' and 'Sold' declare the direction of traded interest and are only valid alongside 'IncludesTradedInterest' on a 'Carry' or 'CarryAsPnl' movement; without them the direction is inferred from the sign of the amount. 'Coupon' and 'Dividend' declare the kind of income and are valid alongside 'Income' for the gross income line, or alongside 'Fee' or 'Tax' on a 'Carry' or 'CarryAsPnl' movement for a charge taken out of that income, such as withholding tax on a dividend. 'Fee' and 'Tax' declare the kind of charge and are valid on 'Fee', 'Capital', 'Carry' and 'CarryAsPnl' movements; on a 'Carry' or 'CarryAsPnl' movement they must be declared alongside 'Expense', 'Coupon' or 'Dividend', and they cannot be combined with 'Income' or 'IncludesTradedInterest'. 'Income', 'Expense' and 'IncludesTradedInterest' are mutually exclusive, as are 'Bought' and 'Sold', 'Coupon' and 'Dividend', and 'Fee' and 'Tax'. 'TaxLotAdjustment' is valid only on its own on a 'StockMovement'. It sets the amortised cost of the tax lot named by 'Transaction/default/TargetTaxlotId', or apportions one across the holding's open lots when no lot is named, from 'Transaction/default/TargetAmortisedCostPerUnit' or 'Transaction/default/TargetIncomeToAmortisePerUnit', anchored at the transaction's date or, given in 'Transaction/default/AmortisationAnchorDate' for a named lot, at the lot's amortisation start date, and books no units, cost or cash. The outcome is reported on the output transaction as 'Transaction/system/TaxLotAdjustmentResult'. 'Registry' applies the movement to the portfolio's registry collection, where the partner register lines of a partnership live, instead of its holdings: the line takes the units, cost and capital balances but is never a holding, is never valued and never appears in the holdings output. It is valid only on a movement type that includes 'Traded', such as 'StockMovement'; declared beside 'Virtual' on a zero-unit movement with holding property deltas it moves the line's capital balances without booking cost. 'ReturnOfCapital' is valid only alongside 'Registry', and not with 'Virtual'. It books the cost the movement takes off a partner register line to the 'CA_Capital' economic bucket in place of 'NA_Cost': the partners' capital a fund returns, so that a valuation lowers NAV by the amount paid.",
             "nullable": true
           },
           "settlementDateOverride": {
@@ -305442,9 +306212,9 @@
           "applyDeemedDisposals": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/ResourceId"
+              "$ref": "#/components/schemas/DeemedDisposalSelection"
             },
-            "description": "Defaults to null. The deemed disposal definitions, each given by scope and code, that this valuation point applies when it is struck, in the order they run. They replace the definitions this variant of the valuation point applied, and none removes them. Null leaves them as they are. Each definition must exist and may be named once. The selection cannot be changed once the valuation point is finalised.",
+            "description": "Defaults to null. The deemed disposal definitions, each given by scope and code, that this valuation point applies when it is struck, in the order they run. They replace the definitions this variant of the valuation point applied, and none removes them. Null leaves them as they are. Each definition must exist and may be named once. Each may carry a mode, 'Recalculate' or 'Fixed'; one given without a mode is 'Recalculate'. The selection cannot be changed once the valuation point is finalised.",
             "nullable": true
           }
         },
@@ -307156,9 +307926,9 @@
           "applyDeemedDisposals": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/ResourceId"
+              "$ref": "#/components/schemas/DeemedDisposalSelection"
             },
-            "description": "Defaults to none. The deemed disposal definitions, each given by scope and code, that this valuation point applies when it is struck, in the order they run. Each definition must exist and may be named once.",
+            "description": "Defaults to none. The deemed disposal definitions, each given by scope and code, that this valuation point applies when it is struck, in the order they run. Each definition must exist and may be named once. Each may carry a mode, 'Recalculate' or 'Fixed'; one given without a mode is 'Recalculate'.",
             "nullable": true
           }
         },
@@ -307509,9 +308279,9 @@
           "applyDeemedDisposals": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/ResourceId"
+              "$ref": "#/components/schemas/DeemedDisposalSelection"
             },
-            "description": "The deemed disposal definitions this variant of the Valuation Point applies, in the order they run. Empty when it applies none.",
+            "description": "The deemed disposal definitions this variant of the Valuation Point applies, in the order they run, each with its mode, 'Recalculate' or 'Fixed'. Empty when it applies none.",
             "nullable": true
           },
           "links": {
@@ -307676,9 +308446,9 @@
           "applyDeemedDisposals": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/ResourceId"
+              "$ref": "#/components/schemas/DeemedDisposalSelection"
             },
-            "description": "The deemed disposal definitions the Valuation Point applies, in the order they run, when the request resolved to the Valuation Point itself. Empty when it applies none.",
+            "description": "The deemed disposal definitions the Valuation Point applies, in the order they run, when the request resolved to the Valuation Point itself, each with its mode, 'Recalculate' or 'Fixed'. Empty when it applies none.",
             "nullable": true
           },
           "links": {
@@ -307942,9 +308712,9 @@
           "applyDeemedDisposals": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/ResourceId"
+              "$ref": "#/components/schemas/DeemedDisposalSelection"
             },
-            "description": "The deemed disposal definitions this variant of the Valuation Point applies, in the order they run. Empty when it applies none.",
+            "description": "The deemed disposal definitions this variant of the Valuation Point applies, in the order they run, each with its mode, 'Recalculate' or 'Fixed'. Empty when it applies none.",
             "nullable": true
           },
           "links": {
