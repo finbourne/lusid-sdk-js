@@ -9,7 +9,7 @@
       "url": "https://www.finbourne.com",
       "email": "info@finbourne.com"
     },
-    "version": "2.0.1800",
+    "version": "2.0.1801",
     "x-logo": {
       "url": "https://www.lusid.com/app/assets/logo_white.png",
       "backgroundColor": "#415464"
@@ -132739,6 +132739,559 @@
         "x-fbn-apistatus": "Stable"
       }
     },
+    "/api/portfolios/holdingentitlements/$batchUpsert": {
+      "post": {
+        "tags": [
+          "Portfolios"
+        ],
+        "summary": "[EARLY ACCESS] BatchUpsertHoldingEntitlements: [EARLY ACCESS] Batch Upsert Holding Entitlements",
+        "description": "Create or update holding entitlements across many portfolios in one request. Each item names its portfolio and carries one entitlement. A holding is named either by its HoldingId, or by its Currency and a value in SubHoldingKeys for every sub-holding key of the portfolio and no other key. LUSID turns the key into the id of the holding, giving the holding an id where it has none, and stores the entitlement as if that id had been sent. LUSID does not check that the portfolio has the holding: an entitlement for an id or a key that names no holding is stored and books nothing. An item that fails validation, or that names a portfolio that does not exist or that the caller cannot write to, fails on its own, and the response lists it with the reason. All the other items are written together or not at all: if the write fails, including because another request changed one of the portfolios at the same time, the request fails and no entitlement is stored. Note: it is important to check the response body for failures, as any failure of an item still returns a 200 status code. A request of more than 2000 entitlements, or naming more than 500 portfolios, is refused as a whole. An entitlement equal to the stored one is not written again, so the same request can be sent again.",
+        "operationId": "BatchUpsertHoldingEntitlements",
+        "parameters": [
+          {
+            "name": "portfolioEffectiveAt",
+            "in": "query",
+            "description": "The effective date at which the portfolios will be resolved. Defaults to current time if not specified.",
+            "schema": {
+              "maxLength": 6000,
+              "minLength": 0,
+              "type": "string",
+              "format": "dateorcutlabel"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "The entitlements to be upserted, each with its portfolio, keyed by a correlation id of the caller's choosing.",
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/PortfolioHoldingEntitlementRequest"
+                }
+              },
+              "example": {
+                "request": {
+                  "portfolioId": {
+                    "scope": "ExampleScope",
+                    "code": "ExampleCode"
+                  },
+                  "holdingEntitlement": {
+                    "holdingEntitlementId": "ExampleEntitlementId",
+                    "holdingId": 123456789,
+                    "instrumentScope": "default",
+                    "instrumentId": "LUID_00003D4X",
+                    "exDate": "2020-01-01T00:00:00.0000000+00:00",
+                    "paymentDate": "2020-01-15T00:00:00.0000000+00:00",
+                    "description": "Rights issue",
+                    "parentUnitsRetained": 1000,
+                    "legs": [
+                      {
+                        "legId": "rights",
+                        "instrumentScope": "default",
+                        "instrumentId": "LUID_00003D4Y",
+                        "units": 250,
+                        "costFraction": 0.1,
+                        "treatment": "CarryCost"
+                      },
+                      {
+                        "legId": "cash",
+                        "amount": 300,
+                        "settlementCurrency": "GBP",
+                        "treatment": "ReceiveDividendIncome"
+                      }
+                    ]
+                  }
+                },
+                "requestByKeys": {
+                  "portfolioId": {
+                    "scope": "ExampleScope",
+                    "code": "ExampleCode"
+                  },
+                  "holdingEntitlement": {
+                    "holdingEntitlementId": "ExampleEntitlementIdByKeys",
+                    "instrumentScope": "default",
+                    "instrumentId": "LUID_00003D4X",
+                    "exDate": "2020-01-01T00:00:00.0000000+00:00",
+                    "paymentDate": "2020-01-15T00:00:00.0000000+00:00",
+                    "description": "Final dividend",
+                    "legs": [
+                      {
+                        "legId": "cash",
+                        "amount": 300,
+                        "settlementCurrency": "GBP",
+                        "treatment": "ReceiveDividendIncome"
+                      }
+                    ],
+                    "subHoldingKeys": {
+                      "Transaction/strategies/quantsignal": {
+                        "key": "Transaction/strategies/quantsignal",
+                        "value": {
+                          "labelValue": "Momentum"
+                        }
+                      }
+                    },
+                    "currency": "GBP"
+                  }
+                }
+              }
+            },
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/PortfolioHoldingEntitlementRequest"
+                }
+              },
+              "example": {
+                "request": {
+                  "portfolioId": {
+                    "scope": "ExampleScope",
+                    "code": "ExampleCode"
+                  },
+                  "holdingEntitlement": {
+                    "holdingEntitlementId": "ExampleEntitlementId",
+                    "holdingId": 123456789,
+                    "instrumentScope": "default",
+                    "instrumentId": "LUID_00003D4X",
+                    "exDate": "2020-01-01T00:00:00.0000000+00:00",
+                    "paymentDate": "2020-01-15T00:00:00.0000000+00:00",
+                    "description": "Rights issue",
+                    "parentUnitsRetained": 1000,
+                    "legs": [
+                      {
+                        "legId": "rights",
+                        "instrumentScope": "default",
+                        "instrumentId": "LUID_00003D4Y",
+                        "units": 250,
+                        "costFraction": 0.1,
+                        "treatment": "CarryCost"
+                      },
+                      {
+                        "legId": "cash",
+                        "amount": 300,
+                        "settlementCurrency": "GBP",
+                        "treatment": "ReceiveDividendIncome"
+                      }
+                    ]
+                  }
+                },
+                "requestByKeys": {
+                  "portfolioId": {
+                    "scope": "ExampleScope",
+                    "code": "ExampleCode"
+                  },
+                  "holdingEntitlement": {
+                    "holdingEntitlementId": "ExampleEntitlementIdByKeys",
+                    "instrumentScope": "default",
+                    "instrumentId": "LUID_00003D4X",
+                    "exDate": "2020-01-01T00:00:00.0000000+00:00",
+                    "paymentDate": "2020-01-15T00:00:00.0000000+00:00",
+                    "description": "Final dividend",
+                    "legs": [
+                      {
+                        "legId": "cash",
+                        "amount": 300,
+                        "settlementCurrency": "GBP",
+                        "treatment": "ReceiveDividendIncome"
+                      }
+                    ],
+                    "subHoldingKeys": {
+                      "Transaction/strategies/quantsignal": {
+                        "key": "Transaction/strategies/quantsignal",
+                        "value": {
+                          "labelValue": "Momentum"
+                        }
+                      }
+                    },
+                    "currency": "GBP"
+                  }
+                }
+              }
+            },
+            "text/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/PortfolioHoldingEntitlementRequest"
+                }
+              },
+              "example": {
+                "request": {
+                  "portfolioId": {
+                    "scope": "ExampleScope",
+                    "code": "ExampleCode"
+                  },
+                  "holdingEntitlement": {
+                    "holdingEntitlementId": "ExampleEntitlementId",
+                    "holdingId": 123456789,
+                    "instrumentScope": "default",
+                    "instrumentId": "LUID_00003D4X",
+                    "exDate": "2020-01-01T00:00:00.0000000+00:00",
+                    "paymentDate": "2020-01-15T00:00:00.0000000+00:00",
+                    "description": "Rights issue",
+                    "parentUnitsRetained": 1000,
+                    "legs": [
+                      {
+                        "legId": "rights",
+                        "instrumentScope": "default",
+                        "instrumentId": "LUID_00003D4Y",
+                        "units": 250,
+                        "costFraction": 0.1,
+                        "treatment": "CarryCost"
+                      },
+                      {
+                        "legId": "cash",
+                        "amount": 300,
+                        "settlementCurrency": "GBP",
+                        "treatment": "ReceiveDividendIncome"
+                      }
+                    ]
+                  }
+                },
+                "requestByKeys": {
+                  "portfolioId": {
+                    "scope": "ExampleScope",
+                    "code": "ExampleCode"
+                  },
+                  "holdingEntitlement": {
+                    "holdingEntitlementId": "ExampleEntitlementIdByKeys",
+                    "instrumentScope": "default",
+                    "instrumentId": "LUID_00003D4X",
+                    "exDate": "2020-01-01T00:00:00.0000000+00:00",
+                    "paymentDate": "2020-01-15T00:00:00.0000000+00:00",
+                    "description": "Final dividend",
+                    "legs": [
+                      {
+                        "legId": "cash",
+                        "amount": 300,
+                        "settlementCurrency": "GBP",
+                        "treatment": "ReceiveDividendIncome"
+                      }
+                    ],
+                    "subHoldingKeys": {
+                      "Transaction/strategies/quantsignal": {
+                        "key": "Transaction/strategies/quantsignal",
+                        "value": {
+                          "labelValue": "Momentum"
+                        }
+                      }
+                    },
+                    "currency": "GBP"
+                  }
+                }
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/PortfolioHoldingEntitlementRequest"
+                }
+              },
+              "example": {
+                "request": {
+                  "portfolioId": {
+                    "scope": "ExampleScope",
+                    "code": "ExampleCode"
+                  },
+                  "holdingEntitlement": {
+                    "holdingEntitlementId": "ExampleEntitlementId",
+                    "holdingId": 123456789,
+                    "instrumentScope": "default",
+                    "instrumentId": "LUID_00003D4X",
+                    "exDate": "2020-01-01T00:00:00.0000000+00:00",
+                    "paymentDate": "2020-01-15T00:00:00.0000000+00:00",
+                    "description": "Rights issue",
+                    "parentUnitsRetained": 1000,
+                    "legs": [
+                      {
+                        "legId": "rights",
+                        "instrumentScope": "default",
+                        "instrumentId": "LUID_00003D4Y",
+                        "units": 250,
+                        "costFraction": 0.1,
+                        "treatment": "CarryCost"
+                      },
+                      {
+                        "legId": "cash",
+                        "amount": 300,
+                        "settlementCurrency": "GBP",
+                        "treatment": "ReceiveDividendIncome"
+                      }
+                    ]
+                  }
+                },
+                "requestByKeys": {
+                  "portfolioId": {
+                    "scope": "ExampleScope",
+                    "code": "ExampleCode"
+                  },
+                  "holdingEntitlement": {
+                    "holdingEntitlementId": "ExampleEntitlementIdByKeys",
+                    "instrumentScope": "default",
+                    "instrumentId": "LUID_00003D4X",
+                    "exDate": "2020-01-01T00:00:00.0000000+00:00",
+                    "paymentDate": "2020-01-15T00:00:00.0000000+00:00",
+                    "description": "Final dividend",
+                    "legs": [
+                      {
+                        "legId": "cash",
+                        "amount": 300,
+                        "settlementCurrency": "GBP",
+                        "treatment": "ReceiveDividendIncome"
+                      }
+                    ],
+                    "subHoldingKeys": {
+                      "Transaction/strategies/quantsignal": {
+                        "key": "Transaction/strategies/quantsignal",
+                        "value": {
+                          "labelValue": "Momentum"
+                        }
+                      }
+                    },
+                    "currency": "GBP"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The newly inserted or updated holding entitlements, and the items that could not be",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/HoldingEntitlementsResponse"
+                },
+                "example": {
+                  "values": {
+                    "success": {
+                      "holdingEntitlementId": "ExampleEntitlementId",
+                      "portfolioId": {
+                        "scope": "ExampleScope",
+                        "code": "ExampleCode"
+                      },
+                      "holdingId": 123456789,
+                      "instrumentScope": "default",
+                      "instrumentId": "LUID_00003D4X",
+                      "exDate": "2020-01-01T00:00:00.0000000+00:00",
+                      "paymentDate": "2020-01-15T00:00:00.0000000+00:00",
+                      "recordDate": "2020-01-02T00:00:00.0000000+00:00",
+                      "description": "Rights issue",
+                      "parentUnitsRetained": 1000,
+                      "transactionProperties": {},
+                      "legs": [
+                        {
+                          "legId": "rights",
+                          "instrumentScope": "default",
+                          "instrumentId": "LUID_00003D4Y",
+                          "units": 250,
+                          "costFraction": 0.1,
+                          "treatment": "CarryCost",
+                          "transactionProperties": {}
+                        },
+                        {
+                          "legId": "cash",
+                          "amount": 300,
+                          "settlementCurrency": "GBP",
+                          "treatment": "ReceiveDividendIncome",
+                          "transactionProperties": {}
+                        }
+                      ],
+                      "version": {
+                        "effectiveFrom": "2020-01-01T00:00:00.0000000+00:00",
+                        "asAtDate": "2020-01-01T00:00:00.0000000+00:00",
+                        "asAtCreated": "2020-01-01T00:00:00.0000000+00:00",
+                        "userIdCreated": "UserId",
+                        "requestIdCreated": "RequestId",
+                        "reasonCreated": "",
+                        "asAtModified": "2020-01-01T00:00:00.0000000+00:00",
+                        "userIdModified": "UserId",
+                        "requestIdModified": "RequestId",
+                        "reasonModified": "",
+                        "asAtVersionNumber": 1,
+                        "entityUniqueId": "41ad555a-7585-41b7-a057-af27c760e145"
+                      },
+                      "href": "http://www.example.com/"
+                    }
+                  },
+                  "failed": {
+                    "failure": {
+                      "detail": "Example Failure"
+                    }
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HoldingEntitlementsResponse"
+                },
+                "example": {
+                  "values": {
+                    "success": {
+                      "holdingEntitlementId": "ExampleEntitlementId",
+                      "portfolioId": {
+                        "scope": "ExampleScope",
+                        "code": "ExampleCode"
+                      },
+                      "holdingId": 123456789,
+                      "instrumentScope": "default",
+                      "instrumentId": "LUID_00003D4X",
+                      "exDate": "2020-01-01T00:00:00.0000000+00:00",
+                      "paymentDate": "2020-01-15T00:00:00.0000000+00:00",
+                      "recordDate": "2020-01-02T00:00:00.0000000+00:00",
+                      "description": "Rights issue",
+                      "parentUnitsRetained": 1000,
+                      "transactionProperties": {},
+                      "legs": [
+                        {
+                          "legId": "rights",
+                          "instrumentScope": "default",
+                          "instrumentId": "LUID_00003D4Y",
+                          "units": 250,
+                          "costFraction": 0.1,
+                          "treatment": "CarryCost",
+                          "transactionProperties": {}
+                        },
+                        {
+                          "legId": "cash",
+                          "amount": 300,
+                          "settlementCurrency": "GBP",
+                          "treatment": "ReceiveDividendIncome",
+                          "transactionProperties": {}
+                        }
+                      ],
+                      "version": {
+                        "effectiveFrom": "2020-01-01T00:00:00.0000000+00:00",
+                        "asAtDate": "2020-01-01T00:00:00.0000000+00:00",
+                        "asAtCreated": "2020-01-01T00:00:00.0000000+00:00",
+                        "userIdCreated": "UserId",
+                        "requestIdCreated": "RequestId",
+                        "reasonCreated": "",
+                        "asAtModified": "2020-01-01T00:00:00.0000000+00:00",
+                        "userIdModified": "UserId",
+                        "requestIdModified": "RequestId",
+                        "reasonModified": "",
+                        "asAtVersionNumber": 1,
+                        "entityUniqueId": "41ad555a-7585-41b7-a057-af27c760e145"
+                      },
+                      "href": "http://www.example.com/"
+                    }
+                  },
+                  "failed": {
+                    "failure": {
+                      "detail": "Example Failure"
+                    }
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HoldingEntitlementsResponse"
+                },
+                "example": {
+                  "values": {
+                    "success": {
+                      "holdingEntitlementId": "ExampleEntitlementId",
+                      "portfolioId": {
+                        "scope": "ExampleScope",
+                        "code": "ExampleCode"
+                      },
+                      "holdingId": 123456789,
+                      "instrumentScope": "default",
+                      "instrumentId": "LUID_00003D4X",
+                      "exDate": "2020-01-01T00:00:00.0000000+00:00",
+                      "paymentDate": "2020-01-15T00:00:00.0000000+00:00",
+                      "recordDate": "2020-01-02T00:00:00.0000000+00:00",
+                      "description": "Rights issue",
+                      "parentUnitsRetained": 1000,
+                      "transactionProperties": {},
+                      "legs": [
+                        {
+                          "legId": "rights",
+                          "instrumentScope": "default",
+                          "instrumentId": "LUID_00003D4Y",
+                          "units": 250,
+                          "costFraction": 0.1,
+                          "treatment": "CarryCost",
+                          "transactionProperties": {}
+                        },
+                        {
+                          "legId": "cash",
+                          "amount": 300,
+                          "settlementCurrency": "GBP",
+                          "treatment": "ReceiveDividendIncome",
+                          "transactionProperties": {}
+                        }
+                      ],
+                      "version": {
+                        "effectiveFrom": "2020-01-01T00:00:00.0000000+00:00",
+                        "asAtDate": "2020-01-01T00:00:00.0000000+00:00",
+                        "asAtCreated": "2020-01-01T00:00:00.0000000+00:00",
+                        "userIdCreated": "UserId",
+                        "requestIdCreated": "RequestId",
+                        "reasonCreated": "",
+                        "asAtModified": "2020-01-01T00:00:00.0000000+00:00",
+                        "userIdModified": "UserId",
+                        "requestIdModified": "RequestId",
+                        "reasonModified": "",
+                        "asAtVersionNumber": 1,
+                        "entityUniqueId": "41ad555a-7585-41b7-a057-af27c760e145"
+                      },
+                      "href": "http://www.example.com/"
+                    }
+                  },
+                  "failed": {
+                    "failure": {
+                      "detail": "Example Failure"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The details of the input related failure",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": []
+          }
+        ],
+        "x-fbn-apistatus": "EarlyAccess"
+      }
+    },
     "/api/portfolios/mapping": {
       "post": {
         "tags": [
@@ -135110,7 +135663,7 @@
           "Portfolios"
         ],
         "summary": "[EARLY ACCESS] UpsertHoldingEntitlements: [EARLY ACCESS] Upsert Holding Entitlements",
-        "description": "Create or update holding entitlements on a portfolio. A holding entitlement states what one holding receives\r\nunder a corporate action, in the client's own figures, and is booked at its ex date.",
+        "description": "Create or update holding entitlements on a portfolio. A holding entitlement states what one holding receives\r\nunder a corporate action, in the client's own figures, and is booked at its ex date.\r\nA holding is named either by its HoldingId, or by its Currency and a value in SubHoldingKeys for every sub-holding key of the portfolio and no other key. LUSID turns the key into the id of the holding, giving the holding an id where it has none, and stores the entitlement as if that id had been sent. LUSID does not check that the portfolio has the holding: an entitlement for an id or a key that names no holding is stored and books nothing.",
         "operationId": "UpsertHoldingEntitlements",
         "parameters": [
           {
@@ -135197,6 +135750,31 @@
                       "treatment": "ReceiveDividendIncome"
                     }
                   ]
+                },
+                "requestByKeys": {
+                  "holdingEntitlementId": "ExampleEntitlementIdByKeys",
+                  "instrumentScope": "default",
+                  "instrumentId": "LUID_00003D4X",
+                  "exDate": "2020-01-01T00:00:00.0000000+00:00",
+                  "paymentDate": "2020-01-15T00:00:00.0000000+00:00",
+                  "description": "Final dividend",
+                  "legs": [
+                    {
+                      "legId": "cash",
+                      "amount": 300,
+                      "settlementCurrency": "GBP",
+                      "treatment": "ReceiveDividendIncome"
+                    }
+                  ],
+                  "subHoldingKeys": {
+                    "Transaction/strategies/quantsignal": {
+                      "key": "Transaction/strategies/quantsignal",
+                      "value": {
+                        "labelValue": "Momentum"
+                      }
+                    }
+                  },
+                  "currency": "GBP"
                 }
               }
             },
@@ -135233,6 +135811,31 @@
                       "treatment": "ReceiveDividendIncome"
                     }
                   ]
+                },
+                "requestByKeys": {
+                  "holdingEntitlementId": "ExampleEntitlementIdByKeys",
+                  "instrumentScope": "default",
+                  "instrumentId": "LUID_00003D4X",
+                  "exDate": "2020-01-01T00:00:00.0000000+00:00",
+                  "paymentDate": "2020-01-15T00:00:00.0000000+00:00",
+                  "description": "Final dividend",
+                  "legs": [
+                    {
+                      "legId": "cash",
+                      "amount": 300,
+                      "settlementCurrency": "GBP",
+                      "treatment": "ReceiveDividendIncome"
+                    }
+                  ],
+                  "subHoldingKeys": {
+                    "Transaction/strategies/quantsignal": {
+                      "key": "Transaction/strategies/quantsignal",
+                      "value": {
+                        "labelValue": "Momentum"
+                      }
+                    }
+                  },
+                  "currency": "GBP"
                 }
               }
             },
@@ -135269,6 +135872,31 @@
                       "treatment": "ReceiveDividendIncome"
                     }
                   ]
+                },
+                "requestByKeys": {
+                  "holdingEntitlementId": "ExampleEntitlementIdByKeys",
+                  "instrumentScope": "default",
+                  "instrumentId": "LUID_00003D4X",
+                  "exDate": "2020-01-01T00:00:00.0000000+00:00",
+                  "paymentDate": "2020-01-15T00:00:00.0000000+00:00",
+                  "description": "Final dividend",
+                  "legs": [
+                    {
+                      "legId": "cash",
+                      "amount": 300,
+                      "settlementCurrency": "GBP",
+                      "treatment": "ReceiveDividendIncome"
+                    }
+                  ],
+                  "subHoldingKeys": {
+                    "Transaction/strategies/quantsignal": {
+                      "key": "Transaction/strategies/quantsignal",
+                      "value": {
+                        "labelValue": "Momentum"
+                      }
+                    }
+                  },
+                  "currency": "GBP"
                 }
               }
             },
@@ -135305,6 +135933,31 @@
                       "treatment": "ReceiveDividendIncome"
                     }
                   ]
+                },
+                "requestByKeys": {
+                  "holdingEntitlementId": "ExampleEntitlementIdByKeys",
+                  "instrumentScope": "default",
+                  "instrumentId": "LUID_00003D4X",
+                  "exDate": "2020-01-01T00:00:00.0000000+00:00",
+                  "paymentDate": "2020-01-15T00:00:00.0000000+00:00",
+                  "description": "Final dividend",
+                  "legs": [
+                    {
+                      "legId": "cash",
+                      "amount": 300,
+                      "settlementCurrency": "GBP",
+                      "treatment": "ReceiveDividendIncome"
+                    }
+                  ],
+                  "subHoldingKeys": {
+                    "Transaction/strategies/quantsignal": {
+                      "key": "Transaction/strategies/quantsignal",
+                      "value": {
+                        "labelValue": "Momentum"
+                      }
+                    }
+                  },
+                  "currency": "GBP"
                 }
               }
             }
@@ -225156,6 +225809,34 @@
         ],
         "description": "A cash distribution paid out to shareholders."
       },
+      "CashDividendInstalment": {
+        "required": [
+          "dividendRate",
+          "instalmentKey"
+        ],
+        "type": "object",
+        "properties": {
+          "instalmentKey": {
+            "maxLength": 64,
+            "minLength": 1,
+            "type": "string",
+            "description": "Identity of the instalment within its election, unique per election. Carried into the generated transaction id, so amending one instalment leaves the others' transactions unchanged."
+          },
+          "dividendRate": {
+            "type": "number",
+            "description": "Per-unit amount of this instalment, in the parent election's dividend currency.",
+            "format": "double"
+          },
+          "paymentDate": {
+            "type": "string",
+            "description": "The date this instalment pays, on or after the event's exDate. Omit it while the date is not yet announced: the instalment then books nothing until the event is upserted again with the date.",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "One instalment of a CashElection on a CashDividendEvent: a part of the election's dividend rate that pays on\r\nits own date. An instalment whose payment date is not yet announced stays on the event and counts toward the\r\nelection's rate, but books nothing until the date is added."
+      },
       "CashElection": {
         "required": [
           "dividendCurrency",
@@ -225208,6 +225889,14 @@
               "$ref": "#/components/schemas/RateBreakdownComponent"
             },
             "description": "Optional tax-characterised payout lines for this election (CashDividendEvent only). When absent or empty, the election produces a single standard payment.",
+            "nullable": true
+          },
+          "instalments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CashDividendInstalment"
+            },
+            "description": "Optional instalments for this election (CashDividendEvent only). Each pays its part of the dividend rate on its own payment date, as its own transaction. The instalment rates must sum to the election's dividendRate, the event's paymentDate must be the latest instalment paymentDate, and at least one instalment must be dated. An instalment without a paymentDate books nothing until the date is added. When absent or empty, the election pays once on its payment date. Not combined with rateBreakdown or with an election-level paymentDate.",
             "nullable": true
           }
         },
@@ -257175,7 +257864,6 @@
         "required": [
           "exDate",
           "holdingEntitlementId",
-          "holdingId",
           "instrumentId",
           "instrumentScope",
           "paymentDate"
@@ -257190,8 +257878,9 @@
           },
           "holdingId": {
             "type": "integer",
-            "description": "The id of the holding the entitlement is for, as the holdings endpoints report it",
-            "format": "int64"
+            "description": "The id of the holding the entitlement is for, as the holdings endpoints report it. Give either this or the Currency and SubHoldingKeys of the holding, and not both. LUSID does not check that the portfolio has the holding: an entitlement for an id that names no holding is stored and books nothing",
+            "format": "int64",
+            "nullable": true
           },
           "instrumentScope": {
             "maxLength": 50,
@@ -257281,6 +257970,19 @@
               "$ref": "#/components/schemas/EntitlementLegRequest"
             },
             "description": "The child positions and cash movements the corporate action produces for this holding, at most 100. May be empty where the entitlement only adjusts the parent's cost",
+            "nullable": true
+          },
+          "subHoldingKeys": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/PerpetualProperty"
+            },
+            "description": "The value of each sub-holding key of the portfolio for the holding the entitlement is for, identified by a key in the format {domain}/{scope}/{code}, for example 'Transaction/strategies/quantsignal', in the same form as the sub-holding keys of a holding adjustment. A value must be given for every sub-holding key of the portfolio and for no other property; for a portfolio with no sub-holding keys, give none. The value must be a label or a number, written as the transactions of the holding state it. A holding whose transactions leave a sub-holding key unset cannot be named this way. Not allowed with a HoldingId. LUSID does not check that the portfolio has the holding: an entitlement for a holding that does not exist is stored and books nothing",
+            "nullable": true
+          },
+          "currency": {
+            "type": "string",
+            "description": "The currency of the holding the entitlement is for, as an upper case ISO 4217 code such as USD. Required where no HoldingId is given, and not allowed with one. Together with the instrument and the SubHoldingKeys it names the holding. LUSID does not check that the portfolio has the holding: an entitlement for a holding that does not exist is stored and books nothing",
             "nullable": true
           }
         },
@@ -280779,6 +281481,23 @@
         },
         "additionalProperties": false,
         "description": "A list of holdings."
+      },
+      "PortfolioHoldingEntitlementRequest": {
+        "required": [
+          "holdingEntitlement",
+          "portfolioId"
+        ],
+        "type": "object",
+        "properties": {
+          "portfolioId": {
+            "$ref": "#/components/schemas/ResourceId"
+          },
+          "holdingEntitlement": {
+            "$ref": "#/components/schemas/HoldingEntitlementRequest"
+          }
+        },
+        "additionalProperties": false,
+        "description": "A holding entitlement to create or update, with the portfolio it belongs to."
       },
       "PortfolioId": {
         "type": "object",

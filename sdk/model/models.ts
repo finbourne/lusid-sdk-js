@@ -318,6 +318,7 @@ export * from './cashDistributionFromNonEligibleSecuritiesSalesEvent';
 export * from './cashDistributionFromNonEligibleSecuritiesSalesEventAllOf';
 export * from './cashDividendEvent';
 export * from './cashDividendEventAllOf';
+export * from './cashDividendInstalment';
 export * from './cashElection';
 export * from './cashFlowDetail';
 export * from './cashFlowEvent';
@@ -1337,6 +1338,7 @@ export * from './portfolioGroupIdListComplianceParameter';
 export * from './portfolioGroupProperties';
 export * from './portfolioGroupSearchResult';
 export * from './portfolioHolding';
+export * from './portfolioHoldingEntitlementRequest';
 export * from './portfolioId';
 export * from './portfolioIdComplianceParameter';
 export * from './portfolioIdList';
@@ -2411,6 +2413,7 @@ import { CashDistributionFromNonEligibleSecuritiesSalesEvent } from './cashDistr
 import { CashDistributionFromNonEligibleSecuritiesSalesEventAllOf } from './cashDistributionFromNonEligibleSecuritiesSalesEventAllOf';
 import { CashDividendEvent } from './cashDividendEvent';
 import { CashDividendEventAllOf } from './cashDividendEventAllOf';
+import { CashDividendInstalment } from './cashDividendInstalment';
 import { CashElection } from './cashElection';
 import { CashFlowDetail } from './cashFlowDetail';
 import { CashFlowEvent } from './cashFlowEvent';
@@ -3430,6 +3433,7 @@ import { PortfolioGroupIdListComplianceParameter } from './portfolioGroupIdListC
 import { PortfolioGroupProperties } from './portfolioGroupProperties';
 import { PortfolioGroupSearchResult } from './portfolioGroupSearchResult';
 import { PortfolioHolding } from './portfolioHolding';
+import { PortfolioHoldingEntitlementRequest } from './portfolioHoldingEntitlementRequest';
 import { PortfolioId } from './portfolioId';
 import { PortfolioIdComplianceParameter } from './portfolioIdComplianceParameter';
 import { PortfolioIdList } from './portfolioIdList';
@@ -5289,6 +5293,7 @@ let typeMap: {[index: string]: any} = {
     "CashDistributionFromNonEligibleSecuritiesSalesEventAllOf": CashDistributionFromNonEligibleSecuritiesSalesEventAllOf,
     "CashDividendEvent": CashDividendEvent,
     "CashDividendEventAllOf": CashDividendEventAllOf,
+    "CashDividendInstalment": CashDividendInstalment,
     "CashElection": CashElection,
     "CashFlowDetail": CashFlowDetail,
     "CashFlowEvent": CashFlowEvent,
@@ -6307,6 +6312,7 @@ let typeMap: {[index: string]: any} = {
     "PortfolioGroupProperties": PortfolioGroupProperties,
     "PortfolioGroupSearchResult": PortfolioGroupSearchResult,
     "PortfolioHolding": PortfolioHolding,
+    "PortfolioHoldingEntitlementRequest": PortfolioHoldingEntitlementRequest,
     "PortfolioId": PortfolioId,
     "PortfolioIdComplianceParameter": PortfolioIdComplianceParameter,
     "PortfolioIdList": PortfolioIdList,
