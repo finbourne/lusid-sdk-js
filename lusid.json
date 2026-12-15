@@ -9,7 +9,7 @@
       "url": "https://www.finbourne.com",
       "email": "info@finbourne.com"
     },
-    "version": "2.0.1794",
+    "version": "2.0.1795",
     "x-logo": {
       "url": "https://www.lusid.com/app/assets/logo_white.png",
       "backgroundColor": "#415464"
@@ -25911,6 +25911,32 @@
                         "lineage": "Some-market-data-provider-or-other",
                         "marketDataType": "InflationCurveData"
                       }
+                    },
+                    {
+                      "scope": "ExampleScope",
+                      "marketDataId": {
+                        "provider": "Client",
+                        "effectiveAt": "2021-01-20T00:00:00.0000000+00:00",
+                        "marketAsset": "Spread/USD/CORP-A"
+                      },
+                      "marketData": {
+                        "baseDate": "2021-01-20T00:00:00.0000000+00:00",
+                        "domCcy": "USD",
+                        "tenors": [
+                          "1Y",
+                          "5Y",
+                          "10Y"
+                        ],
+                        "spreads": [
+                          0.006,
+                          0.0085,
+                          0.011
+                        ],
+                        "spreadType": "ZeroRate",
+                        "compounding": "Continuous",
+                        "lineage": "Some-market-data-provider-or-other",
+                        "marketDataType": "SpreadCurveData"
+                      }
                     }
                   ],
                   "href": "https://lusid.com/api/",
@@ -26206,6 +26232,32 @@
                         "lineage": "Some-market-data-provider-or-other",
                         "marketDataType": "InflationCurveData"
                       }
+                    },
+                    {
+                      "scope": "ExampleScope",
+                      "marketDataId": {
+                        "provider": "Client",
+                        "effectiveAt": "2021-01-20T00:00:00.0000000+00:00",
+                        "marketAsset": "Spread/USD/CORP-A"
+                      },
+                      "marketData": {
+                        "baseDate": "2021-01-20T00:00:00.0000000+00:00",
+                        "domCcy": "USD",
+                        "tenors": [
+                          "1Y",
+                          "5Y",
+                          "10Y"
+                        ],
+                        "spreads": [
+                          0.006,
+                          0.0085,
+                          0.011
+                        ],
+                        "spreadType": "ZeroRate",
+                        "compounding": "Continuous",
+                        "lineage": "Some-market-data-provider-or-other",
+                        "marketDataType": "SpreadCurveData"
+                      }
                     }
                   ],
                   "href": "https://lusid.com/api/",
@@ -26500,6 +26552,32 @@
                         ],
                         "lineage": "Some-market-data-provider-or-other",
                         "marketDataType": "InflationCurveData"
+                      }
+                    },
+                    {
+                      "scope": "ExampleScope",
+                      "marketDataId": {
+                        "provider": "Client",
+                        "effectiveAt": "2021-01-20T00:00:00.0000000+00:00",
+                        "marketAsset": "Spread/USD/CORP-A"
+                      },
+                      "marketData": {
+                        "baseDate": "2021-01-20T00:00:00.0000000+00:00",
+                        "domCcy": "USD",
+                        "tenors": [
+                          "1Y",
+                          "5Y",
+                          "10Y"
+                        ],
+                        "spreads": [
+                          0.006,
+                          0.0085,
+                          0.011
+                        ],
+                        "spreadType": "ZeroRate",
+                        "compounding": "Continuous",
+                        "lineage": "Some-market-data-provider-or-other",
+                        "marketDataType": "SpreadCurveData"
                       }
                     }
                   ],
@@ -26860,6 +26938,31 @@
                     "lineage": "Some-market-data-provider-or-other",
                     "marketDataType": "InflationCurveData"
                   }
+                },
+                "fifth-item": {
+                  "marketDataId": {
+                    "provider": "Client",
+                    "effectiveAt": "2021-01-20T00:00:00.0000000+00:00",
+                    "marketAsset": "Spread/USD/CORP-A"
+                  },
+                  "marketData": {
+                    "baseDate": "2021-01-20T00:00:00.0000000+00:00",
+                    "domCcy": "USD",
+                    "tenors": [
+                      "1Y",
+                      "5Y",
+                      "10Y"
+                    ],
+                    "spreads": [
+                      0.006,
+                      0.0085,
+                      0.011
+                    ],
+                    "spreadType": "ZeroRate",
+                    "compounding": "Continuous",
+                    "lineage": "Some-market-data-provider-or-other",
+                    "marketDataType": "SpreadCurveData"
+                  }
                 }
               }
             },
@@ -27142,6 +27245,31 @@
                     ],
                     "lineage": "Some-market-data-provider-or-other",
                     "marketDataType": "InflationCurveData"
+                  }
+                },
+                "fifth-item": {
+                  "marketDataId": {
+                    "provider": "Client",
+                    "effectiveAt": "2021-01-20T00:00:00.0000000+00:00",
+                    "marketAsset": "Spread/USD/CORP-A"
+                  },
+                  "marketData": {
+                    "baseDate": "2021-01-20T00:00:00.0000000+00:00",
+                    "domCcy": "USD",
+                    "tenors": [
+                      "1Y",
+                      "5Y",
+                      "10Y"
+                    ],
+                    "spreads": [
+                      0.006,
+                      0.0085,
+                      0.011
+                    ],
+                    "spreadType": "ZeroRate",
+                    "compounding": "Continuous",
+                    "lineage": "Some-market-data-provider-or-other",
+                    "marketDataType": "SpreadCurveData"
                   }
                 }
               }
@@ -27426,6 +27554,31 @@
                     "lineage": "Some-market-data-provider-or-other",
                     "marketDataType": "InflationCurveData"
                   }
+                },
+                "fifth-item": {
+                  "marketDataId": {
+                    "provider": "Client",
+                    "effectiveAt": "2021-01-20T00:00:00.0000000+00:00",
+                    "marketAsset": "Spread/USD/CORP-A"
+                  },
+                  "marketData": {
+                    "baseDate": "2021-01-20T00:00:00.0000000+00:00",
+                    "domCcy": "USD",
+                    "tenors": [
+                      "1Y",
+                      "5Y",
+                      "10Y"
+                    ],
+                    "spreads": [
+                      0.006,
+                      0.0085,
+                      0.011
+                    ],
+                    "spreadType": "ZeroRate",
+                    "compounding": "Continuous",
+                    "lineage": "Some-market-data-provider-or-other",
+                    "marketDataType": "SpreadCurveData"
+                  }
                 }
               }
             },
@@ -27708,6 +27861,31 @@
                     ],
                     "lineage": "Some-market-data-provider-or-other",
                     "marketDataType": "InflationCurveData"
+                  }
+                },
+                "fifth-item": {
+                  "marketDataId": {
+                    "provider": "Client",
+                    "effectiveAt": "2021-01-20T00:00:00.0000000+00:00",
+                    "marketAsset": "Spread/USD/CORP-A"
+                  },
+                  "marketData": {
+                    "baseDate": "2021-01-20T00:00:00.0000000+00:00",
+                    "domCcy": "USD",
+                    "tenors": [
+                      "1Y",
+                      "5Y",
+                      "10Y"
+                    ],
+                    "spreads": [
+                      0.006,
+                      0.0085,
+                      0.011
+                    ],
+                    "spreadType": "ZeroRate",
+                    "compounding": "Continuous",
+                    "lineage": "Some-market-data-provider-or-other",
+                    "marketDataType": "SpreadCurveData"
                   }
                 }
               }
@@ -27947,7 +28125,7 @@
           "Complex Market Data"
         ],
         "summary": "[EARLY ACCESS] BuildComplexMarketData: Build a curve and read its values.",
-        "description": "Build a curve as a valuation builds it, and return its values at the curve's own nodes and at any further\r\ndates or tenors asked for, with diagnostics on how well the build reproduces its inputs. Nothing is stored.\r\n            \r\nThe curve is named in one of two ways. By its stored identity, the stored curve is built on its own; a curve\r\nthat needs other market data to build cannot be named this way. By a recipe and a market data key, the curve\r\nis built exactly as a valuation under that recipe is given it, with any curves it depends on and any\r\nmarket data overrides in the request.\r\n            \r\nA node is the date of one of the curve's inputs. The values at each point depend on the family of the curve:\r\ndiscount factor, zero rate and forward rate for a rates curve; index level and inflation rates for an\r\ninflation curve; forward rate and forward points for an FX forward curve; survival probability and hazard\r\nrate for a credit curve; forward price for an equity curve. Volatility surfaces and cubes are not supported.\r\n            \r\nA point that cannot be read, for example one beyond the last node of a curve whose extrapolation is None,\r\nis returned with the reason in place of its values. The other points are unaffected.",
+        "description": "Build a curve as a valuation builds it, and return its values at the curve's own nodes and at any further\r\ndates or tenors asked for, with diagnostics on how well the build reproduces its inputs. Nothing is stored.\r\n            \r\nThe curve is named in one of two ways. By its stored identity, the stored curve is built on its own; a curve\r\nthat needs other market data to build cannot be named this way. By a recipe and a market data key, the curve\r\nis built exactly as a valuation under that recipe is given it, with any curves it depends on, any spread\r\ncurves a market data rule adds and any market data overrides in the request.\r\n            \r\nA node is the date of one of the curve's inputs. The values at each point depend on the family of the curve:\r\ndiscount factor, zero rate and forward rate for a rates curve; index level and inflation rates for an\r\ninflation curve; forward rate and forward points for an FX forward curve; survival probability and hazard\r\nrate for a credit curve; forward price for an equity curve. Volatility surfaces and cubes are not supported.\r\n            \r\nA point that cannot be read, for example one beyond the last node of a curve whose extrapolation is None,\r\nis returned with the reason in place of its values. The other points are unaffected.",
         "operationId": "BuildComplexMarketData",
         "parameters": [
           {
@@ -53790,7 +53968,7 @@
           "Funds"
         ],
         "summary": "[EARLY ACCESS] PatchFund: Patch a Fund.",
-        "description": "Update fields on a Fund.\r\nThe behaviour is defined by the JSON Patch specification.\r\n\r\nCurrently supported fields are: ShortCode, DisplayName, Description, BaseCurrency, PortfolioIds, FundConfigurationId, ShareClassInstruments, Type, TaxTransparency, InceptionDate, DecimalPlaces, PrimaryNavType, AdditionalNavTypes, ShareClasses, PricingMethodology, ReportingPrices, DealingEstimates, WhtParameters, ValuationTemplateId, PartnershipAccountingPortfolioId, TimeZoneConventions.",
+        "description": "Update fields on a Fund.\r\nThe behaviour is defined by the JSON Patch specification.\r\n\r\nCurrently supported fields are: ShortCode, DisplayName, Description, BaseCurrency, PortfolioIds, FundConfigurationId, ShareClassInstruments, Type, TaxTransparency, InceptionDate, DecimalPlaces, ShareClassClosureTolerance, PrimaryNavType, AdditionalNavTypes, ShareClasses, PricingMethodology, ReportingPrices, DealingEstimates, WhtParameters, ValuationTemplateId, PartnershipAccountingPortfolioId, TimeZoneConventions.",
         "operationId": "PatchFund",
         "parameters": [
           {
@@ -71118,7 +71296,9 @@
                         "nav": {
                           "amount": 0
                         }
-                      }
+                      },
+                      "closureResidual": 0,
+                      "unapportionedPnl": 0
                     },
                     "shareClassData": [
                       {
@@ -71292,7 +71472,9 @@
                         "nav": {
                           "amount": 0
                         }
-                      }
+                      },
+                      "closureResidual": 0,
+                      "unapportionedPnl": 0
                     },
                     "shareClassData": [
                       {
@@ -71474,7 +71656,9 @@
                         "nav": {
                           "amount": 0
                         }
-                      }
+                      },
+                      "closureResidual": 0,
+                      "unapportionedPnl": 0
                     },
                     "shareClassData": [
                       {
@@ -71648,7 +71832,9 @@
                         "nav": {
                           "amount": 0
                         }
-                      }
+                      },
+                      "closureResidual": 0,
+                      "unapportionedPnl": 0
                     },
                     "shareClassData": [
                       {
@@ -71830,7 +72016,9 @@
                         "nav": {
                           "amount": 0
                         }
-                      }
+                      },
+                      "closureResidual": 0,
+                      "unapportionedPnl": 0
                     },
                     "shareClassData": [
                       {
@@ -72004,7 +72192,9 @@
                         "nav": {
                           "amount": 0
                         }
-                      }
+                      },
+                      "closureResidual": 0,
+                      "unapportionedPnl": 0
                     },
                     "shareClassData": [
                       {
@@ -72671,7 +72861,9 @@
                       "nav": {
                         "amount": 0
                       }
-                    }
+                    },
+                    "closureResidual": 0,
+                    "unapportionedPnl": 0
                   },
                   "shareClassData": [
                     {
@@ -72850,7 +73042,9 @@
                       "nav": {
                         "amount": 0
                       }
-                    }
+                    },
+                    "closureResidual": 0,
+                    "unapportionedPnl": 0
                   },
                   "shareClassData": [
                     {
@@ -73029,7 +73223,9 @@
                       "nav": {
                         "amount": 0
                       }
-                    }
+                    },
+                    "closureResidual": 0,
+                    "unapportionedPnl": 0
                   },
                   "shareClassData": [
                     {
@@ -73358,7 +73554,9 @@
                       "nav": {
                         "amount": 0
                       }
-                    }
+                    },
+                    "closureResidual": 0,
+                    "unapportionedPnl": 0
                   },
                   "shareClassData": [
                     {
@@ -73537,7 +73735,9 @@
                       "nav": {
                         "amount": 0
                       }
-                    }
+                    },
+                    "closureResidual": 0,
+                    "unapportionedPnl": 0
                   },
                   "shareClassData": [
                     {
@@ -73716,7 +73916,9 @@
                       "nav": {
                         "amount": 0
                       }
-                    }
+                    },
+                    "closureResidual": 0,
+                    "unapportionedPnl": 0
                   },
                   "shareClassData": [
                     {
@@ -190383,10 +190585,11 @@
           }
         ],
         "requestBody": {
-          "description": "The definition of the settlement instruction.",
+          "description": "The definitions of the settlement instructions. One request can hold from 1 to 10,000 instructions.",
           "content": {
             "application/json-patch+json": {
               "schema": {
+                "maxItems": 10000,
                 "type": "array",
                 "items": {
                   "$ref": "#/components/schemas/SettlementInstructionRequest"
@@ -190426,6 +190629,7 @@
             },
             "application/json": {
               "schema": {
+                "maxItems": 10000,
                 "type": "array",
                 "items": {
                   "$ref": "#/components/schemas/SettlementInstructionRequest"
@@ -190465,6 +190669,7 @@
             },
             "text/json": {
               "schema": {
+                "maxItems": 10000,
                 "type": "array",
                 "items": {
                   "$ref": "#/components/schemas/SettlementInstructionRequest"
@@ -190504,6 +190709,7 @@
             },
             "application/*+json": {
               "schema": {
+                "maxItems": 10000,
                 "type": "array",
                 "items": {
                   "$ref": "#/components/schemas/SettlementInstructionRequest"
@@ -220741,10 +220947,11 @@
                   "QuoteDependency",
                   "Vendor",
                   "CalendarDependency",
-                  "InflationFixingDependency"
+                  "InflationFixingDependency",
+                  "SpreadCurveDependency"
                 ],
                 "type": "string",
-                "description": "Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency."
+                "description": "Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency, SpreadCurveDependency."
               }
             }
           }
@@ -223750,10 +223957,11 @@
                   "QuoteDependency",
                   "Vendor",
                   "CalendarDependency",
-                  "InflationFixingDependency"
+                  "InflationFixingDependency",
+                  "SpreadCurveDependency"
                 ],
                 "type": "string",
-                "description": "Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency."
+                "description": "Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency, SpreadCurveDependency."
               }
             }
           }
@@ -228635,10 +228843,11 @@
               "CreditSpreadCurveData",
               "EquityCurveByPricesData",
               "ConstantVolatilitySurface",
-              "InflationCurveData"
+              "InflationCurveData",
+              "SpreadCurveData"
             ],
             "type": "string",
-            "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData."
+            "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData."
           }
         },
         "additionalProperties": false,
@@ -230983,10 +231192,11 @@
                   "CreditSpreadCurveData",
                   "EquityCurveByPricesData",
                   "ConstantVolatilitySurface",
-                  "InflationCurveData"
+                  "InflationCurveData",
+                  "SpreadCurveData"
                 ],
                 "type": "string",
-                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData."
+                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData."
               }
             }
           }
@@ -234468,10 +234678,11 @@
                   "CreditSpreadCurveData",
                   "EquityCurveByPricesData",
                   "ConstantVolatilitySurface",
-                  "InflationCurveData"
+                  "InflationCurveData",
+                  "SpreadCurveData"
                 ],
                 "type": "string",
-                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData."
+                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData."
               }
             }
           }
@@ -238769,10 +238980,11 @@
                   "CreditSpreadCurveData",
                   "EquityCurveByPricesData",
                   "ConstantVolatilitySurface",
-                  "InflationCurveData"
+                  "InflationCurveData",
+                  "SpreadCurveData"
                 ],
                 "type": "string",
-                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData."
+                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData."
               }
             }
           }
@@ -238816,10 +239028,11 @@
                   "QuoteDependency",
                   "Vendor",
                   "CalendarDependency",
-                  "InflationFixingDependency"
+                  "InflationFixingDependency",
+                  "SpreadCurveDependency"
                 ],
                 "type": "string",
-                "description": "Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency."
+                "description": "Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency, SpreadCurveDependency."
               }
             }
           }
@@ -240658,10 +240871,11 @@
               "QuoteDependency",
               "Vendor",
               "CalendarDependency",
-              "InflationFixingDependency"
+              "InflationFixingDependency",
+              "SpreadCurveDependency"
             ],
             "type": "string",
-            "description": "Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency."
+            "description": "Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency, SpreadCurveDependency."
           }
         },
         "additionalProperties": false,
@@ -241266,10 +241480,11 @@
                   "CreditSpreadCurveData",
                   "EquityCurveByPricesData",
                   "ConstantVolatilitySurface",
-                  "InflationCurveData"
+                  "InflationCurveData",
+                  "SpreadCurveData"
                 ],
                 "type": "string",
-                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData."
+                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData."
               }
             }
           }
@@ -241329,10 +241544,11 @@
                   "QuoteDependency",
                   "Vendor",
                   "CalendarDependency",
-                  "InflationFixingDependency"
+                  "InflationFixingDependency",
+                  "SpreadCurveDependency"
                 ],
                 "type": "string",
-                "description": "Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency."
+                "description": "Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency, SpreadCurveDependency."
               }
             }
           }
@@ -241756,10 +241972,11 @@
                   "QuoteDependency",
                   "Vendor",
                   "CalendarDependency",
-                  "InflationFixingDependency"
+                  "InflationFixingDependency",
+                  "SpreadCurveDependency"
                 ],
                 "type": "string",
-                "description": "Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency."
+                "description": "Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency, SpreadCurveDependency."
               }
             }
           }
@@ -241825,10 +242042,11 @@
                   "CreditSpreadCurveData",
                   "EquityCurveByPricesData",
                   "ConstantVolatilitySurface",
-                  "InflationCurveData"
+                  "InflationCurveData",
+                  "SpreadCurveData"
                 ],
                 "type": "string",
-                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData."
+                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData."
               }
             }
           }
@@ -248774,6 +248992,13 @@
             "format": "int32",
             "nullable": true
           },
+          "shareClassClosureTolerance": {
+            "minimum": 0,
+            "type": "number",
+            "description": "The largest residual NAV, as an absolute amount in the Fund's base currency, that a share class redeemed to zero units in issue has written off to the Fund automatically at the valuation point where it reaches zero units. The residual is compared after rounding to the base currency's minor unit, half away from zero, so a tolerance of zero still writes off a residual that rounds to nothing in that currency and keeps one of half a minor unit or more. A residual above the tolerance stays on the class and the valuation point carries a diagnostic. Cannot be negative. Optional; defaults to 10.",
+            "format": "double",
+            "nullable": true
+          },
           "yearEndDate": {
             "$ref": "#/components/schemas/DayMonth"
           },
@@ -249982,6 +250207,13 @@
             "format": "int32",
             "nullable": true
           },
+          "shareClassClosureTolerance": {
+            "minimum": 0,
+            "type": "number",
+            "description": "The largest residual NAV, as an absolute amount in the Fund's base currency, that a share class redeemed to zero units in issue has written off to the Fund automatically at the valuation point where it reaches zero units. The residual is compared after rounding to the base currency's minor unit, half away from zero, so a tolerance of zero still writes off a residual that rounds to nothing in that currency and keeps one of half a minor unit or more. A residual above the tolerance stays on the class and the valuation point carries a diagnostic. Cannot be negative. Optional; defaults to 10.",
+            "format": "double",
+            "nullable": true
+          },
           "primaryNavType": {
             "$ref": "#/components/schemas/NavTypeDefinition"
           },
@@ -250790,7 +251022,7 @@
           },
           "economicBucketComponent": {
             "type": "string",
-            "description": "Sub bucket of the economic bucket. Premium/OID/MarketDiscount/AcquisitionPremium: the element of amortised cost realised on the line. CoreMarket: the realised price gain/loss in the local currency. CrossGainLoss: the realised gain/loss from the interaction of the price and FX movements. TradedInterest: interest bought or sold with the position, with variant 'Bought' or 'Sold'. Income/Expense: the line is the income or expense declared on the movement that produced it. Fee/Tax: the kind of charge declared on the movement, where the charge is a slice of a wider bucket such as 'CA_Capital', or of the income named by variant 'Coupon' or 'Dividend' on 'PL_Carry'. ChargeableGain/IndexationAllowance/Rebasing1982: the split of a realised price gain under the UK chargeable-gains rules into the chargeable gain, the indexation allowance taken against it and, for a holding held on 31 March 1982, the rebasing difference; for a holding not in sterling the statutory gain is ChargeableGain plus the disposal's CrossGainLoss and PL_RealFXGL lines. Available values: Undefined, Premium, OID, MarketDiscount, AcquisitionPremium, CoreMarket, CrossGainLoss, TradedInterest, Income, Expense, Fee, Tax, ChargeableGain, IndexationAllowance, Rebasing1982.",
+            "description": "Sub bucket of the economic bucket. Premium/OID/MarketDiscount/AcquisitionPremium: the element of amortised cost realised on the line. CoreMarket: the realised price gain/loss in the local currency. CrossGainLoss: the realised gain/loss from the interaction of the price and FX movements. TradedInterest: interest bought or sold with the position, with variant 'Bought' or 'Sold'. Income/Expense: the line is the income or expense declared on the movement that produced it. Fee/Tax: the kind of charge declared on the movement, where the charge is a slice of a wider bucket such as 'CA_Capital', or of the income named by variant 'Coupon' or 'Dividend' on 'PL_Carry'. ChargeableGain/IndexationAllowance/Rebasing1982: the split of a realised price gain under the UK chargeable-gains rules into the chargeable gain, the indexation allowance taken against it and, for a holding held on 31 March 1982, the rebasing difference; for a holding not in sterling the statutory gain is ChargeableGain plus the disposal's CrossGainLoss and PL_RealFXGL lines. Dilution: the dilution adjustment of a deal split into price components, on the line of the movement that reads Transaction/system/PriceComponentDilution. Available values: Undefined, Premium, OID, MarketDiscount, AcquisitionPremium, CoreMarket, CrossGainLoss, TradedInterest, Income, Expense, Fee, Tax, ChargeableGain, IndexationAllowance, Rebasing1982, Dilution.",
             "nullable": true
           },
           "economicBucketVariant": {
@@ -252272,6 +252504,16 @@
           },
           "partnershipAccounting": {
             "$ref": "#/components/schemas/PartnershipAccountingValuationPointData"
+          },
+          "closureResidual": {
+            "type": "number",
+            "description": "The residual NAV written off the fund's zero-unit share classes at this valuation point, in the fund currency: the sum of the classes' written-off closure residuals, apportioned to the remaining classes by capital ratio as fund-level P&L and recorded by system journal entry lines on the NAV type's share class closure residual account, one under each class's key and one at fund level. Zero when none was written off.",
+            "format": "double"
+          },
+          "unapportionedPnl": {
+            "type": "number",
+            "description": "The fund-level P&L no share class took, accumulated over valuation points: fund P&L struck while no class held units, and a written-off residual no class remained to take (the fund's last class closed). The fund NAV carries it; the class NAVs do not.",
+            "format": "double"
           }
         },
         "additionalProperties": false,
@@ -253121,10 +253363,11 @@
                   "QuoteDependency",
                   "Vendor",
                   "CalendarDependency",
-                  "InflationFixingDependency"
+                  "InflationFixingDependency",
+                  "SpreadCurveDependency"
                 ],
                 "type": "string",
-                "description": "Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency."
+                "description": "Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency, SpreadCurveDependency."
               }
             }
           }
@@ -253353,10 +253596,11 @@
                   "CreditSpreadCurveData",
                   "EquityCurveByPricesData",
                   "ConstantVolatilitySurface",
-                  "InflationCurveData"
+                  "InflationCurveData",
+                  "SpreadCurveData"
                 ],
                 "type": "string",
-                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData."
+                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData."
               }
             }
           }
@@ -253437,10 +253681,11 @@
                   "CreditSpreadCurveData",
                   "EquityCurveByPricesData",
                   "ConstantVolatilitySurface",
-                  "InflationCurveData"
+                  "InflationCurveData",
+                  "SpreadCurveData"
                 ],
                 "type": "string",
-                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData."
+                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData."
               }
             }
           }
@@ -253593,10 +253838,11 @@
                   "CreditSpreadCurveData",
                   "EquityCurveByPricesData",
                   "ConstantVolatilitySurface",
-                  "InflationCurveData"
+                  "InflationCurveData",
+                  "SpreadCurveData"
                 ],
                 "type": "string",
-                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData."
+                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData."
               }
             }
           }
@@ -253652,10 +253898,11 @@
                   "QuoteDependency",
                   "Vendor",
                   "CalendarDependency",
-                  "InflationFixingDependency"
+                  "InflationFixingDependency",
+                  "SpreadCurveDependency"
                 ],
                 "type": "string",
-                "description": "Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency."
+                "description": "Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency, SpreadCurveDependency."
               }
             }
           }
@@ -253977,10 +254224,11 @@
                   "CreditSpreadCurveData",
                   "EquityCurveByPricesData",
                   "ConstantVolatilitySurface",
-                  "InflationCurveData"
+                  "InflationCurveData",
+                  "SpreadCurveData"
                 ],
                 "type": "string",
-                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData."
+                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData."
               }
             }
           }
@@ -254079,10 +254327,11 @@
                   "CreditSpreadCurveData",
                   "EquityCurveByPricesData",
                   "ConstantVolatilitySurface",
-                  "InflationCurveData"
+                  "InflationCurveData",
+                  "SpreadCurveData"
                 ],
                 "type": "string",
-                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData."
+                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData."
               }
             }
           }
@@ -254526,10 +254775,11 @@
                   "QuoteDependency",
                   "Vendor",
                   "CalendarDependency",
-                  "InflationFixingDependency"
+                  "InflationFixingDependency",
+                  "SpreadCurveDependency"
                 ],
                 "type": "string",
-                "description": "Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency."
+                "description": "Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency, SpreadCurveDependency."
               }
             }
           }
@@ -254595,10 +254845,11 @@
                   "CreditSpreadCurveData",
                   "EquityCurveByPricesData",
                   "ConstantVolatilitySurface",
-                  "InflationCurveData"
+                  "InflationCurveData",
+                  "SpreadCurveData"
                 ],
                 "type": "string",
-                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData."
+                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData."
               }
             }
           }
@@ -257029,10 +257280,11 @@
                   "QuoteDependency",
                   "Vendor",
                   "CalendarDependency",
-                  "InflationFixingDependency"
+                  "InflationFixingDependency",
+                  "SpreadCurveDependency"
                 ],
                 "type": "string",
-                "description": "Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency."
+                "description": "Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency, SpreadCurveDependency."
               }
             }
           }
@@ -257169,10 +257421,11 @@
                   "CreditSpreadCurveData",
                   "EquityCurveByPricesData",
                   "ConstantVolatilitySurface",
-                  "InflationCurveData"
+                  "InflationCurveData",
+                  "SpreadCurveData"
                 ],
                 "type": "string",
-                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData."
+                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData."
               }
             }
           }
@@ -257339,10 +257592,11 @@
                   "QuoteDependency",
                   "Vendor",
                   "CalendarDependency",
-                  "InflationFixingDependency"
+                  "InflationFixingDependency",
+                  "SpreadCurveDependency"
                 ],
                 "type": "string",
-                "description": "Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency."
+                "description": "Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency, SpreadCurveDependency."
               }
             }
           }
@@ -257917,6 +258171,14 @@
               },
               "amortisationSchedule": {
                 "$ref": "#/components/schemas/StepSchedule"
+              },
+              "optionalitySchedules": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/OptionalitySchedule"
+                },
+                "description": "Optional call and put schedules. Each schedule has an option type (Call or Put), an exercise type\r\n(European or American) and one or more entries giving a date and a strike. The strike is a\r\npercentage of par. A bond with a schedule reports the Call or Put feature and generates a voluntary\r\nearly redemption event for each entry.\r\nA redemption pays the strike on the un-indexed face outstanding, multiplied by the index ratio on\r\nthe redemption date. The index ratio is floored at 1 where PrincipalProtection applies. The price is\r\nfilled in on the event once the redemption date has passed and the CPI fixing for it is available.\r\nA price loaded on the event is the cash paid per unit and is not indexed.\r\nThe schedules do not change the valuation, yield or duration of the bond.",
+                "nullable": true
               },
               "instrumentType": {
                 "enum": [
@@ -262011,10 +262273,11 @@
                   "CreditSpreadCurveData",
                   "EquityCurveByPricesData",
                   "ConstantVolatilitySurface",
-                  "InflationCurveData"
+                  "InflationCurveData",
+                  "SpreadCurveData"
                 ],
                 "type": "string",
-                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData."
+                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData."
               }
             }
           }
@@ -262065,10 +262328,11 @@
                   "QuoteDependency",
                   "Vendor",
                   "CalendarDependency",
-                  "InflationFixingDependency"
+                  "InflationFixingDependency",
+                  "SpreadCurveDependency"
                 ],
                 "type": "string",
-                "description": "Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency."
+                "description": "Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency, SpreadCurveDependency."
               }
             }
           }
@@ -262282,7 +262546,7 @@
           },
           "economicBucketComponent": {
             "type": "string",
-            "description": "Sub bucket of the economic bucket. Premium/OID/MarketDiscount/AcquisitionPremium: the element of amortised cost realised on the line. CoreMarket: the realised price gain/loss in the local currency. CrossGainLoss: the realised gain/loss from the interaction of the price and FX movements. TradedInterest: interest bought or sold with the position, with variant 'Bought' or 'Sold'. Income/Expense: the line is the income or expense declared on the movement that produced it. Fee/Tax: the kind of charge declared on the movement, where the charge is a slice of a wider bucket such as 'CA_Capital', or of the income named by variant 'Coupon' or 'Dividend' on 'PL_Carry'. ChargeableGain/IndexationAllowance/Rebasing1982: the split of a realised price gain under the UK chargeable-gains rules into the chargeable gain, the indexation allowance taken against it and, for a holding held on 31 March 1982, the rebasing difference; for a holding not in sterling the statutory gain is ChargeableGain plus the disposal's CrossGainLoss and PL_RealFXGL lines. Available values: Undefined, Premium, OID, MarketDiscount, AcquisitionPremium, CoreMarket, CrossGainLoss, TradedInterest, Income, Expense, Fee, Tax, ChargeableGain, IndexationAllowance, Rebasing1982.",
+            "description": "Sub bucket of the economic bucket. Premium/OID/MarketDiscount/AcquisitionPremium: the element of amortised cost realised on the line. CoreMarket: the realised price gain/loss in the local currency. CrossGainLoss: the realised gain/loss from the interaction of the price and FX movements. TradedInterest: interest bought or sold with the position, with variant 'Bought' or 'Sold'. Income/Expense: the line is the income or expense declared on the movement that produced it. Fee/Tax: the kind of charge declared on the movement, where the charge is a slice of a wider bucket such as 'CA_Capital', or of the income named by variant 'Coupon' or 'Dividend' on 'PL_Carry'. ChargeableGain/IndexationAllowance/Rebasing1982: the split of a realised price gain under the UK chargeable-gains rules into the chargeable gain, the indexation allowance taken against it and, for a holding held on 31 March 1982, the rebasing difference; for a holding not in sterling the statutory gain is ChargeableGain plus the disposal's CrossGainLoss and PL_RealFXGL lines. Dilution: the dilution adjustment of a deal split into price components, on the line of the movement that reads Transaction/system/PriceComponentDilution. Available values: Undefined, Premium, OID, MarketDiscount, AcquisitionPremium, CoreMarket, CrossGainLoss, TradedInterest, Income, Expense, Fee, Tax, ChargeableGain, IndexationAllowance, Rebasing1982, Dilution.",
             "nullable": true
           },
           "economicBucketVariant": {
@@ -265497,6 +265761,14 @@
           "fallThroughOnAccessDenied": {
             "type": "boolean",
             "description": "When a user attempts to use a rule to access data to which they are not entitled,\r\nthe rule will fail to resolve any market data.\r\nBy default, such an access denied failure will stop any further attempts to resolve market data.\r\nThis is so that differently entitled users always receive the same market data from market data resolution,\r\nif they have sufficient entitlements to retrieve the required data.\r\nIf set to true, then an access denied failure will not stop further market data resolution,\r\nand resolution will continue with the next specified MarketDataKeyRule.\r\nOptional, and defaults to false."
+          },
+          "spreadCurves": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SpreadCurveReference"
+            },
+            "description": "The stored spread curves to add to the rates curve this rule selects, in order. Valuation and risk are\r\nthen computed on the sum, for the instruments this rule applies to.\r\nOptional. It is only valid on a rule whose key selects a rates curve, i.e. a key that starts with \"Rates.\".\r\nIf given it must name at least one spread curve. A single spread curve may be of any kind. More than one\r\ncan be added together only when each is a ZeroRate spread with Continuous compounding.",
+            "nullable": true
           }
         },
         "additionalProperties": false,
@@ -265653,6 +265925,14 @@
           "fallThroughOnAccessDenied": {
             "type": "boolean",
             "description": "When a user attempts to use a rule to access data to which they are not entitled,\r\nthe rule will fail to resolve any market data.\r\nBy default, such an access denied failure will stop any further attempts to resolve market data.\r\nThis is so that differently entitled users always receive the same market data from market data resolution,\r\nif they have sufficient entitlements to retrieve the required data.\r\nIf set to true, then an access denied failure will not stop further market data resolution,\r\nand resolution will continue with the next specified MarketDataKeyRule.\r\nOptional, and defaults to false."
+          },
+          "spreadCurves": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SpreadCurveReference"
+            },
+            "description": "The stored spread curves to add to the rates curve this rule selects, in order. Valuation and risk are\r\nthen computed on the sum, for the instruments this rule applies to.\r\nOptional. It is only valid on a rule whose key selects a rates curve, i.e. a key that starts with \"Rates.\".\r\nIf given it must name at least one spread curve. A single spread curve may be of any kind. More than one\r\ncan be added together only when each is a ZeroRate spread with Continuous compounding.",
+            "nullable": true
           }
         },
         "additionalProperties": false,
@@ -268469,6 +268749,14 @@
             "type": "string",
             "description": "How this Nav Type relieves base cost when a cash position's local balance reduces towards zero. This can be: AverageCost or SettlementAmount. Omit it, or supply AverageCost, and a cash disposal releases the position's average base cost and posts the difference to the contra leg as realised FX on the settlement date. Under SettlementAmount, a cash disposal releases the base amount at which the contra leg of the same transaction is posted, so the settlement nets to nil in base currency and no realised FX is posted on the cash leg; the cash position then carries the unrecognised FX in its base cost until the deemed exposure event recognises it. It cannot be combined with calculateTradeDateToSettlementFxPnL, whether set on the Nav Type's settlement configuration or inherited from a portfolio's; a valuation point on the Nav Type fails while a transaction type in its scope turns calculateTradeDateToSettlementFxPnL on for a movement; and it can be changed on an existing Nav Type only while the Nav Type has no positions. Available values: AverageCost, SettlementAmount.",
             "nullable": true
+          },
+          "shareClassClosureResidualAccount": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9\\-_]+$",
+            "type": "string",
+            "description": "The code of the account in this Nav Type's chart of accounts that a share class's residual NAV is written off into when the class is redeemed to zero units in issue with a residual within the Fund's share class closure tolerance: a fund-level P&L account, so the residual is apportioned to the remaining classes like any other fund P&L. System journal entry lines book the residual on it twice, under the class's key and at fund level, so the class gives it up and the fund takes it with dealing untouched; they appear in the journal entry lines and trial balance from the valuation point that wrote it off onwards. Omit it to leave such a class keeping its residual, which the valuation point reports.",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -268620,6 +268908,14 @@
           "cashCostReliefMethod": {
             "type": "string",
             "description": "How this Nav Type relieves base cost when a cash position's local balance reduces towards zero. This can be: AverageCost or SettlementAmount. Omit it, or supply AverageCost, and a cash disposal releases the position's average base cost and posts the difference to the contra leg as realised FX on the settlement date. Under SettlementAmount, a cash disposal releases the base amount at which the contra leg of the same transaction is posted, so the settlement nets to nil in base currency and no realised FX is posted on the cash leg; the cash position then carries the unrecognised FX in its base cost until the deemed exposure event recognises it. It cannot be combined with calculateTradeDateToSettlementFxPnL, whether set on the Nav Type's settlement configuration or inherited from a portfolio's; a valuation point on the Nav Type fails while a transaction type in its scope turns calculateTradeDateToSettlementFxPnL on for a movement; and it can be changed on an existing Nav Type only while the Nav Type has no positions. Available values: AverageCost, SettlementAmount.",
+            "nullable": true
+          },
+          "shareClassClosureResidualAccount": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9\\-_]+$",
+            "type": "string",
+            "description": "The code of the account in this Nav Type's chart of accounts that a share class's residual NAV is written off into when the class is redeemed to zero units in issue with a residual within the Fund's share class closure tolerance: a fund-level P&L account, so the residual is apportioned to the remaining classes like any other fund P&L. System journal entry lines book the residual on it twice, under the class's key and at fund level, so the class gives it up and the fund takes it with dealing untouched; they appear in the journal entry lines and trial balance from the valuation point that wrote it off onwards. Omit it to leave such a class keeping its residual, which the valuation point reports.",
             "nullable": true
           }
         },
@@ -268966,10 +269262,11 @@
                   "QuoteDependency",
                   "Vendor",
                   "CalendarDependency",
-                  "InflationFixingDependency"
+                  "InflationFixingDependency",
+                  "SpreadCurveDependency"
                 ],
                 "type": "string",
-                "description": "Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency."
+                "description": "Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency, SpreadCurveDependency."
               }
             }
           }
@@ -269031,10 +269328,11 @@
                   "CreditSpreadCurveData",
                   "EquityCurveByPricesData",
                   "ConstantVolatilitySurface",
-                  "InflationCurveData"
+                  "InflationCurveData",
+                  "SpreadCurveData"
                 ],
                 "type": "string",
-                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData."
+                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData."
               }
             }
           }
@@ -284713,10 +285011,11 @@
                   "QuoteDependency",
                   "Vendor",
                   "CalendarDependency",
-                  "InflationFixingDependency"
+                  "InflationFixingDependency",
+                  "SpreadCurveDependency"
                 ],
                 "type": "string",
-                "description": "Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency."
+                "description": "Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency, SpreadCurveDependency."
               }
             }
           }
@@ -294916,10 +295215,54 @@
             },
             "description": "The share class NAV split across the series within the share class, one entry per series. Empty for a share class without series.",
             "nullable": true
+          },
+          "navInMinorUnits": {
+            "type": "number",
+            "description": "The share class NAV in the minor units of the fund's currency, for display and reporting. The figures of a fund's share classes are shared so that they add up to the fund NAV. Prices, the next valuation point's opening NAV and holding funds are worked out from the NAV, which is not rounded, and never from this figure. Absent on a valuation point stored before this figure was.",
+            "format": "double",
+            "nullable": true
+          },
+          "closure": {
+            "$ref": "#/components/schemas/ShareClassClosure"
+          },
+          "apportionedClosureResidual": {
+            "$ref": "#/components/schemas/ShareClassAmount"
           }
         },
         "additionalProperties": false,
         "description": "The Valuation Point Data for a Share Class on a specified date."
+      },
+      "ShareClassClosure": {
+        "required": [
+          "residualNav",
+          "shareClassCcyResidualNav",
+          "status"
+        ],
+        "type": "object",
+        "properties": {
+          "residualNav": {
+            "type": "number",
+            "description": "The NAV the share class carried at the valuation point after its dealing, P&L and fees, before any write-off, in the fund currency.",
+            "format": "double"
+          },
+          "shareClassCcyResidualNav": {
+            "type": "number",
+            "description": "The residual NAV in the share class currency. The closure tolerance is measured against the fund currency residual, not this one.",
+            "format": "double"
+          },
+          "status": {
+            "minLength": 1,
+            "type": "string",
+            "description": "What became of the residual: 'WrittenOff' (within the tolerance and moved to the fund, leaving the class at a NAV of zero), 'AboveTolerance' (the class keeps it and the valuation point carries a diagnostic), 'ClassKeyedBalances' (the class still carries a holding keyed by it other than its own units line at zero, so nothing was written off and the valuation point carries a diagnostic naming each holding), or 'ResidualAccountNotConfigured' (the NAV type names no share class closure residual account, so the class keeps the residual)."
+          },
+          "residualAccountCode": {
+            "type": "string",
+            "description": "The NAV type's P&L account both write-off lines post to: one under the class's key, taking the residual off the class, and one at fund level, giving it to the fund. Absent where the NAV type names none.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "What became of a share class's residual NAV at a valuation point where it holds no units in issue."
       },
       "ShareClassData": {
         "required": [
@@ -296380,6 +296723,18 @@
           "postDilutionToFund": {
             "type": "boolean",
             "nullable": true
+          },
+          "variants": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "nullable": true
+            },
+            "nullable": true
+          },
+          "postRoundingToFund": {
+            "type": "boolean",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -296404,6 +296759,197 @@
           }
         },
         "additionalProperties": false
+      },
+      "SpreadCurveData": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ComplexMarketData"
+          },
+          {
+            "required": [
+              "baseDate",
+              "domCcy",
+              "marketDataType",
+              "spreads",
+              "spreadType",
+              "tenors"
+            ],
+            "type": "object",
+            "properties": {
+              "baseDate": {
+                "type": "string",
+                "description": "The date the spread curve was stored for. It does not move the spreads: a spread by tenor is a rolling\r\nfigure, so when the curve is added to a base curve its tenors are measured from that curve's build\r\ndate, whatever this date is. The same tenors and spreads stored with an earlier base date give the\r\nsame result. How old a spread curve may be and still be used is set by the quote interval of the\r\nmarket data rule that names it, as for other market data.",
+                "format": "date-time"
+              },
+              "domCcy": {
+                "type": "string",
+                "description": "The currency of the curves the spread applies to."
+              },
+              "tenors": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "The tenors at which spreads are given, in ascending order with no duplicates.\r\nFor more information on tenors, see [Specifying tenors in LUSID](https://support.lusid.com/docs/specifying-tenors-in-lusid)"
+              },
+              "spreads": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "format": "double"
+                },
+                "description": "The spread at each tenor, as a decimal: 0.01 is 100 basis points. One for each tenor."
+              },
+              "spreadType": {
+                "maxLength": 32,
+                "minLength": 1,
+                "type": "string",
+                "description": "The rate the spreads are added to.\r\nZeroRate: the zero rate at each tenor (the yield on a single cash flow at that maturity). Requires `compounding`.\r\nParRate: the par rate at each tenor (the coupon a bond of that maturity needs to price at 100 on the base curve).\r\nDiscount factors are rebuilt from the adjusted par rates. Requires `couponFrequency` and `dayCount`.\r\nForwardRate: the forward rate for a stated period starting at each tenor. Discount factors are rebuilt by\r\ncompounding the adjusted forward rates. Requires `forwardPeriod` and `dayCount`.\r\n            \r\nSupported string (enumeration) values are: [ZeroRate, ParRate, ForwardRate]."
+              },
+              "compounding": {
+                "maxLength": 32,
+                "minLength": 0,
+                "type": "string",
+                "description": "For a ZeroRate spread: the compounding of the zero rate the spread is added to.\r\n            \r\nSupported string (enumeration) values are: [Continuous, Annual, SemiAnnual].",
+                "nullable": true
+              },
+              "couponFrequency": {
+                "maxLength": 32,
+                "minLength": 0,
+                "type": "string",
+                "description": "For a ParRate spread: the coupon period of the par bonds, as a tenor that divides a year into equal\r\nperiods, for example 6M or 1Y.",
+                "nullable": true
+              },
+              "dayCount": {
+                "maxLength": 50,
+                "minLength": 0,
+                "type": "string",
+                "description": "The day count convention that turns dates into times for this curve, for example Act365F.\r\nRequired for ParRate and ForwardRate spreads. A ZeroRate spread without one uses Act365F.",
+                "nullable": true
+              },
+              "forwardPeriod": {
+                "maxLength": 32,
+                "minLength": 0,
+                "type": "string",
+                "description": "For a ForwardRate spread: the period of the forward rates the spread is added to, as a tenor of whole\r\nmonths or years, for example 3M.",
+                "nullable": true
+              },
+              "lineage": {
+                "maxLength": 1024,
+                "minLength": 0,
+                "type": "string",
+                "description": "Description of the complex market data's lineage e.g. 'FundAccountant_GreenQuality'.",
+                "nullable": true
+              },
+              "version": {
+                "$ref": "#/components/schemas/Version"
+              },
+              "marketDataType": {
+                "enum": [
+                  "DiscountFactorCurveData",
+                  "EquityVolSurfaceData",
+                  "FxVolSurfaceData",
+                  "IrVolCubeData",
+                  "OpaqueMarketData",
+                  "YieldCurveData",
+                  "FxForwardCurveData",
+                  "FxForwardPipsCurveData",
+                  "FxForwardTenorCurveData",
+                  "FxForwardTenorPipsCurveData",
+                  "FxForwardCurveByQuoteReference",
+                  "CreditSpreadCurveData",
+                  "EquityCurveByPricesData",
+                  "ConstantVolatilitySurface",
+                  "InflationCurveData",
+                  "SpreadCurveData"
+                ],
+                "type": "string",
+                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData."
+              }
+            }
+          }
+        ],
+        "description": "A curve of spreads by tenor, to be added to a discount or projection curve.\r\nA spread curve is not used on its own. A market data rule in a recipe that selects a rates curve names\r\nthe spread curve to add to it (see `spreadCurve` on MarketDataKeyRule and MarketDataSpecificRule),\r\nand valuation and risk are then computed on the sum.\r\nBetween tenors the spread is interpolated linearly. Before the first tenor and after the last it is held flat."
+      },
+      "SpreadCurveDependency": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/EconomicDependency"
+          },
+          {
+            "required": [
+              "date",
+              "dependencyType",
+              "marketAsset"
+            ],
+            "type": "object",
+            "properties": {
+              "marketAsset": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string",
+                "description": "The market asset of the spread curve, as a market data rule names it, for example \"Spread/USD/CORP-A\"."
+              },
+              "date": {
+                "type": "string",
+                "description": "The effectiveDate of the entity that this is a dependency for.\r\nUnless there is an obvious date this should be, like for a historic reset, then this is the valuation date.",
+                "format": "date-time"
+              },
+              "dependencyType": {
+                "enum": [
+                  "OpaqueDependency",
+                  "CashDependency",
+                  "DiscountingDependency",
+                  "EquityCurveDependency",
+                  "EquityVolDependency",
+                  "FxDependency",
+                  "FxForwardsDependency",
+                  "FxVolDependency",
+                  "IndexProjectionDependency",
+                  "IrVolDependency",
+                  "QuoteDependency",
+                  "Vendor",
+                  "CalendarDependency",
+                  "InflationFixingDependency",
+                  "SpreadCurveDependency"
+                ],
+                "type": "string",
+                "description": "Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency, SpreadCurveDependency."
+              }
+            }
+          }
+        ],
+        "description": "For supplying a spread curve in the market data overrides of a valuation request.\r\nA spread curve (complex market data of type SpreadCurveData) is added to a rates curve by a market data\r\nrule that names it by market asset (see `spreadCurves` on MarketDataKeyRule and MarketDataSpecificRule).\r\nWhen that rule reads the market data overrides, the spread curve it names is the override supplied under\r\na SpreadCurveDependency with the same market asset.\r\nNo instrument declares this dependency."
+      },
+      "SpreadCurveReference": {
+        "required": [
+          "marketAsset"
+        ],
+        "type": "object",
+        "properties": {
+          "marketAsset": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string",
+            "description": "The market asset the spread curve is stored under, for example \"Spread/USD/CORP-A\"."
+          },
+          "dataScope": {
+            "maxLength": 256,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9\\-_]+$",
+            "type": "string",
+            "description": "The scope the spread curve is stored in. Optional and, if omitted, the data scope of the rule is used.",
+            "nullable": true
+          },
+          "scale": {
+            "type": "number",
+            "description": "A multiplier applied to every spread of the curve before it is added. Optional and, if omitted, 1.\r\nA scale of -1 subtracts the spread curve. It cannot be zero.",
+            "format": "double",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Names a stored spread curve (complex market data of type SpreadCurveData) to add to the rates curve that a\r\nmarket data rule selects, and how much of it to add. Valuation and risk are then computed on the sum, for\r\nthe instruments the rule applies to.\r\nThe spread curve is found like any other complex market data: by market asset and scope, with the supplier,\r\nprice source and quote interval of the rule, latest effective date on or before the valuation date.\r\nIf it cannot be found, the valuation of the instruments the rule applies to fails. The curve the rule selects\r\nis never used without its spread curves."
       },
       "StagedModification": {
         "type": "object",
@@ -304977,6 +305523,12 @@
             "description": "The offer price of one unit of the share class plus the class's share of the notional dealing costs of buying the fund's holdings, at a valuation point. Absent when the NAV type has no notional dealing cost table.",
             "format": "double",
             "nullable": true
+          },
+          "unroundedUnitPrice": {
+            "type": "number",
+            "description": "The price of one unit of the share class at a valuation point before the share class's price rounding is applied, in the share class's currency: the share class's NAV in the fund's currency, divided by the share class to fund FX rate and by the shares in issue. Absent on a valuation point stored before this figure was.",
+            "format": "double",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -312511,10 +313063,11 @@
                   "CreditSpreadCurveData",
                   "EquityCurveByPricesData",
                   "ConstantVolatilitySurface",
-                  "InflationCurveData"
+                  "InflationCurveData",
+                  "SpreadCurveData"
                 ],
                 "type": "string",
-                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData."
+                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData."
               }
             }
           }
