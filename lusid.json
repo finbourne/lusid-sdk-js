@@ -9,7 +9,7 @@
       "url": "https://www.finbourne.com",
       "email": "info@finbourne.com"
     },
-    "version": "2.0.1799",
+    "version": "2.0.1800",
     "x-logo": {
       "url": "https://www.lusid.com/app/assets/logo_white.png",
       "backgroundColor": "#415464"
@@ -128903,6 +128903,18 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "sortBy",
+            "in": "query",
+            "description": "A list of at most 2 field names or properties to sort by, each optionally suffixed by \" ASC\" or \" DESC\" (ascending if neither is given). The sort is applied before pagination. Text is sorted ignoring case, transactions with no value for a field are always last, and transactions which are equal on every field are returned in the order they would be without a sort. The request fails if there are more transactions to sort than the limit, which is 50,000 by default.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "x-nullable": true
           }
         ],
         "requestBody": {
@@ -194901,6 +194913,18 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "sortBy",
+            "in": "query",
+            "description": "A list of at most 2 field names or properties to sort by, each optionally suffixed by \" ASC\" or \" DESC\" (ascending if neither is given). The sort is applied before pagination. Text is sorted ignoring case, transactions with no value for a field are always last, and transactions which are equal on every field are returned in the order they would be without a sort. The request fails if there are more transactions to sort than the limit, which is 50,000 by default.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "x-nullable": true
           }
         ],
         "requestBody": {
@@ -220957,7 +220981,7 @@
           },
           "nav": {
             "type": "number",
-            "description": "The net asset value at this node, in the fund currency. It is the sum of the node's buckets' cumulative values, leaving out the reserved _unmatched_* buckets: those hold journal entry lines no bucket classified, which are reported for diagnosis but are not part of the valuation. On an estimate with unmatched lines the NAV is therefore less than the sum of every bucket shown. A finalised valuation point has no unmatched amounts.",
+            "description": "The net asset value at this node, in the fund currency. It is the sum of the node's buckets' cumulative values, including the reserved _unmatched_* buckets: those hold journal entry lines no bucket classified, and they are part of the valuation. It therefore equals the NAV of the matching fund or share class breakdown. A finalised valuation point has no unmatched amounts.",
             "format": "double",
             "nullable": true
           },
