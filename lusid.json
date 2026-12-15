@@ -9,7 +9,7 @@
       "url": "https://www.finbourne.com",
       "email": "info@finbourne.com"
     },
-    "version": "2.0.1797",
+    "version": "2.0.1798",
     "x-logo": {
       "url": "https://www.lusid.com/app/assets/logo_white.png",
       "backgroundColor": "#415464"
@@ -247740,7 +247740,7 @@
               },
               "usePriceQuoteForCleanPV": {
                 "type": "boolean",
-                "description": "If set to true the CleanPV calculation will be looking for a price quote (no default price is assumed). CleanPV will be calculated as Holding/Balance * priceQuote / quoteScaleFactor",
+                "description": "If set to true the valuation reads the instrument's quote (no default price is assumed: a missing quote fails the valuation). A Price quote is the recommended route: CleanPV is Holding/Balance * priceQuote / quoteScaleFactor, and PV is the accrued interest plus CleanPV. A DirtyPrice quote is also accepted, for a holding that has no clean price: PV is Holding/Balance * priceQuote / quoteScaleFactor and CleanPV is that PV minus Valuation/Accrued. Valuation/Accrued is always the figure LUSID calculates (or a holding-level override) and is never taken from the quote.",
                 "nullable": true
               },
               "excludeIncomeFromPV": {
@@ -263693,6 +263693,11 @@
             "type": "number",
             "description": "The amount exchanged at maturity, when NotionalExchangeType is Final or Both.\r\nDefaults to the notional. Coupons accrue on the notional regardless. Must be non-negative, and cannot be\r\nset together with an FxLinkedNotionalSchedule.",
             "format": "double",
+            "nullable": true
+          },
+          "zeroCoupon": {
+            "type": "boolean",
+            "description": "Marks a leg that accrues nothing and pays all its interest in one payment at maturity. A fixed zero-coupon\r\nleg pays notional x ((1 + rateOrSpread)^t - 1), where t is the year fraction of the leg's accrual period\r\nunder its day count convention. A floating zero-coupon leg's cash flow is unchanged. Defaults to false.\r\nRequires explicit conventions (not a conventionName) with paymentFrequency 1T and a day count other than OneOne,\r\nno amortisation, FX-linked notional schedule, intermediate notional exchange or cash-flow overrides, and\r\nfirstCouponType and lastCouponType other than Full. Accepted only on the legs of an InterestRateSwap\r\nand on a FixedLeg or FloatingLeg booked on its own.",
             "nullable": true
           }
         },
