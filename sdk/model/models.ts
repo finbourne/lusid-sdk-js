@@ -1107,6 +1107,9 @@ export * from './navSettlementConfigurationCategory';
 export * from './navType';
 export * from './navTypeDefinition';
 export * from './newInstrument';
+export * from './nextPeriodApportionment';
+export * from './nextPeriodApportionmentMember';
+export * from './nextPeriodApportionmentNode';
 export * from './nextValueInSequenceResponse';
 export * from './noticeConvention';
 export * from './oddLotSalePurchaseEvent';
@@ -1684,6 +1687,7 @@ export * from './settlementInstructionRequest';
 export * from './settlementInstructionWithTransaction';
 export * from './settlementProblem';
 export * from './settlementSchedule';
+export * from './settlementToleranceOutcome';
 export * from './shareClass';
 export * from './shareClassAmount';
 export * from './shareClassBreakdown';
@@ -3191,6 +3195,9 @@ import { NavSettlementConfigurationCategory } from './navSettlementConfiguration
 import { NavType } from './navType';
 import { NavTypeDefinition } from './navTypeDefinition';
 import { NewInstrument } from './newInstrument';
+import { NextPeriodApportionment } from './nextPeriodApportionment';
+import { NextPeriodApportionmentMember } from './nextPeriodApportionmentMember';
+import { NextPeriodApportionmentNode } from './nextPeriodApportionmentNode';
 import { NextValueInSequenceResponse } from './nextValueInSequenceResponse';
 import { NoticeConvention } from './noticeConvention';
 import { OddLotSalePurchaseEvent } from './oddLotSalePurchaseEvent';
@@ -3768,6 +3775,7 @@ import { SettlementInstructionRequest } from './settlementInstructionRequest';
 import { SettlementInstructionWithTransaction } from './settlementInstructionWithTransaction';
 import { SettlementProblem } from './settlementProblem';
 import { SettlementSchedule } from './settlementSchedule';
+import { SettlementToleranceOutcome } from './settlementToleranceOutcome';
 import { ShareClass } from './shareClass';
 import { ShareClassAmount } from './shareClassAmount';
 import { ShareClassBreakdown } from './shareClassBreakdown';
@@ -6057,6 +6065,9 @@ let typeMap: {[index: string]: any} = {
     "NavType": NavType,
     "NavTypeDefinition": NavTypeDefinition,
     "NewInstrument": NewInstrument,
+    "NextPeriodApportionment": NextPeriodApportionment,
+    "NextPeriodApportionmentMember": NextPeriodApportionmentMember,
+    "NextPeriodApportionmentNode": NextPeriodApportionmentNode,
     "NextValueInSequenceResponse": NextValueInSequenceResponse,
     "NoticeConvention": NoticeConvention,
     "OddLotSalePurchaseEvent": OddLotSalePurchaseEvent,
@@ -6634,6 +6645,7 @@ let typeMap: {[index: string]: any} = {
     "SettlementInstructionWithTransaction": SettlementInstructionWithTransaction,
     "SettlementProblem": SettlementProblem,
     "SettlementSchedule": SettlementSchedule,
+    "SettlementToleranceOutcome": SettlementToleranceOutcome,
     "ShareClass": ShareClass,
     "ShareClassAmount": ShareClassAmount,
     "ShareClassBreakdown": ShareClassBreakdown,

@@ -9,7 +9,7 @@
       "url": "https://www.finbourne.com",
       "email": "info@finbourne.com"
     },
-    "version": "2.0.1795",
+    "version": "2.0.1796",
     "x-logo": {
       "url": "https://www.lusid.com/app/assets/logo_white.png",
       "backgroundColor": "#415464"
@@ -196119,7 +196119,8 @@
                           "direction": 1,
                           "settlementMode": "External"
                         }
-                      ]
+                      ],
+                      "toleranceDifferenceUnits": 0
                     },
                     {
                       "settlementCategory": "CashSettlement",
@@ -196156,7 +196157,8 @@
                           "direction": -1,
                           "settlementMode": "External"
                         }
-                      ]
+                      ],
+                      "toleranceDifferenceUnits": 0
                     }
                   ]
                 }
@@ -196187,7 +196189,8 @@
                           "direction": 1,
                           "settlementMode": "External"
                         }
-                      ]
+                      ],
+                      "toleranceDifferenceUnits": 0
                     },
                     {
                       "settlementCategory": "CashSettlement",
@@ -196224,7 +196227,8 @@
                           "direction": -1,
                           "settlementMode": "External"
                         }
-                      ]
+                      ],
+                      "toleranceDifferenceUnits": 0
                     }
                   ]
                 }
@@ -196255,7 +196259,8 @@
                           "direction": 1,
                           "settlementMode": "External"
                         }
-                      ]
+                      ],
+                      "toleranceDifferenceUnits": 0
                     },
                     {
                       "settlementCategory": "CashSettlement",
@@ -196292,7 +196297,8 @@
                           "direction": -1,
                           "settlementMode": "External"
                         }
-                      ]
+                      ],
+                      "toleranceDifferenceUnits": 0
                     }
                   ]
                 }
@@ -268957,6 +268963,102 @@
         "additionalProperties": false,
         "description": "Set of identifiers of an existing instrument that will be the subject or distribution of a corporate action."
       },
+      "NextPeriodApportionment": {
+        "required": [
+          "calculatedAsAt",
+          "nodes",
+          "version"
+        ],
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "integer",
+            "description": "The version of the factors. Each recalculation against the valuation point adds a version; earlier ones are kept.",
+            "format": "int32"
+          },
+          "calculatedAsAt": {
+            "type": "string",
+            "description": "The asAt the factors were recalculated at.",
+            "format": "date-time"
+          },
+          "nodes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NextPeriodApportionmentNode"
+            },
+            "description": "The factors for the fund, and for each allocation group the fund apportions within."
+          }
+        },
+        "additionalProperties": false,
+        "description": "The latest apportionment factors recalculated against a final valuation point, for the period after it."
+      },
+      "NextPeriodApportionmentMember": {
+        "required": [
+          "factor",
+          "shareClassShortCode"
+        ],
+        "type": "object",
+        "properties": {
+          "shareClassShortCode": {
+            "minLength": 1,
+            "type": "string",
+            "description": "The short code of the share class."
+          },
+          "openingNav": {
+            "type": "number",
+            "description": "The share class's NAV at the valuation point, which opens the next period. Absent where the method does not split by it.",
+            "format": "double",
+            "nullable": true
+          },
+          "dealing": {
+            "type": "number",
+            "description": "The share class's net dealing booked in the next period when the factors were recalculated: subscriptions, redemptions, switches and distribution reinvestments. Absent where the method does not split by it.",
+            "format": "double",
+            "nullable": true
+          },
+          "baseValue": {
+            "type": "number",
+            "description": "The value the factor is the share class's part of: for prior NAV plus dealing, the opening NAV plus the dealing. Absent for a method that sets the factor directly.",
+            "format": "double",
+            "nullable": true
+          },
+          "factor": {
+            "type": "number",
+            "description": "The share class's part of the next period's income for withholding tax.",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false,
+        "description": "One share class's factor, with the opening NAV and dealing it comes from where its method splits by them."
+      },
+      "NextPeriodApportionmentNode": {
+        "required": [
+          "apportionmentMethod",
+          "members"
+        ],
+        "type": "object",
+        "properties": {
+          "allocationGroupCode": {
+            "type": "string",
+            "description": "The allocation group the factors split within. Absent for the fund's own factors.",
+            "nullable": true
+          },
+          "apportionmentMethod": {
+            "minLength": 1,
+            "type": "string",
+            "description": "The property key of the apportionment method the factors were calculated by. The fund's own factors are always prior NAV plus dealing."
+          },
+          "members": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NextPeriodApportionmentMember"
+            },
+            "description": "Each share class's factor, with the opening NAV and dealing it comes from where the method splits by them."
+          }
+        },
+        "additionalProperties": false,
+        "description": "The factors for the fund, or for one allocation group within it, under its apportionment method."
+      },
       "NextValueInSequenceResponse": {
         "required": [
           "values"
@@ -295009,6 +295111,38 @@
         },
         "additionalProperties": false
       },
+      "SettlementToleranceOutcome": {
+        "type": "object",
+        "properties": {
+          "toleranceDifference": {
+            "type": "number",
+            "description": "The instruction's amount less the leg's open balance before it, in the leg's settlement currency. For a strategy-tagged transaction, the whole instruction less the whole open balance.",
+            "format": "double"
+          },
+          "direction": {
+            "type": "string",
+            "description": "'Shortfall' when less cash moved than was owed, 'Excess' when more did. Empty when the difference is zero. Available values: Shortfall, Excess.",
+            "nullable": true
+          },
+          "reason": {
+            "type": "string",
+            "description": "'WithinTolerance' when the instruction closed the leg, exactly or within the tolerance, 'AboveTolerance' when the difference is above the tolerance and the leg stays open, 'NotApplied' when the instruction does not apply the tolerance, or 'ZeroTolerance' when the tolerance in force allows no difference. A strategy's part of an instruction that matches the whole but not its own leg, by rounding, reads 'NotApplied' or 'ZeroTolerance'. Available values: WithinTolerance, AboveTolerance, NotApplied, ZeroTolerance.",
+            "nullable": true
+          },
+          "thresholdAmount": {
+            "type": "number",
+            "description": "The largest difference the tolerance allows on the leg, in the leg's settlement currency. For a percentage, the percentage of the leg's full contractual amount. When both limits are set, the lower of the two.",
+            "format": "double"
+          },
+          "thresholdBasis": {
+            "type": "string",
+            "description": "The limit that binds, which is the lower of the two when both are set: 'Absolute' or 'Percentage'. Available values: Absolute, Percentage.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "How a settlement instruction compared with the settlement tolerance in force on its leg."
+      },
       "ShareClass": {
         "required": [
           "domCcy",
@@ -304014,6 +304148,11 @@
           },
           "custodianAccountId": {
             "$ref": "#/components/schemas/ResourceId"
+          },
+          "toleranceDifferenceUnits": {
+            "type": "number",
+            "description": "Where an instruction within the portfolio's settlement tolerance closed the bucket, the cash that moved less the amount owed: negative for a shortfall on a receivable, positive for a shortfall on a payable. Otherwise zero.",
+            "format": "double"
           }
         },
         "additionalProperties": false
@@ -304128,6 +304267,9 @@
           "applyTolerance": {
             "type": "boolean",
             "description": "Whether the portfolio's settlement tolerance may be applied to this instruction. Defaults to true."
+          },
+          "toleranceOutcome": {
+            "$ref": "#/components/schemas/SettlementToleranceOutcome"
           }
         },
         "additionalProperties": false
@@ -309002,6 +309144,9 @@
             },
             "description": "The deemed disposal definitions the Valuation Point applies, in the order they run, when the request resolved to the Valuation Point itself, each with its mode, 'Recalculate' or 'Fixed'. Empty when it applies none.",
             "nullable": true
+          },
+          "nextPeriodApportionment": {
+            "$ref": "#/components/schemas/NextPeriodApportionment"
           },
           "links": {
             "type": "array",
