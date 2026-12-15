@@ -202,6 +202,9 @@ export * from './bondConversionSchedule';
 export * from './bondConversionScheduleAllOf';
 export * from './bondCouponEvent';
 export * from './bondCouponEventAllOf';
+export * from './bondCurveConstituent';
+export * from './bondCurveData';
+export * from './bondCurveDataAllOf';
 export * from './bondDefaultEvent';
 export * from './bondDefaultEventAllOf';
 export * from './bondDefaultSuppressionDetails';
@@ -257,6 +260,8 @@ export * from './bucketedCashFlowResponse';
 export * from './bucketingSchedule';
 export * from './buildComplexMarketDataRequest';
 export * from './buildComplexMarketDataResponse';
+export * from './builtCurveBondFit';
+export * from './builtCurveFitDiagnostics';
 export * from './builtCurveInputDiagnostic';
 export * from './builtCurvePoint';
 export * from './builtCurveReadOptions';
@@ -2290,6 +2295,9 @@ import { BondConversionSchedule } from './bondConversionSchedule';
 import { BondConversionScheduleAllOf } from './bondConversionScheduleAllOf';
 import { BondCouponEvent } from './bondCouponEvent';
 import { BondCouponEventAllOf } from './bondCouponEventAllOf';
+import { BondCurveConstituent } from './bondCurveConstituent';
+import { BondCurveData } from './bondCurveData';
+import { BondCurveDataAllOf } from './bondCurveDataAllOf';
 import { BondDefaultEvent } from './bondDefaultEvent';
 import { BondDefaultEventAllOf } from './bondDefaultEventAllOf';
 import { BondDefaultSuppressionDetails } from './bondDefaultSuppressionDetails';
@@ -2345,6 +2353,8 @@ import { BucketedCashFlowResponse } from './bucketedCashFlowResponse';
 import { BucketingSchedule } from './bucketingSchedule';
 import { BuildComplexMarketDataRequest } from './buildComplexMarketDataRequest';
 import { BuildComplexMarketDataResponse } from './buildComplexMarketDataResponse';
+import { BuiltCurveBondFit } from './builtCurveBondFit';
+import { BuiltCurveFitDiagnostics } from './builtCurveFitDiagnostics';
 import { BuiltCurveInputDiagnostic } from './builtCurveInputDiagnostic';
 import { BuiltCurvePoint } from './builtCurvePoint';
 import { BuiltCurveReadOptions } from './builtCurveReadOptions';
@@ -4217,6 +4227,8 @@ let enumsMap: {[index: string]: any} = {
         "BondConversionScheduleAllOf.ScheduleTypeEnum": BondConversionScheduleAllOf.ScheduleTypeEnum,
         "BondCouponEvent.InstrumentEventTypeEnum": BondCouponEvent.InstrumentEventTypeEnum,
         "BondCouponEventAllOf.InstrumentEventTypeEnum": BondCouponEventAllOf.InstrumentEventTypeEnum,
+        "BondCurveData.MarketDataTypeEnum": BondCurveData.MarketDataTypeEnum,
+        "BondCurveDataAllOf.MarketDataTypeEnum": BondCurveDataAllOf.MarketDataTypeEnum,
         "BondDefaultEvent.InstrumentEventTypeEnum": BondDefaultEvent.InstrumentEventTypeEnum,
         "BondDefaultEventAllOf.InstrumentEventTypeEnum": BondDefaultEventAllOf.InstrumentEventTypeEnum,
         "BondForward.InstrumentTypeEnum": BondForward.InstrumentTypeEnum,
@@ -5161,6 +5173,9 @@ let typeMap: {[index: string]: any} = {
     "BondConversionScheduleAllOf": BondConversionScheduleAllOf,
     "BondCouponEvent": BondCouponEvent,
     "BondCouponEventAllOf": BondCouponEventAllOf,
+    "BondCurveConstituent": BondCurveConstituent,
+    "BondCurveData": BondCurveData,
+    "BondCurveDataAllOf": BondCurveDataAllOf,
     "BondDefaultEvent": BondDefaultEvent,
     "BondDefaultEventAllOf": BondDefaultEventAllOf,
     "BondDefaultSuppressionDetails": BondDefaultSuppressionDetails,
@@ -5216,6 +5231,8 @@ let typeMap: {[index: string]: any} = {
     "BucketingSchedule": BucketingSchedule,
     "BuildComplexMarketDataRequest": BuildComplexMarketDataRequest,
     "BuildComplexMarketDataResponse": BuildComplexMarketDataResponse,
+    "BuiltCurveBondFit": BuiltCurveBondFit,
+    "BuiltCurveFitDiagnostics": BuiltCurveFitDiagnostics,
     "BuiltCurveInputDiagnostic": BuiltCurveInputDiagnostic,
     "BuiltCurvePoint": BuiltCurvePoint,
     "BuiltCurveReadOptions": BuiltCurveReadOptions,

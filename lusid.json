@@ -9,7 +9,7 @@
       "url": "https://www.finbourne.com",
       "email": "info@finbourne.com"
     },
-    "version": "2.0.1796",
+    "version": "2.0.1797",
     "x-logo": {
       "url": "https://www.lusid.com/app/assets/logo_white.png",
       "backgroundColor": "#415464"
@@ -25937,6 +25937,85 @@
                         "lineage": "Some-market-data-provider-or-other",
                         "marketDataType": "SpreadCurveData"
                       }
+                    },
+                    {
+                      "scope": "ExampleScope",
+                      "marketDataId": {
+                        "provider": "Client",
+                        "effectiveAt": "2021-01-20T00:00:00.0000000+00:00",
+                        "marketAsset": "USD/USDGOVT"
+                      },
+                      "marketData": {
+                        "baseDate": "2021-01-20T00:00:00.0000000+00:00",
+                        "domCcy": "USD",
+                        "instrumentScopes": [
+                          "govt-bonds"
+                        ],
+                        "constituents": [
+                          {
+                            "instrumentIdentifiers": {
+                              "Instrument/default/Isin": "US91282CBE03"
+                            },
+                            "quote": {
+                              "quoteType": "Price",
+                              "value": 99.62
+                            }
+                          },
+                          {
+                            "instrumentIdentifiers": {
+                              "Instrument/default/Isin": "US91282CBH34"
+                            },
+                            "quote": {
+                              "quoteType": "Price",
+                              "value": 98.75
+                            }
+                          },
+                          {
+                            "instrumentIdentifiers": {
+                              "Instrument/default/Isin": "US91282CBL46",
+                              "Instrument/default/Figi": "BBG00Z8KYH72"
+                            },
+                            "quote": {
+                              "quoteType": "Price",
+                              "value": 97.1
+                            },
+                            "bidOfferSpread": 0.5
+                          },
+                          {
+                            "instrumentIdentifiers": {
+                              "Instrument/default/Isin": "US912810SU34"
+                            },
+                            "quote": {
+                              "quoteType": "Price",
+                              "value": 101.2
+                            },
+                            "bid": {
+                              "quoteType": "Price",
+                              "value": 101
+                            },
+                            "ask": {
+                              "quoteType": "Price",
+                              "value": 101.3
+                            }
+                          }
+                        ],
+                        "lineage": "Some-market-data-provider-or-other",
+                        "marketDataOptions": {
+                          "method": "PenalisedSpline",
+                          "fitTolerance": 1,
+                          "excludeOutliers": false,
+                          "outlierThreshold": 5,
+                          "strictWithinBand": false,
+                          "backExtrapolationType": "SmithWilson",
+                          "smithWilson": {
+                            "ultimateForwardRate": 0.033,
+                            "lastLiquidPoint": "20Y",
+                            "convergencePoint": "60Y"
+                          },
+                          "marketDataOptionsType": "BondCurveOptions"
+                        },
+                        "marketDataType": "BondCurveData"
+                      }
                     }
                   ],
                   "href": "https://lusid.com/api/",
@@ -26258,6 +26337,85 @@
                         "lineage": "Some-market-data-provider-or-other",
                         "marketDataType": "SpreadCurveData"
                       }
+                    },
+                    {
+                      "scope": "ExampleScope",
+                      "marketDataId": {
+                        "provider": "Client",
+                        "effectiveAt": "2021-01-20T00:00:00.0000000+00:00",
+                        "marketAsset": "USD/USDGOVT"
+                      },
+                      "marketData": {
+                        "baseDate": "2021-01-20T00:00:00.0000000+00:00",
+                        "domCcy": "USD",
+                        "instrumentScopes": [
+                          "govt-bonds"
+                        ],
+                        "constituents": [
+                          {
+                            "instrumentIdentifiers": {
+                              "Instrument/default/Isin": "US91282CBE03"
+                            },
+                            "quote": {
+                              "quoteType": "Price",
+                              "value": 99.62
+                            }
+                          },
+                          {
+                            "instrumentIdentifiers": {
+                              "Instrument/default/Isin": "US91282CBH34"
+                            },
+                            "quote": {
+                              "quoteType": "Price",
+                              "value": 98.75
+                            }
+                          },
+                          {
+                            "instrumentIdentifiers": {
+                              "Instrument/default/Isin": "US91282CBL46",
+                              "Instrument/default/Figi": "BBG00Z8KYH72"
+                            },
+                            "quote": {
+                              "quoteType": "Price",
+                              "value": 97.1
+                            },
+                            "bidOfferSpread": 0.5
+                          },
+                          {
+                            "instrumentIdentifiers": {
+                              "Instrument/default/Isin": "US912810SU34"
+                            },
+                            "quote": {
+                              "quoteType": "Price",
+                              "value": 101.2
+                            },
+                            "bid": {
+                              "quoteType": "Price",
+                              "value": 101
+                            },
+                            "ask": {
+                              "quoteType": "Price",
+                              "value": 101.3
+                            }
+                          }
+                        ],
+                        "lineage": "Some-market-data-provider-or-other",
+                        "marketDataOptions": {
+                          "method": "PenalisedSpline",
+                          "fitTolerance": 1,
+                          "excludeOutliers": false,
+                          "outlierThreshold": 5,
+                          "strictWithinBand": false,
+                          "backExtrapolationType": "SmithWilson",
+                          "smithWilson": {
+                            "ultimateForwardRate": 0.033,
+                            "lastLiquidPoint": "20Y",
+                            "convergencePoint": "60Y"
+                          },
+                          "marketDataOptionsType": "BondCurveOptions"
+                        },
+                        "marketDataType": "BondCurveData"
+                      }
                     }
                   ],
                   "href": "https://lusid.com/api/",
@@ -26578,6 +26736,85 @@
                         "compounding": "Continuous",
                         "lineage": "Some-market-data-provider-or-other",
                         "marketDataType": "SpreadCurveData"
+                      }
+                    },
+                    {
+                      "scope": "ExampleScope",
+                      "marketDataId": {
+                        "provider": "Client",
+                        "effectiveAt": "2021-01-20T00:00:00.0000000+00:00",
+                        "marketAsset": "USD/USDGOVT"
+                      },
+                      "marketData": {
+                        "baseDate": "2021-01-20T00:00:00.0000000+00:00",
+                        "domCcy": "USD",
+                        "instrumentScopes": [
+                          "govt-bonds"
+                        ],
+                        "constituents": [
+                          {
+                            "instrumentIdentifiers": {
+                              "Instrument/default/Isin": "US91282CBE03"
+                            },
+                            "quote": {
+                              "quoteType": "Price",
+                              "value": 99.62
+                            }
+                          },
+                          {
+                            "instrumentIdentifiers": {
+                              "Instrument/default/Isin": "US91282CBH34"
+                            },
+                            "quote": {
+                              "quoteType": "Price",
+                              "value": 98.75
+                            }
+                          },
+                          {
+                            "instrumentIdentifiers": {
+                              "Instrument/default/Isin": "US91282CBL46",
+                              "Instrument/default/Figi": "BBG00Z8KYH72"
+                            },
+                            "quote": {
+                              "quoteType": "Price",
+                              "value": 97.1
+                            },
+                            "bidOfferSpread": 0.5
+                          },
+                          {
+                            "instrumentIdentifiers": {
+                              "Instrument/default/Isin": "US912810SU34"
+                            },
+                            "quote": {
+                              "quoteType": "Price",
+                              "value": 101.2
+                            },
+                            "bid": {
+                              "quoteType": "Price",
+                              "value": 101
+                            },
+                            "ask": {
+                              "quoteType": "Price",
+                              "value": 101.3
+                            }
+                          }
+                        ],
+                        "lineage": "Some-market-data-provider-or-other",
+                        "marketDataOptions": {
+                          "method": "PenalisedSpline",
+                          "fitTolerance": 1,
+                          "excludeOutliers": false,
+                          "outlierThreshold": 5,
+                          "strictWithinBand": false,
+                          "backExtrapolationType": "SmithWilson",
+                          "smithWilson": {
+                            "ultimateForwardRate": 0.033,
+                            "lastLiquidPoint": "20Y",
+                            "convergencePoint": "60Y"
+                          },
+                          "marketDataOptionsType": "BondCurveOptions"
+                        },
+                        "marketDataType": "BondCurveData"
                       }
                     }
                   ],
@@ -26963,6 +27200,84 @@
                     "lineage": "Some-market-data-provider-or-other",
                     "marketDataType": "SpreadCurveData"
                   }
+                },
+                "sixth-item": {
+                  "marketDataId": {
+                    "provider": "Client",
+                    "effectiveAt": "2021-01-20T00:00:00.0000000+00:00",
+                    "marketAsset": "USD/USDGOVT"
+                  },
+                  "marketData": {
+                    "baseDate": "2021-01-20T00:00:00.0000000+00:00",
+                    "domCcy": "USD",
+                    "instrumentScopes": [
+                      "govt-bonds"
+                    ],
+                    "constituents": [
+                      {
+                        "instrumentIdentifiers": {
+                          "Instrument/default/Isin": "US91282CBE03"
+                        },
+                        "quote": {
+                          "quoteType": "Price",
+                          "value": 99.62
+                        }
+                      },
+                      {
+                        "instrumentIdentifiers": {
+                          "Instrument/default/Isin": "US91282CBH34"
+                        },
+                        "quote": {
+                          "quoteType": "Price",
+                          "value": 98.75
+                        }
+                      },
+                      {
+                        "instrumentIdentifiers": {
+                          "Instrument/default/Isin": "US91282CBL46",
+                          "Instrument/default/Figi": "BBG00Z8KYH72"
+                        },
+                        "quote": {
+                          "quoteType": "Price",
+                          "value": 97.1
+                        },
+                        "bidOfferSpread": 0.5
+                      },
+                      {
+                        "instrumentIdentifiers": {
+                          "Instrument/default/Isin": "US912810SU34"
+                        },
+                        "quote": {
+                          "quoteType": "Price",
+                          "value": 101.2
+                        },
+                        "bid": {
+                          "quoteType": "Price",
+                          "value": 101
+                        },
+                        "ask": {
+                          "quoteType": "Price",
+                          "value": 101.3
+                        }
+                      }
+                    ],
+                    "lineage": "Some-market-data-provider-or-other",
+                    "marketDataOptions": {
+                      "method": "PenalisedSpline",
+                      "fitTolerance": 1,
+                      "excludeOutliers": false,
+                      "outlierThreshold": 5,
+                      "strictWithinBand": false,
+                      "backExtrapolationType": "SmithWilson",
+                      "smithWilson": {
+                        "ultimateForwardRate": 0.033,
+                        "lastLiquidPoint": "20Y",
+                        "convergencePoint": "60Y"
+                      },
+                      "marketDataOptionsType": "BondCurveOptions"
+                    },
+                    "marketDataType": "BondCurveData"
+                  }
                 }
               }
             },
@@ -27270,6 +27585,84 @@
                     "compounding": "Continuous",
                     "lineage": "Some-market-data-provider-or-other",
                     "marketDataType": "SpreadCurveData"
+                  }
+                },
+                "sixth-item": {
+                  "marketDataId": {
+                    "provider": "Client",
+                    "effectiveAt": "2021-01-20T00:00:00.0000000+00:00",
+                    "marketAsset": "USD/USDGOVT"
+                  },
+                  "marketData": {
+                    "baseDate": "2021-01-20T00:00:00.0000000+00:00",
+                    "domCcy": "USD",
+                    "instrumentScopes": [
+                      "govt-bonds"
+                    ],
+                    "constituents": [
+                      {
+                        "instrumentIdentifiers": {
+                          "Instrument/default/Isin": "US91282CBE03"
+                        },
+                        "quote": {
+                          "quoteType": "Price",
+                          "value": 99.62
+                        }
+                      },
+                      {
+                        "instrumentIdentifiers": {
+                          "Instrument/default/Isin": "US91282CBH34"
+                        },
+                        "quote": {
+                          "quoteType": "Price",
+                          "value": 98.75
+                        }
+                      },
+                      {
+                        "instrumentIdentifiers": {
+                          "Instrument/default/Isin": "US91282CBL46",
+                          "Instrument/default/Figi": "BBG00Z8KYH72"
+                        },
+                        "quote": {
+                          "quoteType": "Price",
+                          "value": 97.1
+                        },
+                        "bidOfferSpread": 0.5
+                      },
+                      {
+                        "instrumentIdentifiers": {
+                          "Instrument/default/Isin": "US912810SU34"
+                        },
+                        "quote": {
+                          "quoteType": "Price",
+                          "value": 101.2
+                        },
+                        "bid": {
+                          "quoteType": "Price",
+                          "value": 101
+                        },
+                        "ask": {
+                          "quoteType": "Price",
+                          "value": 101.3
+                        }
+                      }
+                    ],
+                    "lineage": "Some-market-data-provider-or-other",
+                    "marketDataOptions": {
+                      "method": "PenalisedSpline",
+                      "fitTolerance": 1,
+                      "excludeOutliers": false,
+                      "outlierThreshold": 5,
+                      "strictWithinBand": false,
+                      "backExtrapolationType": "SmithWilson",
+                      "smithWilson": {
+                        "ultimateForwardRate": 0.033,
+                        "lastLiquidPoint": "20Y",
+                        "convergencePoint": "60Y"
+                      },
+                      "marketDataOptionsType": "BondCurveOptions"
+                    },
+                    "marketDataType": "BondCurveData"
                   }
                 }
               }
@@ -27579,6 +27972,84 @@
                     "lineage": "Some-market-data-provider-or-other",
                     "marketDataType": "SpreadCurveData"
                   }
+                },
+                "sixth-item": {
+                  "marketDataId": {
+                    "provider": "Client",
+                    "effectiveAt": "2021-01-20T00:00:00.0000000+00:00",
+                    "marketAsset": "USD/USDGOVT"
+                  },
+                  "marketData": {
+                    "baseDate": "2021-01-20T00:00:00.0000000+00:00",
+                    "domCcy": "USD",
+                    "instrumentScopes": [
+                      "govt-bonds"
+                    ],
+                    "constituents": [
+                      {
+                        "instrumentIdentifiers": {
+                          "Instrument/default/Isin": "US91282CBE03"
+                        },
+                        "quote": {
+                          "quoteType": "Price",
+                          "value": 99.62
+                        }
+                      },
+                      {
+                        "instrumentIdentifiers": {
+                          "Instrument/default/Isin": "US91282CBH34"
+                        },
+                        "quote": {
+                          "quoteType": "Price",
+                          "value": 98.75
+                        }
+                      },
+                      {
+                        "instrumentIdentifiers": {
+                          "Instrument/default/Isin": "US91282CBL46",
+                          "Instrument/default/Figi": "BBG00Z8KYH72"
+                        },
+                        "quote": {
+                          "quoteType": "Price",
+                          "value": 97.1
+                        },
+                        "bidOfferSpread": 0.5
+                      },
+                      {
+                        "instrumentIdentifiers": {
+                          "Instrument/default/Isin": "US912810SU34"
+                        },
+                        "quote": {
+                          "quoteType": "Price",
+                          "value": 101.2
+                        },
+                        "bid": {
+                          "quoteType": "Price",
+                          "value": 101
+                        },
+                        "ask": {
+                          "quoteType": "Price",
+                          "value": 101.3
+                        }
+                      }
+                    ],
+                    "lineage": "Some-market-data-provider-or-other",
+                    "marketDataOptions": {
+                      "method": "PenalisedSpline",
+                      "fitTolerance": 1,
+                      "excludeOutliers": false,
+                      "outlierThreshold": 5,
+                      "strictWithinBand": false,
+                      "backExtrapolationType": "SmithWilson",
+                      "smithWilson": {
+                        "ultimateForwardRate": 0.033,
+                        "lastLiquidPoint": "20Y",
+                        "convergencePoint": "60Y"
+                      },
+                      "marketDataOptionsType": "BondCurveOptions"
+                    },
+                    "marketDataType": "BondCurveData"
+                  }
                 }
               }
             },
@@ -27886,6 +28357,84 @@
                     "compounding": "Continuous",
                     "lineage": "Some-market-data-provider-or-other",
                     "marketDataType": "SpreadCurveData"
+                  }
+                },
+                "sixth-item": {
+                  "marketDataId": {
+                    "provider": "Client",
+                    "effectiveAt": "2021-01-20T00:00:00.0000000+00:00",
+                    "marketAsset": "USD/USDGOVT"
+                  },
+                  "marketData": {
+                    "baseDate": "2021-01-20T00:00:00.0000000+00:00",
+                    "domCcy": "USD",
+                    "instrumentScopes": [
+                      "govt-bonds"
+                    ],
+                    "constituents": [
+                      {
+                        "instrumentIdentifiers": {
+                          "Instrument/default/Isin": "US91282CBE03"
+                        },
+                        "quote": {
+                          "quoteType": "Price",
+                          "value": 99.62
+                        }
+                      },
+                      {
+                        "instrumentIdentifiers": {
+                          "Instrument/default/Isin": "US91282CBH34"
+                        },
+                        "quote": {
+                          "quoteType": "Price",
+                          "value": 98.75
+                        }
+                      },
+                      {
+                        "instrumentIdentifiers": {
+                          "Instrument/default/Isin": "US91282CBL46",
+                          "Instrument/default/Figi": "BBG00Z8KYH72"
+                        },
+                        "quote": {
+                          "quoteType": "Price",
+                          "value": 97.1
+                        },
+                        "bidOfferSpread": 0.5
+                      },
+                      {
+                        "instrumentIdentifiers": {
+                          "Instrument/default/Isin": "US912810SU34"
+                        },
+                        "quote": {
+                          "quoteType": "Price",
+                          "value": 101.2
+                        },
+                        "bid": {
+                          "quoteType": "Price",
+                          "value": 101
+                        },
+                        "ask": {
+                          "quoteType": "Price",
+                          "value": 101.3
+                        }
+                      }
+                    ],
+                    "lineage": "Some-market-data-provider-or-other",
+                    "marketDataOptions": {
+                      "method": "PenalisedSpline",
+                      "fitTolerance": 1,
+                      "excludeOutliers": false,
+                      "outlierThreshold": 5,
+                      "strictWithinBand": false,
+                      "backExtrapolationType": "SmithWilson",
+                      "smithWilson": {
+                        "ultimateForwardRate": 0.033,
+                        "lastLiquidPoint": "20Y",
+                        "convergencePoint": "60Y"
+                      },
+                      "marketDataOptionsType": "BondCurveOptions"
+                    },
+                    "marketDataType": "BondCurveData"
                   }
                 }
               }
@@ -217694,6 +218243,125 @@
         ],
         "description": "Definition of a Bond Coupon Event\r\nThis is an event that describes the occurence of a cashflow due to a fixed rate bond coupon payment."
       },
+      "BondCurveConstituent": {
+        "type": "object",
+        "properties": {
+          "instrumentIdentifiers": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "nullable": true
+            },
+            "description": "The identifiers of a mastered bond, written as on a transaction: a map from an identifier key such as\r\n'Instrument/default/Isin' to its value. Several identifiers can be given. The definition of the bond is\r\nread from the instrument master when the curve is built, at the effective date and as-at time of the\r\nvaluation, and the identifiers are resolved as they are for a transaction, in the instrument scopes of\r\nthe curve. Identifiers that match no instrument, or more than one, fail the curve.\r\nAt most 10 identifiers, each key and each value at most 256 characters long.\r\nGive exactly one of `instrumentIdentifiers` and `instrument`.",
+            "nullable": true
+          },
+          "instrument": {
+            "$ref": "#/components/schemas/LusidInstrument"
+          },
+          "quote": {
+            "$ref": "#/components/schemas/MarketQuote"
+          },
+          "bidOfferSpread": {
+            "type": "number",
+            "description": "The full width of the band from bid to offer, in the units of the quote, centred on the quote.\r\nA quote of 97.10 with a spread of 0.50 gives a band of 96.85 to 97.35.\r\nCannot be given together with `bid` or `ask`. When no band is given, the fit tolerance of the curve applies.",
+            "format": "double",
+            "nullable": true
+          },
+          "bid": {
+            "$ref": "#/components/schemas/MarketQuote"
+          },
+          "ask": {
+            "$ref": "#/components/schemas/MarketQuote"
+          }
+        },
+        "additionalProperties": false,
+        "description": "One bond of a BondCurveData: which bond it is, its price, and optionally the band inside which a miss by\r\nthe fitted curve costs nothing."
+      },
+      "BondCurveData": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ComplexMarketData"
+          },
+          {
+            "required": [
+              "baseDate",
+              "constituents",
+              "domCcy",
+              "marketDataType"
+            ],
+            "type": "object",
+            "properties": {
+              "baseDate": {
+                "type": "string",
+                "description": "The date the curve is for. Discount factors read from the curve are from this date.",
+                "format": "date-time"
+              },
+              "settlementDate": {
+                "type": "string",
+                "description": "The date the prices settle on. Optional: the base date when omitted. It must not be before the base date.\r\nIt is where the fitted curve starts: its discount factor is 1 there, each quote is turned into a dirty price\r\non it (a clean price has the accrued interest of this date added), and each bond's cash flows after it are\r\ndiscounted to it. The days from the base date to the settlement date are covered by carrying the fitted\r\ncurve back over them, so a value on the base date is the value on the settlement date carried back.",
+                "format": "date-time",
+                "nullable": true
+              },
+              "domCcy": {
+                "type": "string",
+                "description": "The currency of the bonds and of the curve."
+              },
+              "instrumentScopes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "The instrument scopes in which a bond named by identifiers is looked up, as on a portfolio. The scopes\r\nare searched in order and the default scope is searched last. When omitted or empty, only the default\r\nscope is searched.",
+                "nullable": true
+              },
+              "constituents": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/BondCurveConstituent"
+                },
+                "description": "The bonds the curve is fitted to. If any of them cannot be resolved or priced, the curve fails as a whole:\r\nno bond is left out to let the rest of the curve build."
+              },
+              "lineage": {
+                "maxLength": 1024,
+                "minLength": 0,
+                "type": "string",
+                "description": "Description of the complex market data's lineage e.g. 'FundAccountant_GreenQuality'.",
+                "nullable": true
+              },
+              "marketDataOptions": {
+                "$ref": "#/components/schemas/MarketDataOptions"
+              },
+              "version": {
+                "$ref": "#/components/schemas/Version"
+              },
+              "marketDataType": {
+                "enum": [
+                  "DiscountFactorCurveData",
+                  "EquityVolSurfaceData",
+                  "FxVolSurfaceData",
+                  "IrVolCubeData",
+                  "OpaqueMarketData",
+                  "YieldCurveData",
+                  "FxForwardCurveData",
+                  "FxForwardPipsCurveData",
+                  "FxForwardTenorCurveData",
+                  "FxForwardTenorPipsCurveData",
+                  "FxForwardCurveByQuoteReference",
+                  "CreditSpreadCurveData",
+                  "EquityCurveByPricesData",
+                  "ConstantVolatilitySurface",
+                  "InflationCurveData",
+                  "SpreadCurveData",
+                  "BondCurveData"
+                ],
+                "type": "string",
+                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData, BondCurveData."
+              }
+            }
+          }
+        ],
+        "description": "A curve defined by a list of bonds, each with its price stated on the curve. LUSID fits one smooth curve to\r\nthem: by default a spline on the instantaneous forward rate with a penalty on its curvature.\r\nA bond is named by its identifiers, and its definition is then read from the instrument master when the\r\ncurve is built, or it is given as a full definition. Prices, and bids and asks where they are known, are\r\nalways stated on the curve and never read from the quote store.\r\nThe fitted curve can be used wherever a discount or projection curve is used. It is always fitted to the\r\nquote of each bond, whatever the pricing basis of the valuation."
+      },
       "BondDefaultEvent": {
         "allOf": [
           {
@@ -220687,10 +221355,119 @@
             "type": "string",
             "description": "Says why there are no input diagnostics, when there are none.",
             "nullable": true
+          },
+          "fitDiagnostics": {
+            "$ref": "#/components/schemas/BuiltCurveFitDiagnostics"
           }
         },
         "additionalProperties": false,
         "description": "A curve as built, read at its own nodes and at any further points asked for, with diagnostics on how well\r\nthe build reproduces its inputs. The values are those a valuation uses."
+      },
+      "BuiltCurveBondFit": {
+        "type": "object",
+        "properties": {
+          "index": {
+            "type": "integer",
+            "description": "The position of the bond among the constituents of the curve, from zero.",
+            "format": "int32"
+          },
+          "input": {
+            "type": "string",
+            "description": "The bond, by its position and its identifiers.",
+            "nullable": true
+          },
+          "maturity": {
+            "type": "string",
+            "description": "The date of the last cash flow of the bond.",
+            "format": "date-time"
+          },
+          "priceResidual": {
+            "type": "number",
+            "description": "The dirty price the curve was fitted to less the dirty price the fitted curve gives the bond, per 100 of face value.",
+            "format": "double"
+          },
+          "yieldResidual": {
+            "type": "number",
+            "description": "The yield at the price the curve was fitted to less the yield at the price the fitted curve gives the bond,\r\ncontinuously compounded, as a decimal: 0.0001 is one basis point.",
+            "format": "double"
+          },
+          "insideBand": {
+            "type": "boolean",
+            "description": "Whether the fitted curve prices the bond inside its band."
+          },
+          "outlier": {
+            "type": "boolean",
+            "description": "Whether the bond was flagged as an outlier and left out of the fit."
+          },
+          "weight": {
+            "type": "number",
+            "description": "The weight the bond carried in the fit: 1, or 0 for a bond flagged as an outlier.",
+            "format": "double"
+          },
+          "outlierDistance": {
+            "type": "number",
+            "description": "When the curve was fitted with excludeOutliers: how far the yield of the bond is from the curve\r\nfitted without it, in band-widths of the bond. A bond further away than the outlier threshold of the curve is flagged as an outlier.\r\nFor a bond with no band, or one narrower than a basis point, the unit is the standard deviation the\r\ndistance would have by chance, given the scatter of the bonds about the curve.",
+            "format": "double",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "How well a curve fitted to bonds prices one of them."
+      },
+      "BuiltCurveFitDiagnostics": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "type": "string",
+            "description": "The form of the fitted curve: PenalisedSpline or NelsonSiegelSvensson.",
+            "nullable": true
+          },
+          "smoothingLevel": {
+            "type": "number",
+            "description": "The smoothing level the curve was fitted at. Zero for NelsonSiegelSvensson, which has none.",
+            "format": "double"
+          },
+          "rmsYieldError": {
+            "type": "number",
+            "description": "The root-mean-square of the yield residuals of the bonds in the fit, as a decimal: 0.0001 is one basis point.\r\nA bond flagged as an outlier is not counted; its own residual is reported with the bond.",
+            "format": "double"
+          },
+          "maxYieldError": {
+            "type": "number",
+            "description": "The largest yield residual of any bond in the fit, ignoring its sign, as a decimal.\r\nA bond flagged as an outlier is not counted; its own residual is reported with the bond.",
+            "format": "double"
+          },
+          "iterations": {
+            "type": "integer",
+            "description": "The number of solver iterations the fit took.",
+            "format": "int32"
+          },
+          "roughness": {
+            "type": "number",
+            "description": "The roughness of the fitted forward rates: the integral of the square of their second derivative.",
+            "format": "double"
+          },
+          "outlierCapReached": {
+            "type": "boolean",
+            "description": "True when the curve was fitted with excludeOutliers and the flagging of outliers stopped at its cap of one\r\nbond in five while another bond was still beyond the outlier threshold. That bond is in the fit."
+          },
+          "convergenceSpeed": {
+            "type": "number",
+            "description": "The Smith-Wilson convergence speed used, when the curve is extrapolated by Smith-Wilson.",
+            "format": "double",
+            "nullable": true
+          },
+          "bonds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BuiltCurveBondFit"
+            },
+            "description": "The fit of each bond, in the order of the constituents of the curve.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "How well a curve fitted to bonds fits them."
       },
       "BuiltCurveInputDiagnostic": {
         "type": "object",
@@ -228850,10 +229627,11 @@
               "EquityCurveByPricesData",
               "ConstantVolatilitySurface",
               "InflationCurveData",
-              "SpreadCurveData"
+              "SpreadCurveData",
+              "BondCurveData"
             ],
             "type": "string",
-            "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData."
+            "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData, BondCurveData."
           }
         },
         "additionalProperties": false,
@@ -231199,10 +231977,11 @@
                   "EquityCurveByPricesData",
                   "ConstantVolatilitySurface",
                   "InflationCurveData",
-                  "SpreadCurveData"
+                  "SpreadCurveData",
+                  "BondCurveData"
                 ],
                 "type": "string",
-                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData."
+                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData, BondCurveData."
               }
             }
           }
@@ -234685,10 +235464,11 @@
                   "EquityCurveByPricesData",
                   "ConstantVolatilitySurface",
                   "InflationCurveData",
-                  "SpreadCurveData"
+                  "SpreadCurveData",
+                  "BondCurveData"
                 ],
                 "type": "string",
-                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData."
+                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData, BondCurveData."
               }
             }
           }
@@ -238987,10 +239767,11 @@
                   "EquityCurveByPricesData",
                   "ConstantVolatilitySurface",
                   "InflationCurveData",
-                  "SpreadCurveData"
+                  "SpreadCurveData",
+                  "BondCurveData"
                 ],
                 "type": "string",
-                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData."
+                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData, BondCurveData."
               }
             }
           }
@@ -241487,10 +242268,11 @@
                   "EquityCurveByPricesData",
                   "ConstantVolatilitySurface",
                   "InflationCurveData",
-                  "SpreadCurveData"
+                  "SpreadCurveData",
+                  "BondCurveData"
                 ],
                 "type": "string",
-                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData."
+                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData, BondCurveData."
               }
             }
           }
@@ -242049,10 +242831,11 @@
                   "EquityCurveByPricesData",
                   "ConstantVolatilitySurface",
                   "InflationCurveData",
-                  "SpreadCurveData"
+                  "SpreadCurveData",
+                  "BondCurveData"
                 ],
                 "type": "string",
-                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData."
+                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData, BondCurveData."
               }
             }
           }
@@ -253603,10 +254386,11 @@
                   "EquityCurveByPricesData",
                   "ConstantVolatilitySurface",
                   "InflationCurveData",
-                  "SpreadCurveData"
+                  "SpreadCurveData",
+                  "BondCurveData"
                 ],
                 "type": "string",
-                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData."
+                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData, BondCurveData."
               }
             }
           }
@@ -253688,10 +254472,11 @@
                   "EquityCurveByPricesData",
                   "ConstantVolatilitySurface",
                   "InflationCurveData",
-                  "SpreadCurveData"
+                  "SpreadCurveData",
+                  "BondCurveData"
                 ],
                 "type": "string",
-                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData."
+                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData, BondCurveData."
               }
             }
           }
@@ -253845,10 +254630,11 @@
                   "EquityCurveByPricesData",
                   "ConstantVolatilitySurface",
                   "InflationCurveData",
-                  "SpreadCurveData"
+                  "SpreadCurveData",
+                  "BondCurveData"
                 ],
                 "type": "string",
-                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData."
+                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData, BondCurveData."
               }
             }
           }
@@ -254231,10 +255017,11 @@
                   "EquityCurveByPricesData",
                   "ConstantVolatilitySurface",
                   "InflationCurveData",
-                  "SpreadCurveData"
+                  "SpreadCurveData",
+                  "BondCurveData"
                 ],
                 "type": "string",
-                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData."
+                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData, BondCurveData."
               }
             }
           }
@@ -254334,10 +255121,11 @@
                   "EquityCurveByPricesData",
                   "ConstantVolatilitySurface",
                   "InflationCurveData",
-                  "SpreadCurveData"
+                  "SpreadCurveData",
+                  "BondCurveData"
                 ],
                 "type": "string",
-                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData."
+                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData, BondCurveData."
               }
             }
           }
@@ -254852,10 +255640,11 @@
                   "EquityCurveByPricesData",
                   "ConstantVolatilitySurface",
                   "InflationCurveData",
-                  "SpreadCurveData"
+                  "SpreadCurveData",
+                  "BondCurveData"
                 ],
                 "type": "string",
-                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData."
+                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData, BondCurveData."
               }
             }
           }
@@ -257428,10 +258217,11 @@
                   "EquityCurveByPricesData",
                   "ConstantVolatilitySurface",
                   "InflationCurveData",
-                  "SpreadCurveData"
+                  "SpreadCurveData",
+                  "BondCurveData"
                 ],
                 "type": "string",
-                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData."
+                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData, BondCurveData."
               }
             }
           }
@@ -262280,10 +263070,11 @@
                   "EquityCurveByPricesData",
                   "ConstantVolatilitySurface",
                   "InflationCurveData",
-                  "SpreadCurveData"
+                  "SpreadCurveData",
+                  "BondCurveData"
                 ],
                 "type": "string",
-                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData."
+                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData, BondCurveData."
               }
             }
           }
@@ -265789,10 +266580,11 @@
           "marketDataOptionsType": {
             "enum": [
               "CurveOptions",
-              "VolCubeOptions"
+              "VolCubeOptions",
+              "BondCurveOptions"
             ],
             "type": "string",
-            "description": "Available values: CurveOptions, VolCubeOptions. Available values: CurveOptions, VolCubeOptions."
+            "description": "Available values: CurveOptions, VolCubeOptions, BondCurveOptions. Available values: CurveOptions, VolCubeOptions, BondCurveOptions."
           }
         },
         "additionalProperties": false,
@@ -269431,10 +270223,11 @@
                   "EquityCurveByPricesData",
                   "ConstantVolatilitySurface",
                   "InflationCurveData",
-                  "SpreadCurveData"
+                  "SpreadCurveData",
+                  "BondCurveData"
                 ],
                 "type": "string",
-                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData."
+                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData, BondCurveData."
               }
             }
           }
@@ -296995,10 +297788,11 @@
                   "EquityCurveByPricesData",
                   "ConstantVolatilitySurface",
                   "InflationCurveData",
-                  "SpreadCurveData"
+                  "SpreadCurveData",
+                  "BondCurveData"
                 ],
                 "type": "string",
-                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData."
+                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData, BondCurveData."
               }
             }
           }
@@ -313209,10 +314003,11 @@
                   "EquityCurveByPricesData",
                   "ConstantVolatilitySurface",
                   "InflationCurveData",
-                  "SpreadCurveData"
+                  "SpreadCurveData",
+                  "BondCurveData"
                 ],
                 "type": "string",
-                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData."
+                "description": "Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData, BondCurveData."
               }
             }
           }
