@@ -9,7 +9,7 @@
       "url": "https://www.finbourne.com",
       "email": "info@finbourne.com"
     },
-    "version": "2.0.1803",
+    "version": "2.0.1804",
     "x-logo": {
       "url": "https://www.lusid.com/app/assets/logo_white.png",
       "backgroundColor": "#415464"
@@ -267297,6 +267297,14 @@
             },
             "description": "The stored spread curves to add to the rates curve this rule selects, in order. Valuation and risk are\r\nthen computed on the sum, for the instruments this rule applies to.\r\nOptional. It is only valid on a rule whose key selects a rates curve, i.e. a key that starts with \"Rates.\".\r\nIf given it must name at least one spread curve. A single spread curve may be of any kind. More than one\r\ncan be added together only when each is a ZeroRate spread with Continuous compounding.",
             "nullable": true
+          },
+          "quoteMetadataFilters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/QuoteMetadataFilter"
+            },
+            "description": "Optional filters on quote metadata, at most 5. When given, the rule uses the latest quote in its quote interval only\r\nif that quote passes every filter; otherwise the rule has found no quote and the next rule is tried.\r\nA quote with no value for a filtered field does not pass. A field that is not declared in the Quote market data\r\nfield configuration fails the rule for every dependency it would serve, and the next rule is tried.\r\nOnly valid on a rule whose Key starts with \"Quote.\" and whose SourceSystem is \"Lusid\".\r\nWhen the recipe sets Market.Options.DefaultScope, the default rule LUSID adds behind the recipe's rules carries\r\nno filters, so it can serve a quote that a filtered rule on the same series rejected. Leave DefaultScope unset\r\nin a recipe that must never use a quote that does not pass.",
+            "nullable": true
           }
         },
         "additionalProperties": false,
@@ -267461,6 +267469,14 @@
               "$ref": "#/components/schemas/SpreadCurveReference"
             },
             "description": "The stored spread curves to add to the rates curve this rule selects, in order. Valuation and risk are\r\nthen computed on the sum, for the instruments this rule applies to.\r\nOptional. It is only valid on a rule whose key selects a rates curve, i.e. a key that starts with \"Rates.\".\r\nIf given it must name at least one spread curve. A single spread curve may be of any kind. More than one\r\ncan be added together only when each is a ZeroRate spread with Continuous compounding.",
+            "nullable": true
+          },
+          "quoteMetadataFilters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/QuoteMetadataFilter"
+            },
+            "description": "Optional filters on quote metadata, at most 5. When given, the rule uses the latest quote in its quote interval only\r\nif that quote passes every filter; otherwise the rule has found no quote and the next rule is tried.\r\nA quote with no value for a filtered field does not pass. A field that is not declared in the Quote market data\r\nfield configuration fails the rule for every dependency it would serve, and the next rule is tried.\r\nOnly valid on a rule whose Key starts with \"Quote.\" and whose SourceSystem is \"Lusid\".\r\nWhen the recipe sets Market.Options.DefaultScope, the default rule LUSID adds behind the recipe's rules carries\r\nno filters, so it can serve a quote that a filtered rule on the same series rejected. Leave DefaultScope unset\r\nin a recipe that must never use a quote that does not pass.",
             "nullable": true
           }
         },
@@ -273454,6 +273470,9 @@
           },
           "custodianAccountId": {
             "$ref": "#/components/schemas/ResourceId"
+          },
+          "cashCustodianAccountId": {
+            "$ref": "#/components/schemas/ResourceId"
           }
         },
         "additionalProperties": false,
@@ -273534,6 +273553,9 @@
             "nullable": true
           },
           "custodianAccountId": {
+            "$ref": "#/components/schemas/ResourceId"
+          },
+          "cashCustodianAccountId": {
             "$ref": "#/components/schemas/ResourceId"
           },
           "precedesEvent": {
@@ -286685,6 +286707,44 @@
         "additionalProperties": false,
         "description": "The unique identifier of the quote."
       },
+      "QuoteMetadataFilter": {
+        "required": [
+          "field",
+          "operator"
+        ],
+        "type": "object",
+        "properties": {
+          "field": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string",
+            "description": "The name of a metadata field declared in the Quote market data field configuration.\r\nThe name is matched exactly, including case."
+          },
+          "operator": {
+            "maxLength": 2,
+            "minLength": 2,
+            "type": "string",
+            "description": "How the quote's value for the field is compared: 'eq' requires it to equal Value, and 'in' requires it\r\nto equal one of Values. A quote with no value for the field does not match."
+          },
+          "value": {
+            "maxLength": 256,
+            "minLength": 0,
+            "type": "string",
+            "description": "The required value when Operator is 'eq'. Compared exactly, including case. Not given when Operator is 'in'.",
+            "nullable": true
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The accepted values when Operator is 'in', at most 20. Compared exactly, including case. Not given when Operator is 'eq'.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Restricts a market data rule to quotes whose metadata field holds a required value.\r\nThe rule reads the latest quote in its quote interval as usual. When that quote does not pass the filter,\r\nthe rule has found no quote and the next rule is tried."
+      },
       "QuoteSeriesId": {
         "required": [
           "field",
@@ -299638,6 +299698,9 @@
             "nullable": true
           },
           "custodianAccountId": {
+            "$ref": "#/components/schemas/ResourceId"
+          },
+          "cashCustodianAccountId": {
             "$ref": "#/components/schemas/ResourceId"
           }
         },

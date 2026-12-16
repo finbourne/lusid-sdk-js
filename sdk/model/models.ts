@@ -1445,6 +1445,7 @@ export * from './quoteActivityAllOf';
 export * from './quoteDependency';
 export * from './quoteDependencyAllOf';
 export * from './quoteId';
+export * from './quoteMetadataFilter';
 export * from './quoteSeriesId';
 export * from './rateBreakdownComponent';
 export * from './rateCurveShiftDefinition';
@@ -3540,6 +3541,7 @@ import { QuoteActivityAllOf } from './quoteActivityAllOf';
 import { QuoteDependency } from './quoteDependency';
 import { QuoteDependencyAllOf } from './quoteDependencyAllOf';
 import { QuoteId } from './quoteId';
+import { QuoteMetadataFilter } from './quoteMetadataFilter';
 import { QuoteSeriesId } from './quoteSeriesId';
 import { RateBreakdownComponent } from './rateBreakdownComponent';
 import { RateCurveShiftDefinition } from './rateCurveShiftDefinition';
@@ -6419,6 +6421,7 @@ let typeMap: {[index: string]: any} = {
     "QuoteDependency": QuoteDependency,
     "QuoteDependencyAllOf": QuoteDependencyAllOf,
     "QuoteId": QuoteId,
+    "QuoteMetadataFilter": QuoteMetadataFilter,
     "QuoteSeriesId": QuoteSeriesId,
     "RateBreakdownComponent": RateBreakdownComponent,
     "RateCurveShiftDefinition": RateCurveShiftDefinition,
