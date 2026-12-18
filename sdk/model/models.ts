@@ -65,6 +65,7 @@ export * from './allocationBasisRule';
 export * from './allocationEvent';
 export * from './allocationEventBasisDiagnostics';
 export * from './allocationEventBasisWarning';
+export * from './allocationEventBatchReceiptRequest';
 export * from './allocationEventBookRequest';
 export * from './allocationEventBookingError';
 export * from './allocationEventBookingWarning';
@@ -1249,6 +1250,7 @@ export * from './pagedResourceListOfSequenceDefinition';
 export * from './pagedResourceListOfStagedModification';
 export * from './pagedResourceListOfStagedModificationsRequestedChangeInterval';
 export * from './pagedResourceListOfStagingRuleSet';
+export * from './pagedResourceListOfTaxChange';
 export * from './pagedResourceListOfTransactionTemplate';
 export * from './pagedResourceListOfTransactionTemplateSpecification';
 export * from './pagedResourceListOfTranslationScriptId';
@@ -1589,8 +1591,10 @@ export * from './resourceListOfSideDefinition';
 export * from './resourceListOfString';
 export * from './resourceListOfTaxClassification';
 export * from './resourceListOfTaxClassificationExceptionRecord';
+export * from './resourceListOfTaxClient';
 export * from './resourceListOfTaxExceptionItem';
 export * from './resourceListOfTaxProvision';
+export * from './resourceListOfTaxTakeOnLoadedRecord';
 export * from './resourceListOfTransaction';
 export * from './resourceListOfTransactionFeeType';
 export * from './resourceListOfTransactionSettlementInstruction';
@@ -1695,6 +1699,7 @@ export * from './settlementInstructionRequest';
 export * from './settlementInstructionWithTransaction';
 export * from './settlementProblem';
 export * from './settlementSchedule';
+export * from './settlementToleranceInForce';
 export * from './settlementToleranceOutcome';
 export * from './shareClass';
 export * from './shareClassAmount';
@@ -1757,6 +1762,7 @@ export * from './storedOverrideDefinition';
 export * from './strategy';
 export * from './stringComplianceParameter';
 export * from './stringList';
+export * from './stringListAllOf';
 export * from './stringListComplianceParameter';
 export * from './stringMapList';
 export * from './stringMapListAllOf';
@@ -1790,6 +1796,9 @@ export * from './swingTriggerEvaluation';
 export * from './targetTaxLot';
 export * from './targetTaxLotRequest';
 export * from './taxAccountingPeriod';
+export * from './taxChange';
+export * from './taxChangeCause';
+export * from './taxChangeField';
 export * from './taxClassification';
 export * from './taxClassificationDecisionStep';
 export * from './taxClassificationDetail';
@@ -1797,6 +1806,7 @@ export * from './taxClassificationException';
 export * from './taxClassificationExceptionRecord';
 export * from './taxClassificationFieldVersion';
 export * from './taxClassificationInputs';
+export * from './taxClient';
 export * from './taxDeemedDisposalResponse';
 export * from './taxDeemedDisposalsResponse';
 export * from './taxExceptionItem';
@@ -1804,6 +1814,13 @@ export * from './taxExceptionRootCause';
 export * from './taxFundReconciliationHoldingResponse';
 export * from './taxFundReconciliationProxyRow';
 export * from './taxFundReconciliationResponse';
+export * from './taxLateChangeAcknowledgement';
+export * from './taxLateChangeCorrectionLine';
+export * from './taxLateChangeCorrections';
+export * from './taxLateChangeFigure';
+export * from './taxLateChangeImpact';
+export * from './taxLateChangeItemCount';
+export * from './taxLateTransaction';
 export * from './taxLedgerReconciliationHoldingResponse';
 export * from './taxLedgerReconciliationResponse';
 export * from './taxPortfolioSyncStatus';
@@ -1821,6 +1838,12 @@ export * from './taxReturnTransitionRequest';
 export * from './taxReturnVintage';
 export * from './taxReturnWorkflowStep';
 export * from './taxSyncStatus';
+export * from './taxTakeOnCheckRecordRow';
+export * from './taxTakeOnCheckResponse';
+export * from './taxTakeOnCheckRow';
+export * from './taxTakeOnCheckSummary';
+export * from './taxTakeOnLoadedRecord';
+export * from './taxTakeOnReconciliationResponse';
 export * from './templateField';
 export * from './tenderEvent';
 export * from './tenderEventAllOf';
@@ -2056,7 +2079,9 @@ export * from './withholdingTaxClaim';
 export * from './withholdingTaxClaimDeadline';
 export * from './withholdingTaxClaimFutureBooking';
 export * from './withholdingTaxClaimInstruction';
+export * from './withholdingTaxClaimInstructionPart';
 export * from './withholdingTaxClaimPart';
+export * from './withholdingTaxClaimYearEnd';
 export * from './withholdingTaxConfiguration';
 export * from './withholdingTaxDataset';
 export * from './withholdingTaxDatasetDefinitions';
@@ -2161,6 +2186,7 @@ import { AllocationBasisRule } from './allocationBasisRule';
 import { AllocationEvent } from './allocationEvent';
 import { AllocationEventBasisDiagnostics } from './allocationEventBasisDiagnostics';
 import { AllocationEventBasisWarning } from './allocationEventBasisWarning';
+import { AllocationEventBatchReceiptRequest } from './allocationEventBatchReceiptRequest';
 import { AllocationEventBookRequest } from './allocationEventBookRequest';
 import { AllocationEventBookingError } from './allocationEventBookingError';
 import { AllocationEventBookingWarning } from './allocationEventBookingWarning';
@@ -3345,6 +3371,7 @@ import { PagedResourceListOfSequenceDefinition } from './pagedResourceListOfSequ
 import { PagedResourceListOfStagedModification } from './pagedResourceListOfStagedModification';
 import { PagedResourceListOfStagedModificationsRequestedChangeInterval } from './pagedResourceListOfStagedModificationsRequestedChangeInterval';
 import { PagedResourceListOfStagingRuleSet } from './pagedResourceListOfStagingRuleSet';
+import { PagedResourceListOfTaxChange } from './pagedResourceListOfTaxChange';
 import { PagedResourceListOfTransactionTemplate } from './pagedResourceListOfTransactionTemplate';
 import { PagedResourceListOfTransactionTemplateSpecification } from './pagedResourceListOfTransactionTemplateSpecification';
 import { PagedResourceListOfTranslationScriptId } from './pagedResourceListOfTranslationScriptId';
@@ -3685,8 +3712,10 @@ import { ResourceListOfSideDefinition } from './resourceListOfSideDefinition';
 import { ResourceListOfString } from './resourceListOfString';
 import { ResourceListOfTaxClassification } from './resourceListOfTaxClassification';
 import { ResourceListOfTaxClassificationExceptionRecord } from './resourceListOfTaxClassificationExceptionRecord';
+import { ResourceListOfTaxClient } from './resourceListOfTaxClient';
 import { ResourceListOfTaxExceptionItem } from './resourceListOfTaxExceptionItem';
 import { ResourceListOfTaxProvision } from './resourceListOfTaxProvision';
+import { ResourceListOfTaxTakeOnLoadedRecord } from './resourceListOfTaxTakeOnLoadedRecord';
 import { ResourceListOfTransaction } from './resourceListOfTransaction';
 import { ResourceListOfTransactionFeeType } from './resourceListOfTransactionFeeType';
 import { ResourceListOfTransactionSettlementInstruction } from './resourceListOfTransactionSettlementInstruction';
@@ -3791,6 +3820,7 @@ import { SettlementInstructionRequest } from './settlementInstructionRequest';
 import { SettlementInstructionWithTransaction } from './settlementInstructionWithTransaction';
 import { SettlementProblem } from './settlementProblem';
 import { SettlementSchedule } from './settlementSchedule';
+import { SettlementToleranceInForce } from './settlementToleranceInForce';
 import { SettlementToleranceOutcome } from './settlementToleranceOutcome';
 import { ShareClass } from './shareClass';
 import { ShareClassAmount } from './shareClassAmount';
@@ -3853,6 +3883,7 @@ import { StoredOverrideDefinition } from './storedOverrideDefinition';
 import { Strategy } from './strategy';
 import { StringComplianceParameter } from './stringComplianceParameter';
 import { StringList } from './stringList';
+import { StringListAllOf } from './stringListAllOf';
 import { StringListComplianceParameter } from './stringListComplianceParameter';
 import { StringMapList } from './stringMapList';
 import { StringMapListAllOf } from './stringMapListAllOf';
@@ -3886,6 +3917,9 @@ import { SwingTriggerEvaluation } from './swingTriggerEvaluation';
 import { TargetTaxLot } from './targetTaxLot';
 import { TargetTaxLotRequest } from './targetTaxLotRequest';
 import { TaxAccountingPeriod } from './taxAccountingPeriod';
+import { TaxChange } from './taxChange';
+import { TaxChangeCause } from './taxChangeCause';
+import { TaxChangeField } from './taxChangeField';
 import { TaxClassification } from './taxClassification';
 import { TaxClassificationDecisionStep } from './taxClassificationDecisionStep';
 import { TaxClassificationDetail } from './taxClassificationDetail';
@@ -3893,6 +3927,7 @@ import { TaxClassificationException } from './taxClassificationException';
 import { TaxClassificationExceptionRecord } from './taxClassificationExceptionRecord';
 import { TaxClassificationFieldVersion } from './taxClassificationFieldVersion';
 import { TaxClassificationInputs } from './taxClassificationInputs';
+import { TaxClient } from './taxClient';
 import { TaxDeemedDisposalResponse } from './taxDeemedDisposalResponse';
 import { TaxDeemedDisposalsResponse } from './taxDeemedDisposalsResponse';
 import { TaxExceptionItem } from './taxExceptionItem';
@@ -3900,6 +3935,13 @@ import { TaxExceptionRootCause } from './taxExceptionRootCause';
 import { TaxFundReconciliationHoldingResponse } from './taxFundReconciliationHoldingResponse';
 import { TaxFundReconciliationProxyRow } from './taxFundReconciliationProxyRow';
 import { TaxFundReconciliationResponse } from './taxFundReconciliationResponse';
+import { TaxLateChangeAcknowledgement } from './taxLateChangeAcknowledgement';
+import { TaxLateChangeCorrectionLine } from './taxLateChangeCorrectionLine';
+import { TaxLateChangeCorrections } from './taxLateChangeCorrections';
+import { TaxLateChangeFigure } from './taxLateChangeFigure';
+import { TaxLateChangeImpact } from './taxLateChangeImpact';
+import { TaxLateChangeItemCount } from './taxLateChangeItemCount';
+import { TaxLateTransaction } from './taxLateTransaction';
 import { TaxLedgerReconciliationHoldingResponse } from './taxLedgerReconciliationHoldingResponse';
 import { TaxLedgerReconciliationResponse } from './taxLedgerReconciliationResponse';
 import { TaxPortfolioSyncStatus } from './taxPortfolioSyncStatus';
@@ -3917,6 +3959,12 @@ import { TaxReturnTransitionRequest } from './taxReturnTransitionRequest';
 import { TaxReturnVintage } from './taxReturnVintage';
 import { TaxReturnWorkflowStep } from './taxReturnWorkflowStep';
 import { TaxSyncStatus } from './taxSyncStatus';
+import { TaxTakeOnCheckRecordRow } from './taxTakeOnCheckRecordRow';
+import { TaxTakeOnCheckResponse } from './taxTakeOnCheckResponse';
+import { TaxTakeOnCheckRow } from './taxTakeOnCheckRow';
+import { TaxTakeOnCheckSummary } from './taxTakeOnCheckSummary';
+import { TaxTakeOnLoadedRecord } from './taxTakeOnLoadedRecord';
+import { TaxTakeOnReconciliationResponse } from './taxTakeOnReconciliationResponse';
 import { TemplateField } from './templateField';
 import { TenderEvent } from './tenderEvent';
 import { TenderEventAllOf } from './tenderEventAllOf';
@@ -4152,7 +4200,9 @@ import { WithholdingTaxClaim } from './withholdingTaxClaim';
 import { WithholdingTaxClaimDeadline } from './withholdingTaxClaimDeadline';
 import { WithholdingTaxClaimFutureBooking } from './withholdingTaxClaimFutureBooking';
 import { WithholdingTaxClaimInstruction } from './withholdingTaxClaimInstruction';
+import { WithholdingTaxClaimInstructionPart } from './withholdingTaxClaimInstructionPart';
 import { WithholdingTaxClaimPart } from './withholdingTaxClaimPart';
+import { WithholdingTaxClaimYearEnd } from './withholdingTaxClaimYearEnd';
 import { WithholdingTaxConfiguration } from './withholdingTaxConfiguration';
 import { WithholdingTaxDataset } from './withholdingTaxDataset';
 import { WithholdingTaxDatasetDefinitions } from './withholdingTaxDatasetDefinitions';
@@ -4913,6 +4963,7 @@ let enumsMap: {[index: string]: any} = {
         "StockSplitEventAllOf.InstrumentEventTypeEnum": StockSplitEventAllOf.InstrumentEventTypeEnum,
         "StringComplianceParameter.ComplianceParameterTypeEnum": StringComplianceParameter.ComplianceParameterTypeEnum,
         "StringList.ReferenceListTypeEnum": StringList.ReferenceListTypeEnum,
+        "StringListAllOf.ReferenceListTypeEnum": StringListAllOf.ReferenceListTypeEnum,
         "StringListComplianceParameter.ComplianceParameterTypeEnum": StringListComplianceParameter.ComplianceParameterTypeEnum,
         "StringMapList.ReferenceListTypeEnum": StringMapList.ReferenceListTypeEnum,
         "StringMapListAllOf.ReferenceListTypeEnum": StringMapListAllOf.ReferenceListTypeEnum,
@@ -5042,6 +5093,7 @@ let typeMap: {[index: string]: any} = {
     "AllocationEvent": AllocationEvent,
     "AllocationEventBasisDiagnostics": AllocationEventBasisDiagnostics,
     "AllocationEventBasisWarning": AllocationEventBasisWarning,
+    "AllocationEventBatchReceiptRequest": AllocationEventBatchReceiptRequest,
     "AllocationEventBookRequest": AllocationEventBookRequest,
     "AllocationEventBookingError": AllocationEventBookingError,
     "AllocationEventBookingWarning": AllocationEventBookingWarning,
@@ -6225,6 +6277,7 @@ let typeMap: {[index: string]: any} = {
     "PagedResourceListOfStagedModification": PagedResourceListOfStagedModification,
     "PagedResourceListOfStagedModificationsRequestedChangeInterval": PagedResourceListOfStagedModificationsRequestedChangeInterval,
     "PagedResourceListOfStagingRuleSet": PagedResourceListOfStagingRuleSet,
+    "PagedResourceListOfTaxChange": PagedResourceListOfTaxChange,
     "PagedResourceListOfTransactionTemplate": PagedResourceListOfTransactionTemplate,
     "PagedResourceListOfTransactionTemplateSpecification": PagedResourceListOfTransactionTemplateSpecification,
     "PagedResourceListOfTranslationScriptId": PagedResourceListOfTranslationScriptId,
@@ -6565,8 +6618,10 @@ let typeMap: {[index: string]: any} = {
     "ResourceListOfString": ResourceListOfString,
     "ResourceListOfTaxClassification": ResourceListOfTaxClassification,
     "ResourceListOfTaxClassificationExceptionRecord": ResourceListOfTaxClassificationExceptionRecord,
+    "ResourceListOfTaxClient": ResourceListOfTaxClient,
     "ResourceListOfTaxExceptionItem": ResourceListOfTaxExceptionItem,
     "ResourceListOfTaxProvision": ResourceListOfTaxProvision,
+    "ResourceListOfTaxTakeOnLoadedRecord": ResourceListOfTaxTakeOnLoadedRecord,
     "ResourceListOfTransaction": ResourceListOfTransaction,
     "ResourceListOfTransactionFeeType": ResourceListOfTransactionFeeType,
     "ResourceListOfTransactionSettlementInstruction": ResourceListOfTransactionSettlementInstruction,
@@ -6671,6 +6726,7 @@ let typeMap: {[index: string]: any} = {
     "SettlementInstructionWithTransaction": SettlementInstructionWithTransaction,
     "SettlementProblem": SettlementProblem,
     "SettlementSchedule": SettlementSchedule,
+    "SettlementToleranceInForce": SettlementToleranceInForce,
     "SettlementToleranceOutcome": SettlementToleranceOutcome,
     "ShareClass": ShareClass,
     "ShareClassAmount": ShareClassAmount,
@@ -6733,6 +6789,7 @@ let typeMap: {[index: string]: any} = {
     "Strategy": Strategy,
     "StringComplianceParameter": StringComplianceParameter,
     "StringList": StringList,
+    "StringListAllOf": StringListAllOf,
     "StringListComplianceParameter": StringListComplianceParameter,
     "StringMapList": StringMapList,
     "StringMapListAllOf": StringMapListAllOf,
@@ -6766,6 +6823,9 @@ let typeMap: {[index: string]: any} = {
     "TargetTaxLot": TargetTaxLot,
     "TargetTaxLotRequest": TargetTaxLotRequest,
     "TaxAccountingPeriod": TaxAccountingPeriod,
+    "TaxChange": TaxChange,
+    "TaxChangeCause": TaxChangeCause,
+    "TaxChangeField": TaxChangeField,
     "TaxClassification": TaxClassification,
     "TaxClassificationDecisionStep": TaxClassificationDecisionStep,
     "TaxClassificationDetail": TaxClassificationDetail,
@@ -6773,6 +6833,7 @@ let typeMap: {[index: string]: any} = {
     "TaxClassificationExceptionRecord": TaxClassificationExceptionRecord,
     "TaxClassificationFieldVersion": TaxClassificationFieldVersion,
     "TaxClassificationInputs": TaxClassificationInputs,
+    "TaxClient": TaxClient,
     "TaxDeemedDisposalResponse": TaxDeemedDisposalResponse,
     "TaxDeemedDisposalsResponse": TaxDeemedDisposalsResponse,
     "TaxExceptionItem": TaxExceptionItem,
@@ -6780,6 +6841,13 @@ let typeMap: {[index: string]: any} = {
     "TaxFundReconciliationHoldingResponse": TaxFundReconciliationHoldingResponse,
     "TaxFundReconciliationProxyRow": TaxFundReconciliationProxyRow,
     "TaxFundReconciliationResponse": TaxFundReconciliationResponse,
+    "TaxLateChangeAcknowledgement": TaxLateChangeAcknowledgement,
+    "TaxLateChangeCorrectionLine": TaxLateChangeCorrectionLine,
+    "TaxLateChangeCorrections": TaxLateChangeCorrections,
+    "TaxLateChangeFigure": TaxLateChangeFigure,
+    "TaxLateChangeImpact": TaxLateChangeImpact,
+    "TaxLateChangeItemCount": TaxLateChangeItemCount,
+    "TaxLateTransaction": TaxLateTransaction,
     "TaxLedgerReconciliationHoldingResponse": TaxLedgerReconciliationHoldingResponse,
     "TaxLedgerReconciliationResponse": TaxLedgerReconciliationResponse,
     "TaxPortfolioSyncStatus": TaxPortfolioSyncStatus,
@@ -6797,6 +6865,12 @@ let typeMap: {[index: string]: any} = {
     "TaxReturnVintage": TaxReturnVintage,
     "TaxReturnWorkflowStep": TaxReturnWorkflowStep,
     "TaxSyncStatus": TaxSyncStatus,
+    "TaxTakeOnCheckRecordRow": TaxTakeOnCheckRecordRow,
+    "TaxTakeOnCheckResponse": TaxTakeOnCheckResponse,
+    "TaxTakeOnCheckRow": TaxTakeOnCheckRow,
+    "TaxTakeOnCheckSummary": TaxTakeOnCheckSummary,
+    "TaxTakeOnLoadedRecord": TaxTakeOnLoadedRecord,
+    "TaxTakeOnReconciliationResponse": TaxTakeOnReconciliationResponse,
     "TemplateField": TemplateField,
     "TenderEvent": TenderEvent,
     "TenderEventAllOf": TenderEventAllOf,
@@ -7031,7 +7105,9 @@ let typeMap: {[index: string]: any} = {
     "WithholdingTaxClaimDeadline": WithholdingTaxClaimDeadline,
     "WithholdingTaxClaimFutureBooking": WithholdingTaxClaimFutureBooking,
     "WithholdingTaxClaimInstruction": WithholdingTaxClaimInstruction,
+    "WithholdingTaxClaimInstructionPart": WithholdingTaxClaimInstructionPart,
     "WithholdingTaxClaimPart": WithholdingTaxClaimPart,
+    "WithholdingTaxClaimYearEnd": WithholdingTaxClaimYearEnd,
     "WithholdingTaxConfiguration": WithholdingTaxConfiguration,
     "WithholdingTaxDataset": WithholdingTaxDataset,
     "WithholdingTaxDatasetDefinitions": WithholdingTaxDatasetDefinitions,
