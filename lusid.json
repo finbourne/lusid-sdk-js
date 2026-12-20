@@ -9,7 +9,7 @@
       "url": "https://www.finbourne.com",
       "email": "info@finbourne.com"
     },
-    "version": "2.0.1805",
+    "version": "2.0.1806",
     "x-logo": {
       "url": "https://www.lusid.com/app/assets/logo_white.png",
       "backgroundColor": "#415464"
@@ -67702,7 +67702,7 @@
           "Funds"
         ],
         "summary": "[EARLY ACCESS] ListTaxChanges: [EARLY ACCESS] ListTaxChanges: List what changed in the tax records of a Fund between two asAt times.",
-        "description": "Compares the tax records of one tax period as they stood at fromAsAt with how they stand at toAsAt, and returns one row for each item that differs: a return line, a provision, a pool record, a holding, a disposal match or a classification. Each row carries the item's figures at both asAt times, the tax period and whether its return was Final at toAsAt, and the changes written between the two asAt times that explain it. Where no cause can be attributed the causes are empty, and where several changes explain a row all of them are returned. Pass level and itemId to compare one item. A Fund outside the UK chargeable gains regime has no rows. The two asAt times may be at most 31 days apart, and a read that finds more than 2,000 changed items is refused: narrow it with level, cause or itemId. A read is also refused where the provisions of more than 12 valuation points may have changed between the two asAt times and are not approved, since each of those is computed again from the Fund's records: bring the two asAt times closer together, or pass a level other than Provision. An instrument event is read only where the Fund holds or has traded its instrument. An event on an instrument held only through holdings adjustments and no longer held at the period end is not read, nor is an event a corporate action source inherits from another source: neither is named as a cause, and a provision changed only by one is not listed.",
+        "description": "Compares the tax records of one tax period as they stood at fromAsAt with how they stand at toAsAt, and returns one row for each item that differs: a return line, a provision, a pool record, a holding, a disposal match or a classification. Each row carries the item's figures at both asAt times, the tax period and whether its return was Final at toAsAt, and the changes written between the two asAt times that explain it. Where no cause can be attributed the causes are empty, and where several changes explain a row all of them are returned. Pass level and itemId to compare one item. A Fund outside the UK chargeable gains regime has no rows. The two asAt times may be at most 31 days apart, and a read that finds more than 2,000 changed items is refused: narrow it with level, cause or itemId. A read is also refused where the provisions of more than 12 valuation points may have changed between the two asAt times and are not approved, since each of those is computed again from the Fund's records: bring the two asAt times closer together, or pass a level other than Provision. An instrument event is read only where the Fund holds or has traded its instrument. An event on an instrument held only through holdings adjustments and no longer held at the period end is not read, nor is an event a corporate action source inherits from another source: neither is named as a cause, and a provision changed only by one is not listed. The rows of a list are kept for up to 10 minutes for the user who read them, so that its later pages do not read the Fund again: a change to what that user is entitled to read is applied to a list already started only after that time.",
         "operationId": "ListTaxChanges",
         "parameters": [
           {
@@ -69758,7 +69758,7 @@
           "Funds"
         ],
         "summary": "[EARLY ACCESS] GetTaxLateChangeImpact: [EARLY ACCESS] GetTaxLateChangeImpact: Get the impact of the changes made to a tax period after its tax return went Final.",
-        "description": "A late change is a transaction dated on or before the end of a tax period that is booked, amended or cancelled after the period's tax return went Final. This compares the tax records of the period as they stood when the return went Final with how they stand at asAt, and returns the return's headline figures before and after, the number of changed items at each level, the late transactions and instrument events behind the difference, and the reversal and true-up lines the ledger of the Tax NAV type has posted for them. The impactDigest identifies the late changes found, and stays the same at any later asAt until the period's records change again. A return that is not Final has no late changes: its status is returned with finalAsAt absent and everything else empty. The late transactions are those of the Fund's own portfolios. The return of a company also moves with a late transaction of one of its member funds, which shows in the figures and the changed items but is not listed. Where the provisions of more than 12 valuation points would have to be computed again they are left out of the comparison and provisionsCompared is false. A read that finds more than 2,000 changed items is refused. The correction lines are read from the ledger up to the time of the request, so the Fund must be able to be valued at that time.",
+        "description": "A late change is a transaction dated on or before the end of a tax period that is booked, amended or cancelled after the period's tax return went Final. This compares the tax records of the period as they stood when the return went Final with how they stand at asAt, and returns the return's headline figures before and after, the number of changed items at each level, the late transactions and instrument events behind the difference, and the reversal and true-up lines the ledger of the Tax NAV type has posted for them. The impactDigest identifies the late changes found, and stays the same at any later asAt until the period's records change again. A return that is not Final has no late changes: its status is returned with finalAsAt absent and everything else empty. The late transactions are those of the Fund's own portfolios. The return of a company also moves with a late transaction of one of its member funds, which shows in the figures and the changed items but is not listed. Where the provisions of more than 12 valuation points would have to be computed again they are left out of the comparison and provisionsCompared is false. A read that finds more than 2,000 changed items is refused. The correction lines are read from the ledger up to the time of the request, so the Fund must be able to be valued at that time. They are the ledger's reversal and true-up lines only. The change in the unrealised gain on the units a late disposal takes is not a correction line, so the ledger figure can move by less or more than the net total of the corrections.",
         "operationId": "GetTaxLateChangeImpact",
         "parameters": [
           {
@@ -71339,7 +71339,16 @@
                       "amount": 770
                     }
                   ],
-                  "syncBreakOpen": false
+                  "syncBreakOpen": false,
+                  "priorPeriodLines": [
+                    {
+                      "periodId": "2024",
+                      "lineA": 0,
+                      "lineD": -200,
+                      "lineLR": 0,
+                      "total": -200
+                    }
+                  ]
                 }
               },
               "application/json": {
@@ -71422,7 +71431,16 @@
                       "amount": 770
                     }
                   ],
-                  "syncBreakOpen": false
+                  "syncBreakOpen": false,
+                  "priorPeriodLines": [
+                    {
+                      "periodId": "2024",
+                      "lineA": 0,
+                      "lineD": -200,
+                      "lineLR": 0,
+                      "total": -200
+                    }
+                  ]
                 }
               },
               "text/json": {
@@ -71505,7 +71523,16 @@
                       "amount": 770
                     }
                   ],
-                  "syncBreakOpen": false
+                  "syncBreakOpen": false,
+                  "priorPeriodLines": [
+                    {
+                      "periodId": "2024",
+                      "lineA": 0,
+                      "lineD": -200,
+                      "lineLR": 0,
+                      "total": -200
+                    }
+                  ]
                 }
               }
             }
@@ -71724,7 +71751,16 @@
                       "amount": 770
                     }
                   ],
-                  "syncBreakOpen": false
+                  "syncBreakOpen": false,
+                  "priorPeriodLines": [
+                    {
+                      "periodId": "2024",
+                      "lineA": 0,
+                      "lineD": -200,
+                      "lineLR": 0,
+                      "total": -200
+                    }
+                  ]
                 }
               },
               "application/json": {
@@ -71807,7 +71843,16 @@
                       "amount": 770
                     }
                   ],
-                  "syncBreakOpen": false
+                  "syncBreakOpen": false,
+                  "priorPeriodLines": [
+                    {
+                      "periodId": "2024",
+                      "lineA": 0,
+                      "lineD": -200,
+                      "lineLR": 0,
+                      "total": -200
+                    }
+                  ]
                 }
               },
               "text/json": {
@@ -71890,7 +71935,16 @@
                       "amount": 770
                     }
                   ],
-                  "syncBreakOpen": false
+                  "syncBreakOpen": false,
+                  "priorPeriodLines": [
+                    {
+                      "periodId": "2024",
+                      "lineA": 0,
+                      "lineD": -200,
+                      "lineLR": 0,
+                      "total": -200
+                    }
+                  ]
                 }
               }
             }
@@ -72109,7 +72163,16 @@
                       "amount": 770
                     }
                   ],
-                  "syncBreakOpen": false
+                  "syncBreakOpen": false,
+                  "priorPeriodLines": [
+                    {
+                      "periodId": "2024",
+                      "lineA": 0,
+                      "lineD": -200,
+                      "lineLR": 0,
+                      "total": -200
+                    }
+                  ]
                 }
               },
               "application/json": {
@@ -72192,7 +72255,16 @@
                       "amount": 770
                     }
                   ],
-                  "syncBreakOpen": false
+                  "syncBreakOpen": false,
+                  "priorPeriodLines": [
+                    {
+                      "periodId": "2024",
+                      "lineA": 0,
+                      "lineD": -200,
+                      "lineLR": 0,
+                      "total": -200
+                    }
+                  ]
                 }
               },
               "text/json": {
@@ -72275,7 +72347,16 @@
                       "amount": 770
                     }
                   ],
-                  "syncBreakOpen": false
+                  "syncBreakOpen": false,
+                  "priorPeriodLines": [
+                    {
+                      "periodId": "2024",
+                      "lineA": 0,
+                      "lineD": -200,
+                      "lineLR": 0,
+                      "total": -200
+                    }
+                  ]
                 }
               }
             }
@@ -187766,7 +187847,7 @@
           "Transaction Portfolios"
         ],
         "summary": "PatchPortfolioDetails: Patch portfolio details",
-        "description": "Create or update certain details for a particular transaction portfolio.\r\nNote that not all elements of a transaction portfolio definition are\r\nmodifiable once it has been created due to the potential implications for data already stored.\r\nThe behaviour is defined by the JSON Patch specification.\r\n\r\nCurrently supported fields are: BaseCurrency, AccountingMethod, SubHoldingKeys, AmortisationMethod, TransactionTypeScope, CashGainLossCalculationDate, InstrumentEventConfiguration, AmortisationRuleSetId, TaxRuleSetScope, SettlementConfiguration, TransactionExclusionFilter, TaxLotSelectionCostBasis, FractionalUnitsTrueUpConfiguration, HoldingsFungibility, ChargeableGainsRegime, AmortisationHorizon, WhtParameters, TimeZoneConventions.",
+        "description": "Create or update certain details for a particular transaction portfolio.\r\nNote that not all elements of a transaction portfolio definition are\r\nmodifiable once it has been created due to the potential implications for data already stored.\r\nThe behaviour is defined by the JSON Patch specification.\r\n\r\nCurrently supported fields are: BaseCurrency, AccountingMethod, SubHoldingKeys, AmortisationMethod, TransactionTypeScope, CashGainLossCalculationDate, InstrumentEventConfiguration, AmortisationRuleSetId, TaxRuleSetScope, SettlementConfiguration, TransactionExclusionFilter, TaxLotSelectionCostBasis, FractionalUnitsTrueUpConfiguration, HoldingsFungibility, ChargeableGainsRegime, LossDeferralRegime, AmortisationHorizon, WhtParameters, TimeZoneConventions.",
         "operationId": "PatchPortfolioDetails",
         "parameters": [
           {
@@ -195888,7 +195969,11 @@
                 ],
                 "timelineScope": "timeline-scope",
                 "timelineCode": "timeline-code",
-                "closedPeriodId": "closed-period-id"
+                "closedPeriodId": "closed-period-id",
+                "sortBy": [
+                  "settlementInstruction.actualSettlementDate DESC",
+                  "settlementInstruction.settlementInstructionId ASC"
+                ]
               }
             },
             "application/json": {
@@ -195910,7 +195995,11 @@
                 ],
                 "timelineScope": "timeline-scope",
                 "timelineCode": "timeline-code",
-                "closedPeriodId": "closed-period-id"
+                "closedPeriodId": "closed-period-id",
+                "sortBy": [
+                  "settlementInstruction.actualSettlementDate DESC",
+                  "settlementInstruction.settlementInstructionId ASC"
+                ]
               }
             },
             "text/json": {
@@ -195932,7 +196021,11 @@
                 ],
                 "timelineScope": "timeline-scope",
                 "timelineCode": "timeline-code",
-                "closedPeriodId": "closed-period-id"
+                "closedPeriodId": "closed-period-id",
+                "sortBy": [
+                  "settlementInstruction.actualSettlementDate DESC",
+                  "settlementInstruction.settlementInstructionId ASC"
+                ]
               }
             },
             "application/*+json": {
@@ -195954,7 +196047,11 @@
                 ],
                 "timelineScope": "timeline-scope",
                 "timelineCode": "timeline-code",
-                "closedPeriodId": "closed-period-id"
+                "closedPeriodId": "closed-period-id",
+                "sortBy": [
+                  "settlementInstruction.actualSettlementDate DESC",
+                  "settlementInstruction.settlementInstructionId ASC"
+                ]
               }
             }
           },
@@ -196198,7 +196295,11 @@
                     ],
                     "timelineScope": "timeline-scope",
                     "timelineCode": "timeline-code",
-                    "closedPeriodId": "closed-period-id"
+                    "closedPeriodId": "closed-period-id",
+                    "sortBy": [
+                      "settlementInstruction.actualSettlementDate DESC",
+                      "settlementInstruction.settlementInstructionId ASC"
+                    ]
                   },
                   "nextPage": {
                     "startDate": "2018-03-05T00:00:00.0000000+00:00",
@@ -196215,7 +196316,11 @@
                     ],
                     "timelineScope": "timeline-scope",
                     "timelineCode": "timeline-code",
-                    "closedPeriodId": "closed-period-id"
+                    "closedPeriodId": "closed-period-id",
+                    "sortBy": [
+                      "settlementInstruction.actualSettlementDate DESC",
+                      "settlementInstruction.settlementInstructionId ASC"
+                    ]
                   },
                   "links": [
                     {
@@ -196460,7 +196565,11 @@
                     ],
                     "timelineScope": "timeline-scope",
                     "timelineCode": "timeline-code",
-                    "closedPeriodId": "closed-period-id"
+                    "closedPeriodId": "closed-period-id",
+                    "sortBy": [
+                      "settlementInstruction.actualSettlementDate DESC",
+                      "settlementInstruction.settlementInstructionId ASC"
+                    ]
                   },
                   "nextPage": {
                     "startDate": "2018-03-05T00:00:00.0000000+00:00",
@@ -196477,7 +196586,11 @@
                     ],
                     "timelineScope": "timeline-scope",
                     "timelineCode": "timeline-code",
-                    "closedPeriodId": "closed-period-id"
+                    "closedPeriodId": "closed-period-id",
+                    "sortBy": [
+                      "settlementInstruction.actualSettlementDate DESC",
+                      "settlementInstruction.settlementInstructionId ASC"
+                    ]
                   },
                   "links": [
                     {
@@ -196722,7 +196835,11 @@
                     ],
                     "timelineScope": "timeline-scope",
                     "timelineCode": "timeline-code",
-                    "closedPeriodId": "closed-period-id"
+                    "closedPeriodId": "closed-period-id",
+                    "sortBy": [
+                      "settlementInstruction.actualSettlementDate DESC",
+                      "settlementInstruction.settlementInstructionId ASC"
+                    ]
                   },
                   "nextPage": {
                     "startDate": "2018-03-05T00:00:00.0000000+00:00",
@@ -196739,7 +196856,11 @@
                     ],
                     "timelineScope": "timeline-scope",
                     "timelineCode": "timeline-code",
-                    "closedPeriodId": "closed-period-id"
+                    "closedPeriodId": "closed-period-id",
+                    "sortBy": [
+                      "settlementInstruction.actualSettlementDate DESC",
+                      "settlementInstruction.settlementInstructionId ASC"
+                    ]
                   },
                   "links": [
                     {
@@ -205889,7 +206010,7 @@
           "Withholding Tax"
         ],
         "summary": "[EARLY ACCESS] QueryWithholdingTaxClaims: Query the Withholding Tax reclaim claims of portfolios.",
-        "description": "Lists the reclaim claims of the dividends that trade in the given portfolios and portfolio groups. A claim is\r\nall the dividends of one instrument event in one portfolio at one custodian account, and a dividend that is\r\nnot from an event is a claim by itself. Each claim shows the amount to reclaim, what was received and written\r\noff, what is still owed, its status and age, and its parts: one for each dividend and sub-holding key. Each\r\nclaim also shows its tax market, its deadline, and why it has no deadline when it still owes money. Each claim\r\nis shown as it stands at the effective datetime, with the bookings that are dated after it. Each claim also\r\nlists the receipts, write-offs and confirmations of held cash that name it, dated up to the effective datetime,\r\neach with what LUSID did with it. A claim that still owes money or holds cash is listed even when its trade\r\ndate is before tradeDateFrom. The claims are in the order of the portfolios in the request, then by trade date\r\nand claim id.\r\n            \r\nThe request is refused if the caller may not read one of the portfolios, the withholding tax configuration of\r\na portfolio, the claim deadline dataset that the configuration names, one of the withholding tax properties\r\nthat the list reads from a dividend or a settlement instruction, or the alternative matching property of a\r\nportfolio. To read the next page, send the same\r\nrequest body with the page token of the previous response. The token keeps the effective datetime and the asAt\r\ndatetime of the first page, so every page reads the same claims.",
+        "description": "Lists the reclaim claims of the dividends that trade in the given portfolios and portfolio groups. A claim is\r\nall the dividends of one instrument event in one portfolio at one custodian account, and a dividend that is\r\nnot from an event is a claim by itself. A dividend has a claim only when it booked while its portfolio handled\r\ndeferred cash receipt differences by WhtReclaimLifecycle. Each claim shows the amount to reclaim, what was received and written\r\noff, what is still owed, its status and age, and its parts: one for each dividend and sub-holding key. Each\r\nclaim also shows its tax market, its deadline, and why it has no deadline when it still owes money. Each claim\r\nis shown as it stands at the effective datetime, with the bookings that are dated after it. Each claim also\r\nlists the receipts, write-offs and confirmations of held cash that name it, dated up to the effective datetime,\r\neach with what LUSID did with it. A claim that still owes money or holds cash is listed even when its trade\r\ndate is before tradeDateFrom. The claims are in the order of the portfolios in the request, then by trade date\r\nand claim id.\r\n            \r\nThe request is refused if the caller may not read one of the portfolios, the withholding tax configuration of\r\na portfolio, the claim deadline dataset that the configuration names, one of the withholding tax properties\r\nthat the list reads from a dividend or a settlement instruction, or the alternative matching property of a\r\nportfolio. To read the next page, send the same\r\nrequest body with the page token of the previous response. The token keeps the effective datetime and the asAt\r\ndatetime of the first page, so every page reads the same claims.",
         "operationId": "QueryWithholdingTaxClaims",
         "parameters": [
           {
@@ -219020,6 +219141,28 @@
         ],
         "description": "Amends the total committed capital of a CapitalInterest. The component says whether the amount raises\r\n('Commitment') or lowers ('Release') the commitment."
       },
+      "AmortisationComponents": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "$ref": "#/components/schemas/CurrencyAndAmount"
+          },
+          "premium": {
+            "$ref": "#/components/schemas/CurrencyAndAmount"
+          },
+          "originalIssueDiscount": {
+            "$ref": "#/components/schemas/CurrencyAndAmount"
+          },
+          "marketDiscount": {
+            "$ref": "#/components/schemas/CurrencyAndAmount"
+          },
+          "acquisitionPremium": {
+            "$ref": "#/components/schemas/CurrencyAndAmount"
+          }
+        },
+        "additionalProperties": false,
+        "description": "An amount of amortisation and the components it falls under: premium, original issue discount, market discount and\r\nacquisition premium. The components add up to the total."
+      },
       "AmortisationEvent": {
         "allOf": [
           {
@@ -219252,6 +219395,24 @@
         "additionalProperties": false,
         "description": "The redemption a bond's cost is amortised towards, chosen per tax lot by whether the lot is held at a premium\r\n(cost per unit above par) or a discount. Each value is one of Maturity, NextCall, NextPut, YieldToWorst, YieldToBest or WeightedAverageLife and\r\ndefaults to Maturity. NextCall strikes a lot to its next call where the call price is below the lot's carrying\r\nvalue, else to maturity until that call passes, so a discount lot is never struck to a call at or above par.\r\nNextPut strikes to the next put at its price. YieldToWorst strikes to whichever call or the maturity gives the\r\nlowest yield from the lot's cost, and YieldToBest to whichever gives the highest. WeightedAverageLife strikes a\r\nbond that repays its principal in instalments to the date that principal is repaid on average, at par."
       },
+      "AmortisationRecognition": {
+        "type": "object",
+        "properties": {
+          "recognitionDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "lots": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecognisedLotAmortisation"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "The amortisation a holding recognised on a recognition date of its NAV type's schedule, one row per tax lot."
+      },
       "AmortisationRule": {
         "required": [
           "amortisationMethod",
@@ -219300,7 +219461,7 @@
           },
           "premiumAmortisationMethod": {
             "type": "string",
-            "description": "The amortisation method for the tax lots this rule applies to that are held at a premium (cost per unit above par), in place of the amortisation method, which then applies to the rest. A lot bought at par counts with the rest. If not supplied, every tax lot uses the amortisation method. The two methods must both start from the trade date or both start from the settlement date, unless one of them is NoAmortisation. Available values: NoAmortisation, StraightLine, EffectiveYield, StraightLineSettlementDate, EffectiveYieldSettlementDate.",
+            "description": "The amortisation method for the tax lots this rule applies to that are held at a premium (cost per unit above par), in place of the amortisation method, which then applies to the rest. A lot bought at par counts with the rest. If not supplied, every tax lot uses the amortisation method. The two methods must both start from the trade date or both start from the settlement date, unless one of them is NoAmortisation. A lot is held at a premium where its cost per unit is above the bond's principal outstanding per unit on the lot's purchase date. The cost includes fees capitalised into it, and includes bought accrued interest unless the transaction separates it from the cost. The principal is compared, not a call or put price. The premium or discount status of a lot of an inflation-linked bond is not determined, so every such lot uses the amortisation method. A lot's status is fixed when it is bought. A lot pooled under the average cost accounting method takes its status from its average cost, which is read again each time a purchase is added to it: a purchase that moves the average cost across par changes the method of the whole lot from that purchase on, and the amortisation already recognised is kept. The method each lot uses is returned by the valuation key Holding/default/Diagnostics/Amortisation/LotAmortisationMethod. Available values: NoAmortisation, StraightLine, EffectiveYield, StraightLineSettlementDate, EffectiveYieldSettlementDate.",
             "nullable": true
           },
           "applyDeMinimisTest": {
@@ -219316,6 +219477,37 @@
           }
         },
         "additionalProperties": false
+      },
+      "AmortisationTakeOnTrueUp": {
+        "type": "object",
+        "properties": {
+          "taxLotId": {
+            "type": "string",
+            "nullable": true
+          },
+          "takeOnDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "units": {
+            "type": "number",
+            "format": "double"
+          },
+          "amortisedCost": {
+            "$ref": "#/components/schemas/CurrencyAndAmount"
+          },
+          "referenceAmortisedCost": {
+            "$ref": "#/components/schemas/CurrencyAndAmount"
+          },
+          "trueUp": {
+            "$ref": "#/components/schemas/CurrencyAndAmount"
+          },
+          "trueUpPortfolioCcy": {
+            "$ref": "#/components/schemas/CurrencyAndAmount"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The true-up a reference amortised cost for a tax lot, such as another system's at take-on, makes on its date:\r\nLUSID's amortised cost for the lot less the reference."
       },
       "Amount": {
         "type": "object",
@@ -237469,6 +237661,11 @@
             "description": "The chargeable gains regime the portfolio is elected into. This can be: Default or UkChargeableGains. Defaults to Default if not specified, which means no chargeable gains pooling is applied. Under UkChargeableGains, in-scope holdings (equities, preferred shares, fund share classes and simple instruments) are depleted under the UK chargeable gains rules regardless of the accounting method on the portfolio, transaction or custodian account; other holdings use the portfolio's accounting method. Supply Default to explicitly reset it; a reset or never-configured regime reads back as absent. Available values: Default, UkChargeableGains.",
             "nullable": true
           },
+          "lossDeferralRegime": {
+            "type": "string",
+            "description": "The loss deferral regime the portfolio is elected into. This can be: Default or UsWashSales. Defaults to Default if not specified, which means no loss deferral rule is applied. UsWashSales elects the portfolio into the US wash sale rule, which applies on top of the portfolio's accounting method. It requires a USD base currency and an accounting method other than AverageCost, cannot be combined with the UkChargeableGains chargeable gains regime, and is only available to domains that have been enabled for it. Supply Default to explicitly reset it; a reset or never-configured regime reads back as absent. Available values: Default, UsWashSales.",
+            "nullable": true
+          },
           "amortisationHorizon": {
             "$ref": "#/components/schemas/AmortisationHorizon"
           },
@@ -237500,6 +237697,11 @@
           "chargeableGainsRegime": {
             "type": "string",
             "description": "The chargeable gains regime the portfolio is elected into. This can be: Default or UkChargeableGains. If not supplied, the portfolio's current value is left unchanged; supply Default to reset it. A reset or never-configured regime reads back as absent. Available values: Default, UkChargeableGains.",
+            "nullable": true
+          },
+          "lossDeferralRegime": {
+            "type": "string",
+            "description": "The loss deferral regime the portfolio is elected into. This can be: Default or UsWashSales. If not supplied, the portfolio's current value is left unchanged; supply Default to reset it. A reset or never-configured regime reads back as absent. Available values: Default, UsWashSales.",
             "nullable": true
           },
           "amortisationHorizon": {
@@ -238497,6 +238699,11 @@
           "chargeableGainsRegime": {
             "type": "string",
             "description": "The chargeable gains regime the portfolio is elected into. This can be: Default or UkChargeableGains. Defaults to Default if not specified, which means no chargeable gains pooling is applied. Under UkChargeableGains, in-scope holdings (equities, preferred shares, fund share classes and simple instruments) are depleted under the UK chargeable gains rules regardless of the accounting method on the portfolio, transaction or custodian account; other holdings use the portfolio's accounting method. Supply Default to explicitly reset it; a reset or never-configured regime reads back as absent. Available values: Default, UkChargeableGains.",
+            "nullable": true
+          },
+          "lossDeferralRegime": {
+            "type": "string",
+            "description": "The loss deferral regime the portfolio is elected into. This can be: Default or UsWashSales. Defaults to Default if not specified, which means no loss deferral rule is applied. UsWashSales elects the portfolio into the US wash sale rule, which applies on top of the portfolio's accounting method. It requires a USD base currency and an accounting method other than AverageCost, cannot be combined with the UkChargeableGains chargeable gains regime, and is only available to domains that have been enabled for it. Supply Default to explicitly reset it; a reset or never-configured regime reads back as absent. Available values: Default, UsWashSales.",
             "nullable": true
           },
           "amortisationHorizon": {
@@ -273292,6 +273499,11 @@
             "description": "The chargeable gains regime the Nav Type's derived portfolio is elected into. This can be: Default or UkChargeableGains. Omit it, or supply Default, to leave the derived portfolio inheriting its parent portfolio's regime. Under UkChargeableGains, in-scope holdings in the derived portfolio are depleted under the UK chargeable gains rules regardless of the Nav Type's accounting method; it requires the Fund's base currency to be GBP. Available values: Default, UkChargeableGains.",
             "nullable": true
           },
+          "lossDeferralRegime": {
+            "type": "string",
+            "description": "The loss deferral regime the Nav Type's derived portfolio is elected into. This can be: Default or UsWashSales. Omit it, or supply Default, to leave the derived portfolio inheriting its parent portfolio's regime. UsWashSales elects the derived portfolio into the US wash sale rule, on top of the Nav Type's accounting method; it requires the Fund's base currency to be USD and an accounting method other than AverageCost, cannot be combined with the UkChargeableGains chargeable gains regime on the same Nav Type, and is only available to domains that have been enabled for it. Available values: Default, UsWashSales.",
+            "nullable": true
+          },
           "cashCostReliefMethod": {
             "type": "string",
             "description": "How this Nav Type relieves base cost when a cash position's local balance reduces towards zero. This can be: AverageCost or SettlementAmount. Omit it, or supply AverageCost, and a cash disposal releases the position's average base cost and posts the difference to the contra leg as realised FX on the settlement date. Under SettlementAmount, a cash disposal releases the base amount at which the contra leg of the same transaction is posted, so the settlement nets to nil in base currency and no realised FX is posted on the cash leg; the cash position then carries the unrecognised FX in its base cost until the deemed exposure event recognises it. It cannot be combined with calculateTradeDateToSettlementFxPnL, whether set on the Nav Type's settlement configuration or inherited from a portfolio's; a valuation point on the Nav Type fails while a transaction type in its scope turns calculateTradeDateToSettlementFxPnL on for a movement; and it can be changed on an existing Nav Type only while the Nav Type has no positions. Available values: AverageCost, SettlementAmount.",
@@ -273450,6 +273662,11 @@
           "chargeableGainsRegime": {
             "type": "string",
             "description": "The chargeable gains regime the Nav Type's derived portfolio is elected into. This can be: Default or UkChargeableGains. Omit it, or supply Default, to leave the derived portfolio inheriting its parent portfolio's regime. Under UkChargeableGains, in-scope holdings in the derived portfolio are depleted under the UK chargeable gains rules regardless of the Nav Type's accounting method; it requires the Fund's base currency to be GBP. Available values: Default, UkChargeableGains.",
+            "nullable": true
+          },
+          "lossDeferralRegime": {
+            "type": "string",
+            "description": "The loss deferral regime the Nav Type's derived portfolio is elected into. This can be: Default or UsWashSales. Omit it, or supply Default, to leave the derived portfolio inheriting its parent portfolio's regime. UsWashSales elects the derived portfolio into the US wash sale rule, on top of the Nav Type's accounting method; it requires the Fund's base currency to be USD and an accounting method other than AverageCost, cannot be combined with the UkChargeableGains chargeable gains regime on the same Nav Type, and is only available to domains that have been enabled for it. Available values: Default, UsWashSales.",
             "nullable": true
           },
           "cashCostReliefMethod": {
@@ -276328,6 +276545,14 @@
             "description": "Set of Custodian Entries on the Transaction that no movement was booked against, i.e. those which did not match a movement's account type and selector.",
             "nullable": true
           },
+          "unresolvedCustodianAccountTypes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UnresolvedCustodianAccountType"
+            },
+            "description": "The account type and account selector of each movement on the Transaction that has an account type and resolved no Custodian Account. Such a movement is booked under no Custodian Account.",
+            "nullable": true
+          },
           "isExcluded": {
             "type": "boolean",
             "description": "Whether the transaction was excluded from the portfolio's holdings by the portfolio's transaction exclusion filter."
@@ -276348,6 +276573,12 @@
             "description": "The exchange rate between the settlement and portfolio currency, on the trade date and unrounded. It is the rate LUSID applies to a transaction type side whose rate is SettledToPortfolioRate, and so can convert any settlement currency amount to the portfolio currency. It is the effective transaction to portfolio rate divided by the exchange rate, and is null when either is zero. Read only.",
             "format": "double",
             "nullable": true
+          },
+          "amortisationRecognition": {
+            "$ref": "#/components/schemas/AmortisationRecognition"
+          },
+          "amortisationTakeOnTrueUp": {
+            "$ref": "#/components/schemas/AmortisationTakeOnTrueUp"
           }
         },
         "additionalProperties": false,
@@ -283664,6 +283895,11 @@
             "description": "The chargeable gains regime the portfolio is elected into. This can be: Default or UkChargeableGains. Defaults to Default if not specified, which means no chargeable gains pooling is applied. Under UkChargeableGains, in-scope holdings (equities, preferred shares, fund share classes and simple instruments) are depleted under the UK chargeable gains rules regardless of the accounting method on the portfolio, transaction or custodian account; other holdings use the portfolio's accounting method. Supply Default to explicitly reset it; a reset or never-configured regime reads back as absent. Available values: Default, UkChargeableGains.",
             "nullable": true
           },
+          "lossDeferralRegime": {
+            "type": "string",
+            "description": "The loss deferral regime the portfolio is elected into. This can be: Default or UsWashSales. Defaults to Default if not specified, which means no loss deferral rule is applied. UsWashSales elects the portfolio into the US wash sale rule, which applies on top of the portfolio's accounting method. It requires a USD base currency and an accounting method other than AverageCost, cannot be combined with the UkChargeableGains chargeable gains regime, and is only available to domains that have been enabled for it. Supply Default to explicitly reset it; a reset or never-configured regime reads back as absent. Available values: Default, UsWashSales.",
+            "nullable": true
+          },
           "amortisationHorizon": {
             "$ref": "#/components/schemas/AmortisationHorizon"
           },
@@ -283952,6 +284188,11 @@
           "chargeableGainsRegime": {
             "type": "string",
             "description": "The chargeable gains regime the portfolio is elected into. This can be: Default or UkChargeableGains. Defaults to Default if not specified, which means no chargeable gains pooling is applied. Under UkChargeableGains, in-scope holdings (equities, preferred shares, fund share classes and simple instruments) are depleted under the UK chargeable gains rules regardless of the accounting method on the portfolio, transaction or custodian account; other holdings use the portfolio's accounting method. Supply Default to explicitly reset it; a reset or never-configured regime reads back as absent. Available values: Default, UkChargeableGains.",
+            "nullable": true
+          },
+          "lossDeferralRegime": {
+            "type": "string",
+            "description": "The loss deferral regime the portfolio is elected into. This can be: Default or UsWashSales. Defaults to Default if not specified, which means no loss deferral rule is applied. UsWashSales elects the portfolio into the US wash sale rule, which applies on top of the portfolio's accounting method. It requires a USD base currency and an accounting method other than AverageCost, cannot be combined with the UkChargeableGains chargeable gains regime, and is only available to domains that have been enabled for it. Supply Default to explicitly reset it; a reset or never-configured regime reads back as absent. Available values: Default, UsWashSales.",
             "nullable": true
           },
           "amortisationHorizon": {
@@ -285522,6 +285763,11 @@
           "chargeableGainsRegime": {
             "type": "string",
             "description": "The chargeable gains regime the portfolio is elected into. This can be: Default or UkChargeableGains. Defaults to Default if not specified, which means no chargeable gains pooling is applied. Under UkChargeableGains, in-scope holdings (equities, preferred shares, fund share classes and simple instruments) are depleted under the UK chargeable gains rules regardless of the accounting method on the portfolio, transaction or custodian account; other holdings use the portfolio's accounting method. Supply Default to explicitly reset it; a reset or never-configured regime reads back as absent. Available values: Default, UkChargeableGains.",
+            "nullable": true
+          },
+          "lossDeferralRegime": {
+            "type": "string",
+            "description": "The loss deferral regime the portfolio is elected into. This can be: Default or UsWashSales. Defaults to Default if not specified, which means no loss deferral rule is applied. UsWashSales elects the portfolio into the US wash sale rule, which applies on top of the portfolio's accounting method. It requires a USD base currency and an accounting method other than AverageCost, cannot be combined with the UkChargeableGains chargeable gains regime, and is only available to domains that have been enabled for it. Supply Default to explicitly reset it; a reset or never-configured regime reads back as absent. Available values: Default, UsWashSales.",
             "nullable": true
           },
           "amortisationHorizon": {
@@ -290311,6 +290557,9 @@
           },
           "chargeableGains": {
             "$ref": "#/components/schemas/RealisedGainLossChargeableGains"
+          },
+          "recognition": {
+            "$ref": "#/components/schemas/RealisedGainLossRecognition"
           }
         },
         "additionalProperties": false
@@ -290382,6 +290631,29 @@
         },
         "additionalProperties": false,
         "description": "The lot a realised chargeable-gains leg was matched against: its cost in the portfolio currency, the date of the\r\nacquisition that opened it and its chargeable-gains role."
+      },
+      "RealisedGainLossRecognition": {
+        "type": "object",
+        "properties": {
+          "recognitionDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "previouslyRecognised": {
+            "$ref": "#/components/schemas/AmortisationComponents"
+          },
+          "previouslyRecognisedPortfolioCcy": {
+            "$ref": "#/components/schemas/AmortisationComponents"
+          },
+          "catchUp": {
+            "$ref": "#/components/schemas/AmortisationComponents"
+          },
+          "catchUpPortfolioCcy": {
+            "$ref": "#/components/schemas/AmortisationComponents"
+          }
+        },
+        "additionalProperties": false,
+        "description": "For a sale on a NAV type that recognises amortisation on a schedule: the amortisation the sold units had recognised\r\nat the last recognition date before the sale, and the catch-up the sale realises on top of it. Together they are\r\nthe sale's realised amortisation."
       },
       "RecallableCapitalExpiryEvent": {
         "allOf": [
@@ -290648,6 +290920,37 @@
         },
         "additionalProperties": false,
         "description": "Recipe value represents a data that is then used to perform an atomic operation which is then used in composition of Configuration Recipe.\r\nThis object either includes the data itself (in json form or as simple string) or is a reference where the data can be obtained from (from a Configuration Recipe say).\r\nOnly one field is to be populated."
+      },
+      "RecognisedLotAmortisation": {
+        "type": "object",
+        "properties": {
+          "taxLotId": {
+            "type": "string",
+            "nullable": true
+          },
+          "units": {
+            "type": "number",
+            "format": "double"
+          },
+          "amortisation": {
+            "$ref": "#/components/schemas/AmortisationComponents"
+          },
+          "amortisationPortfolioCcy": {
+            "$ref": "#/components/schemas/AmortisationComponents"
+          },
+          "acquisitionDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "cost": {
+            "$ref": "#/components/schemas/CurrencyAndAmount"
+          },
+          "costPortfolioCcy": {
+            "$ref": "#/components/schemas/CurrencyAndAmount"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The amortisation one tax lot recognised on a recognition date, on the units it held, in the holding currency and\r\nin the portfolio currency at its cost rate, with the lot's acquisition date and the cost of those units."
       },
       "RecombineStep": {
         "allOf": [
@@ -299664,6 +299967,13 @@
             "pattern": "^[a-zA-Z0-9\\-_]+$",
             "type": "string",
             "nullable": true
+          },
+          "sortBy": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -306278,6 +306588,37 @@
         },
         "additionalProperties": false
       },
+      "TaxReturnPriorPeriodLine": {
+        "type": "object",
+        "properties": {
+          "periodId": {
+            "type": "string",
+            "description": "The label of the earlier period the line is for.",
+            "nullable": true
+          },
+          "lineA": {
+            "type": "number",
+            "description": "Line A of the earlier period as its records now give it, less line A as filed, less any part an earlier return already carried.",
+            "format": "double"
+          },
+          "lineD": {
+            "type": "number",
+            "description": "The deemed-disposal instalments of the earlier period as its records now give them, less those filed, less any part an earlier return already carried.",
+            "format": "double"
+          },
+          "lineLR": {
+            "type": "number",
+            "description": "Line LR of the earlier period as its records now give it, less line LR as filed, less any part an earlier return already carried.",
+            "format": "double"
+          },
+          "total": {
+            "type": "number",
+            "description": "The sum of the line A, line D and line LR differences for the earlier period.",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
       "TaxReturnResponse": {
         "type": "object",
         "properties": {
@@ -306310,7 +306651,7 @@
           },
           "lineATotal": {
             "type": "number",
-            "description": "The total of line A, in whole pounds.",
+            "description": "The total of line A, in pounds.",
             "format": "double"
           },
           "vintages": {
@@ -306331,7 +306672,7 @@
           },
           "lineDTotal": {
             "type": "number",
-            "description": "The total of line D, in whole pounds.",
+            "description": "The total of line D, in pounds.",
             "format": "double"
           },
           "loanRelationships": {
@@ -306344,7 +306685,7 @@
           },
           "lineLRTotal": {
             "type": "number",
-            "description": "The total of line LR, in whole pounds. Zero for a fund.",
+            "description": "The total of line LR, in pounds. Zero for a fund.",
             "format": "double"
           },
           "outside": {
@@ -306366,6 +306707,14 @@
           "syncBreakOpen": {
             "type": "boolean",
             "description": "True when the tax records are out of sync with the ledger and the return cannot advance past Reviewed."
+          },
+          "priorPeriodLines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TaxReturnPriorPeriodLine"
+            },
+            "description": "One line for each earlier period whose Final return now differs from the one filed, because a transaction was booked into that period afterwards. The filed return stands and the difference is carried here. The lines are included in the chargeable gains and tax of the summary.",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -311516,6 +311865,24 @@
         },
         "additionalProperties": false,
         "description": "What a reserved unmatched sub-bucket holds: the amount routed to it and how many journal entry lines matched no\r\nbucket filter to produce it."
+      },
+      "UnresolvedCustodianAccountType": {
+        "required": [
+          "accountType"
+        ],
+        "type": "object",
+        "properties": {
+          "accountType": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "accountSelector": {
+            "type": "string",
+            "description": "Available values: From, To.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
       },
       "UnsettledTransaction": {
         "type": "object",

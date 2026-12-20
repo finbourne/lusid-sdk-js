@@ -136,10 +136,13 @@ export * from './allocationServiceRunWarning';
 export * from './allocationSetRequest';
 export * from './amendCommitmentEvent';
 export * from './amendCommitmentEventAllOf';
+export * from './amortisationComponents';
 export * from './amortisationEvent';
 export * from './amortisationEventAllOf';
 export * from './amortisationHorizon';
+export * from './amortisationRecognition';
 export * from './amortisationRule';
+export * from './amortisationTakeOnTrueUp';
 export * from './amount';
 export * from './annulQuotesResponse';
 export * from './annulSingleStructuredDataResponse';
@@ -1458,12 +1461,14 @@ export * from './reOpenPeriodDiaryEntryRequest';
 export * from './realisedGainLoss';
 export * from './realisedGainLossChargeableGains';
 export * from './realisedGainLossMatchedLot';
+export * from './realisedGainLossRecognition';
 export * from './recallableCapitalExpiryEvent';
 export * from './recallableCapitalExpiryEventAllOf';
 export * from './recipeBlock';
 export * from './recipeComposer';
 export * from './recipeProvenance';
 export * from './recipeValue';
+export * from './recognisedLotAmortisation';
 export * from './recombineStep';
 export * from './reconcileDateTimeRule';
 export * from './reconcileDateTimeRuleAllOf';
@@ -1832,6 +1837,7 @@ export * from './taxReturnDisposalRow';
 export * from './taxReturnExcludedRow';
 export * from './taxReturnLoanRelationshipRow';
 export * from './taxReturnMemoRow';
+export * from './taxReturnPriorPeriodLine';
 export * from './taxReturnResponse';
 export * from './taxReturnSpreadInstalment';
 export * from './taxReturnTransitionRequest';
@@ -1926,6 +1932,7 @@ export * from './unitisationData';
 export * from './unitsRatio';
 export * from './unknownProceedsElection';
 export * from './unmatchedBreakdown';
+export * from './unresolvedCustodianAccountType';
 export * from './unsettledTransaction';
 export * from './unsettledTransactionCounterLegRevaluation';
 export * from './unsettledTransactionRevaluation';
@@ -2257,10 +2264,13 @@ import { AllocationServiceRunWarning } from './allocationServiceRunWarning';
 import { AllocationSetRequest } from './allocationSetRequest';
 import { AmendCommitmentEvent } from './amendCommitmentEvent';
 import { AmendCommitmentEventAllOf } from './amendCommitmentEventAllOf';
+import { AmortisationComponents } from './amortisationComponents';
 import { AmortisationEvent } from './amortisationEvent';
 import { AmortisationEventAllOf } from './amortisationEventAllOf';
 import { AmortisationHorizon } from './amortisationHorizon';
+import { AmortisationRecognition } from './amortisationRecognition';
 import { AmortisationRule } from './amortisationRule';
+import { AmortisationTakeOnTrueUp } from './amortisationTakeOnTrueUp';
 import { Amount } from './amount';
 import { AnnulQuotesResponse } from './annulQuotesResponse';
 import { AnnulSingleStructuredDataResponse } from './annulSingleStructuredDataResponse';
@@ -3579,12 +3589,14 @@ import { ReOpenPeriodDiaryEntryRequest } from './reOpenPeriodDiaryEntryRequest';
 import { RealisedGainLoss } from './realisedGainLoss';
 import { RealisedGainLossChargeableGains } from './realisedGainLossChargeableGains';
 import { RealisedGainLossMatchedLot } from './realisedGainLossMatchedLot';
+import { RealisedGainLossRecognition } from './realisedGainLossRecognition';
 import { RecallableCapitalExpiryEvent } from './recallableCapitalExpiryEvent';
 import { RecallableCapitalExpiryEventAllOf } from './recallableCapitalExpiryEventAllOf';
 import { RecipeBlock } from './recipeBlock';
 import { RecipeComposer } from './recipeComposer';
 import { RecipeProvenance } from './recipeProvenance';
 import { RecipeValue } from './recipeValue';
+import { RecognisedLotAmortisation } from './recognisedLotAmortisation';
 import { RecombineStep } from './recombineStep';
 import { ReconcileDateTimeRule } from './reconcileDateTimeRule';
 import { ReconcileDateTimeRuleAllOf } from './reconcileDateTimeRuleAllOf';
@@ -3953,6 +3965,7 @@ import { TaxReturnDisposalRow } from './taxReturnDisposalRow';
 import { TaxReturnExcludedRow } from './taxReturnExcludedRow';
 import { TaxReturnLoanRelationshipRow } from './taxReturnLoanRelationshipRow';
 import { TaxReturnMemoRow } from './taxReturnMemoRow';
+import { TaxReturnPriorPeriodLine } from './taxReturnPriorPeriodLine';
 import { TaxReturnResponse } from './taxReturnResponse';
 import { TaxReturnSpreadInstalment } from './taxReturnSpreadInstalment';
 import { TaxReturnTransitionRequest } from './taxReturnTransitionRequest';
@@ -4047,6 +4060,7 @@ import { UnitisationData } from './unitisationData';
 import { UnitsRatio } from './unitsRatio';
 import { UnknownProceedsElection } from './unknownProceedsElection';
 import { UnmatchedBreakdown } from './unmatchedBreakdown';
+import { UnresolvedCustodianAccountType } from './unresolvedCustodianAccountType';
 import { UnsettledTransaction } from './unsettledTransaction';
 import { UnsettledTransactionCounterLegRevaluation } from './unsettledTransactionCounterLegRevaluation';
 import { UnsettledTransactionRevaluation } from './unsettledTransactionRevaluation';
@@ -5164,10 +5178,13 @@ let typeMap: {[index: string]: any} = {
     "AllocationSetRequest": AllocationSetRequest,
     "AmendCommitmentEvent": AmendCommitmentEvent,
     "AmendCommitmentEventAllOf": AmendCommitmentEventAllOf,
+    "AmortisationComponents": AmortisationComponents,
     "AmortisationEvent": AmortisationEvent,
     "AmortisationEventAllOf": AmortisationEventAllOf,
     "AmortisationHorizon": AmortisationHorizon,
+    "AmortisationRecognition": AmortisationRecognition,
     "AmortisationRule": AmortisationRule,
+    "AmortisationTakeOnTrueUp": AmortisationTakeOnTrueUp,
     "Amount": Amount,
     "AnnulQuotesResponse": AnnulQuotesResponse,
     "AnnulSingleStructuredDataResponse": AnnulSingleStructuredDataResponse,
@@ -6485,12 +6502,14 @@ let typeMap: {[index: string]: any} = {
     "RealisedGainLoss": RealisedGainLoss,
     "RealisedGainLossChargeableGains": RealisedGainLossChargeableGains,
     "RealisedGainLossMatchedLot": RealisedGainLossMatchedLot,
+    "RealisedGainLossRecognition": RealisedGainLossRecognition,
     "RecallableCapitalExpiryEvent": RecallableCapitalExpiryEvent,
     "RecallableCapitalExpiryEventAllOf": RecallableCapitalExpiryEventAllOf,
     "RecipeBlock": RecipeBlock,
     "RecipeComposer": RecipeComposer,
     "RecipeProvenance": RecipeProvenance,
     "RecipeValue": RecipeValue,
+    "RecognisedLotAmortisation": RecognisedLotAmortisation,
     "RecombineStep": RecombineStep,
     "ReconcileDateTimeRule": ReconcileDateTimeRule,
     "ReconcileDateTimeRuleAllOf": ReconcileDateTimeRuleAllOf,
@@ -6859,6 +6878,7 @@ let typeMap: {[index: string]: any} = {
     "TaxReturnExcludedRow": TaxReturnExcludedRow,
     "TaxReturnLoanRelationshipRow": TaxReturnLoanRelationshipRow,
     "TaxReturnMemoRow": TaxReturnMemoRow,
+    "TaxReturnPriorPeriodLine": TaxReturnPriorPeriodLine,
     "TaxReturnResponse": TaxReturnResponse,
     "TaxReturnSpreadInstalment": TaxReturnSpreadInstalment,
     "TaxReturnTransitionRequest": TaxReturnTransitionRequest,
@@ -6953,6 +6973,7 @@ let typeMap: {[index: string]: any} = {
     "UnitsRatio": UnitsRatio,
     "UnknownProceedsElection": UnknownProceedsElection,
     "UnmatchedBreakdown": UnmatchedBreakdown,
+    "UnresolvedCustodianAccountType": UnresolvedCustodianAccountType,
     "UnsettledTransaction": UnsettledTransaction,
     "UnsettledTransactionCounterLegRevaluation": UnsettledTransactionCounterLegRevaluation,
     "UnsettledTransactionRevaluation": UnsettledTransactionRevaluation,
