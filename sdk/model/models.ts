@@ -1258,6 +1258,7 @@ export * from './pagedResourceListOfTransactionTemplate';
 export * from './pagedResourceListOfTransactionTemplateSpecification';
 export * from './pagedResourceListOfTranslationScriptId';
 export * from './pagedResourceListOfValuationPointInstrument';
+export * from './pagedResourceListOfValuationPointInstrumentEvent';
 export * from './pagedResourceListOfValuationPointOverview';
 export * from './pagedResourceListOfVersion';
 export * from './pagedResourceListOfVirtualRow';
@@ -2033,6 +2034,7 @@ export * from './valuationPointDataResponse';
 export * from './valuationPointDiagnostic';
 export * from './valuationPointEntity';
 export * from './valuationPointInstrument';
+export * from './valuationPointInstrumentEvent';
 export * from './valuationPointOverview';
 export * from './valuationPointResourceListOfAccountedComplexMarketData';
 export * from './valuationPointResourceListOfAccountedQuote';
@@ -3393,6 +3395,7 @@ import { PagedResourceListOfTransactionTemplate } from './pagedResourceListOfTra
 import { PagedResourceListOfTransactionTemplateSpecification } from './pagedResourceListOfTransactionTemplateSpecification';
 import { PagedResourceListOfTranslationScriptId } from './pagedResourceListOfTranslationScriptId';
 import { PagedResourceListOfValuationPointInstrument } from './pagedResourceListOfValuationPointInstrument';
+import { PagedResourceListOfValuationPointInstrumentEvent } from './pagedResourceListOfValuationPointInstrumentEvent';
 import { PagedResourceListOfValuationPointOverview } from './pagedResourceListOfValuationPointOverview';
 import { PagedResourceListOfVersion } from './pagedResourceListOfVersion';
 import { PagedResourceListOfVirtualRow } from './pagedResourceListOfVirtualRow';
@@ -4168,6 +4171,7 @@ import { ValuationPointDataResponse } from './valuationPointDataResponse';
 import { ValuationPointDiagnostic } from './valuationPointDiagnostic';
 import { ValuationPointEntity } from './valuationPointEntity';
 import { ValuationPointInstrument } from './valuationPointInstrument';
+import { ValuationPointInstrumentEvent } from './valuationPointInstrumentEvent';
 import { ValuationPointOverview } from './valuationPointOverview';
 import { ValuationPointResourceListOfAccountedComplexMarketData } from './valuationPointResourceListOfAccountedComplexMarketData';
 import { ValuationPointResourceListOfAccountedQuote } from './valuationPointResourceListOfAccountedQuote';
@@ -6313,6 +6317,7 @@ let typeMap: {[index: string]: any} = {
     "PagedResourceListOfTransactionTemplateSpecification": PagedResourceListOfTransactionTemplateSpecification,
     "PagedResourceListOfTranslationScriptId": PagedResourceListOfTranslationScriptId,
     "PagedResourceListOfValuationPointInstrument": PagedResourceListOfValuationPointInstrument,
+    "PagedResourceListOfValuationPointInstrumentEvent": PagedResourceListOfValuationPointInstrumentEvent,
     "PagedResourceListOfValuationPointOverview": PagedResourceListOfValuationPointOverview,
     "PagedResourceListOfVersion": PagedResourceListOfVersion,
     "PagedResourceListOfVirtualRow": PagedResourceListOfVirtualRow,
@@ -7088,6 +7093,7 @@ let typeMap: {[index: string]: any} = {
     "ValuationPointDiagnostic": ValuationPointDiagnostic,
     "ValuationPointEntity": ValuationPointEntity,
     "ValuationPointInstrument": ValuationPointInstrument,
+    "ValuationPointInstrumentEvent": ValuationPointInstrumentEvent,
     "ValuationPointOverview": ValuationPointOverview,
     "ValuationPointResourceListOfAccountedComplexMarketData": ValuationPointResourceListOfAccountedComplexMarketData,
     "ValuationPointResourceListOfAccountedQuote": ValuationPointResourceListOfAccountedQuote,

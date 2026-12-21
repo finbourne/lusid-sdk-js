@@ -9,7 +9,7 @@
       "url": "https://www.finbourne.com",
       "email": "info@finbourne.com"
     },
-    "version": "2.0.1808",
+    "version": "2.0.1809",
     "x-logo": {
       "url": "https://www.lusid.com/app/assets/logo_white.png",
       "backgroundColor": "#415464"
@@ -80483,6 +80483,190 @@
               "text/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ValuationPointResourceListOfAccountedComplexMarketData"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The details of the input related failure",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": []
+          }
+        ],
+        "x-fbn-apistatus": "EarlyAccess"
+      }
+    },
+    "/api/funds/{scope}/{code}/valuationpoints/instrumentevents/$query": {
+      "get": {
+        "tags": [
+          "Funds"
+        ],
+        "summary": "[EARLY ACCESS] ListValuationPointInstrumentEvents: List the instrument events of a valuation point",
+        "description": "Lists the stored instrument events that a Valuation Point of a Fund uses, one for each stored event, and says\r\nwhether each was in the Valuation Point when it was struck or was added by a NAV activity adjustment.\r\nAn added event carries the asAt and source of its adjustment, so that it can be sent to the NAV activity\r\nadjustment upsert or delete. Events that are generated from an instrument are not listed.",
+        "operationId": "ListValuationPointInstrumentEvents",
+        "parameters": [
+          {
+            "name": "scope",
+            "in": "path",
+            "description": "The scope of the Fund.",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9\\-_]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "code",
+            "in": "path",
+            "description": "The code of the Fund. Together with the scope is the unique identifier for the given Fund.",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9\\-_]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "valuationPointCode",
+            "in": "query",
+            "description": "The code of the Valuation Point to list the instrument events of.",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9\\-_]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "navTypeCode",
+            "in": "query",
+            "description": "When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used.",
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9\\-_]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "asAt",
+            "in": "query",
+            "description": "The asAt datetime at which to list the instrument events. Defaults to the latest datetime if not specified.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "x-nullable": true
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "The pagination token to use to continue listing instrument events; this\r\n            value is returned from the previous call. If a pagination token is provided, the valuationPointCode,\r\n            navTypeCode, valuationPointCodeVariant, filter, sortBy and asAt fields must not have changed since the original request.",
+            "schema": {
+              "maxLength": 500,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9\\+/]*={0,3}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "When paginating, limit the results to this number. Defaults to 100 if not specified.",
+            "schema": {
+              "maximum": 5000,
+              "minimum": 1,
+              "type": "integer",
+              "format": "int32"
+            },
+            "x-nullable": true
+          },
+          {
+            "name": "filter",
+            "in": "query",
+            "description": "Expression to filter the result set. Read more about filtering results from LUSID here https://support.lusid.com/filtering-results-from-lusid.",
+            "schema": {
+              "maxLength": 16384,
+              "minLength": 0,
+              "pattern": "^[\\s\\S]*$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "sortBy",
+            "in": "query",
+            "description": "A list of field names to sort by, each suffixed by \" ASC\" or \" DESC\".",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "x-nullable": true
+          },
+          {
+            "name": "valuationPointCodeVariant",
+            "in": "query",
+            "description": "The variant of the valuation point used in the request. Together with the valuation point code marks the unique branch for the NavType.",
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9\\-_]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The stored instrument events used by the specified valuation point for the Fund.",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedResourceListOfValuationPointInstrumentEvent"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedResourceListOfValuationPointInstrumentEvent"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedResourceListOfValuationPointInstrumentEvent"
                 }
               }
             }
@@ -252853,7 +253037,7 @@
               },
               "adjustCollateralUnits": {
                 "type": "boolean",
-                "description": "Required property.\r\nIf true, the units of each incoming instrument are calculated automatically on the settlement date so that\r\nits dirty market value equals that of the outgoing instrument it replaces, and no residual cash payment is\r\nmade; the Amount on each CollateralIn entry must be omitted and is populated with the calculated units, which\r\nare not rounded. If false, the incoming instruments are held in the units given on each CollateralIn entry and\r\nthe residual cash payment settles the difference in value."
+                "description": "Required property.\r\nIf true, the units of each incoming instrument are calculated automatically on the settlement date so that\r\nits dirty market value equals that of the outgoing instrument it replaces, and no residual cash payment is\r\nmade; the Amount on each CollateralIn entry must be omitted and is populated with the calculated units, which\r\nare not rounded. The dirty market values are read from market data on the settlement date, including the\r\nfixings of floating-rate collateral. If false, the incoming instruments are held in the units given on each\r\nCollateralIn entry and the residual cash payment settles the difference in value."
               },
               "deferCashPayment": {
                 "type": "boolean",
@@ -252869,7 +253053,7 @@
               },
               "cashPaymentAmount": {
                 "type": "number",
-                "description": "The cash paid on the settlement date, per unit of the FlexibleRepo held, for the difference between the dirty\r\nmarket value of the incoming collateral and that of the outgoing collateral. Signed from the repo holder's\r\npoint of view: positive is received, negative is paid.\r\nOptional. If left empty, will be resolved internally from the collateral's market value on the settlement\r\ndate, which may need market data. A supplied amount must be given when the event is first upserted: a stored\r\nevent cannot be amended. Must be omitted when AdjustCollateralUnits is true: no residual cash is paid.",
+                "description": "The cash paid on the settlement date, per unit of the FlexibleRepo held, for the difference between the dirty\r\nmarket value of the incoming collateral and that of the outgoing collateral. Signed from the repo holder's\r\npoint of view: positive is received, negative is paid.\r\nOptional. If left empty, will be resolved internally from the collateral's market value on the settlement\r\ndate, which may need market data, including the fixings of floating-rate collateral. A supplied amount must be\r\ngiven when the event is first upserted: a stored event cannot be amended. Must be omitted when\r\nAdjustCollateralUnits is true: no residual cash is paid.",
                 "format": "double",
                 "nullable": true
               },
@@ -280103,6 +280287,41 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ValuationPointInstrument"
+            }
+          },
+          "href": {
+            "type": "string",
+            "format": "uri",
+            "nullable": true
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Link"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "PagedResourceListOfValuationPointInstrumentEvent": {
+        "required": [
+          "values"
+        ],
+        "type": "object",
+        "properties": {
+          "nextPage": {
+            "type": "string",
+            "nullable": true
+          },
+          "previousPage": {
+            "type": "string",
+            "nullable": true
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ValuationPointInstrumentEvent"
             }
           },
           "href": {
@@ -316199,6 +316418,45 @@
         },
         "additionalProperties": false,
         "description": "An Instrument held at a Valuation Point, including its origin"
+      },
+      "ValuationPointInstrumentEvent": {
+        "type": "object",
+        "properties": {
+          "instrumentEvent": {
+            "$ref": "#/components/schemas/InstrumentEventHolder"
+          },
+          "valuationPointOrigin": {
+            "type": "string",
+            "description": "Whether the event was in the Valuation Point when it was struck (Original), was added by a NAV activity adjustment (Added), or both (OriginalAndAdded). Available values: None, Original, Added, OriginalAndAdded.",
+            "nullable": true
+          },
+          "addedOriginValuationPointCode": {
+            "type": "string",
+            "description": "The code of the Valuation Point whose NAV activity adjustment added the event. Only given for an added event.",
+            "nullable": true
+          },
+          "addedOriginValuationPointVariantCode": {
+            "type": "string",
+            "description": "The variant of the Valuation Point whose NAV activity adjustment added the event. Only given for an added event, and not when that Valuation Point is Final.",
+            "nullable": true
+          },
+          "valuationPointOriginSource": {
+            "type": "string",
+            "description": "The source of the NAV activity adjustment that added the event, which is the source to send when deleting that adjustment. Only given for an added event. Available values: Undefined, Manual, Auto.",
+            "nullable": true
+          },
+          "asAt": {
+            "type": "string",
+            "description": "For an added event, the asAt of the NAV activity adjustment that added it, which is the asAt to send when upserting or deleting that adjustment. For an original event, the asAt of the version of the event that the Valuation Point uses.",
+            "format": "date-time"
+          },
+          "supportsNavActivityAdjustment": {
+            "type": "boolean",
+            "description": "Whether a Valuation Point applies a NAV activity adjustment that names the event. It is false for an event the Fund's portfolios only inherit from a parent corporate action source: such an adjustment is accepted and the Valuation Point does not use it."
+          }
+        },
+        "additionalProperties": false,
+        "description": "An instrument event used by a Valuation Point, including its origin"
       },
       "ValuationPointOverview": {
         "required": [
