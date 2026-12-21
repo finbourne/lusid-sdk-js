@@ -9,7 +9,7 @@
       "url": "https://www.finbourne.com",
       "email": "info@finbourne.com"
     },
-    "version": "2.0.1806",
+    "version": "2.0.1807",
     "x-logo": {
       "url": "https://www.lusid.com/app/assets/logo_white.png",
       "backgroundColor": "#415464"
@@ -82620,6 +82620,586 @@
               "text/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ValuationPointResourceListOfAccountedQuote"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The details of the input related failure",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": []
+          }
+        ],
+        "x-fbn-apistatus": "EarlyAccess"
+      }
+    },
+    "/api/funds/{scope}/{code}/valuationpoints/settlementactivity/$query": {
+      "post": {
+        "tags": [
+          "Funds"
+        ],
+        "summary": "[EARLY ACCESS] GetValuationPointSettlementActivity: Get the Settlement Activity for the given Fund.",
+        "description": "Gets everything that settled in the portfolios of a Fund between two Valuation Points, read as at the end Valuation Point: one row for each settled cash, stock and deferred cash movement whose activity date is after the start and on or before the end.\r\n            \r\nA change to settled activity dated in a period accepted before the start is reported as a Reversal row for what was reported, with the same sign, and a TrueUp row for what replaced it. Each carries the reason for the correction and the Valuation Point it corrects. Net settled is Default plus TrueUp minus Reversal.\r\n            \r\nRows are returned ordered by portfolio (scope then code, ordinal), then by activity date and activity id, so the order is stable across pages.",
+        "operationId": "GetValuationPointSettlementActivity",
+        "parameters": [
+          {
+            "name": "scope",
+            "in": "path",
+            "description": "The scope of the Fund.",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9\\-_]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "code",
+            "in": "path",
+            "description": "The code of the Fund. Together with the scope this uniquely identifies the Fund.",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9\\-_]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "asAt",
+            "in": "query",
+            "description": "The asAt datetime at which to retrieve the report. Defaults to latest.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "x-nullable": true
+          },
+          {
+            "name": "showCancelledTransactions",
+            "in": "query",
+            "description": "Option to specify whether or not to include, with a status of Amended or Cancelled,\r\n             settlement that was known at the start and is no longer so at the end. Defaults to False if not specified.",
+            "schema": {
+              "type": "boolean"
+            },
+            "x-nullable": true
+          },
+          {
+            "name": "navTypeCode",
+            "in": "query",
+            "description": "When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used.",
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9\\-_]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "The arguments to use for querying the settlement activity.",
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ValuationPointSettlementActivityQueryParameters"
+              },
+              "example": {
+                "start": {
+                  "diaryEntry": "VP_04"
+                },
+                "end": {
+                  "diaryEntry": "VP_05"
+                },
+                "filter": "settlementActivity.activityBasis eq 'Instruction'",
+                "transactionPropertyKeys": [
+                  "Transaction/MyScope/TradeRef"
+                ],
+                "settlementInstructionPropertyKeys": [
+                  "SettlementInstruction/MyScope/CustodianRef"
+                ],
+                "custodianAccountPropertyKeys": [
+                  "CustodianAccount/MyScope/SafekeepingId"
+                ],
+                "instrumentPropertyKeys": [
+                  "Instrument/default/Name"
+                ],
+                "portfolioPropertyKeys": [
+                  "Portfolio/MyScope/FundManager"
+                ],
+                "limit": 1000
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ValuationPointSettlementActivityQueryParameters"
+              },
+              "example": {
+                "start": {
+                  "diaryEntry": "VP_04"
+                },
+                "end": {
+                  "diaryEntry": "VP_05"
+                },
+                "filter": "settlementActivity.activityBasis eq 'Instruction'",
+                "transactionPropertyKeys": [
+                  "Transaction/MyScope/TradeRef"
+                ],
+                "settlementInstructionPropertyKeys": [
+                  "SettlementInstruction/MyScope/CustodianRef"
+                ],
+                "custodianAccountPropertyKeys": [
+                  "CustodianAccount/MyScope/SafekeepingId"
+                ],
+                "instrumentPropertyKeys": [
+                  "Instrument/default/Name"
+                ],
+                "portfolioPropertyKeys": [
+                  "Portfolio/MyScope/FundManager"
+                ],
+                "limit": 1000
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ValuationPointSettlementActivityQueryParameters"
+              },
+              "example": {
+                "start": {
+                  "diaryEntry": "VP_04"
+                },
+                "end": {
+                  "diaryEntry": "VP_05"
+                },
+                "filter": "settlementActivity.activityBasis eq 'Instruction'",
+                "transactionPropertyKeys": [
+                  "Transaction/MyScope/TradeRef"
+                ],
+                "settlementInstructionPropertyKeys": [
+                  "SettlementInstruction/MyScope/CustodianRef"
+                ],
+                "custodianAccountPropertyKeys": [
+                  "CustodianAccount/MyScope/SafekeepingId"
+                ],
+                "instrumentPropertyKeys": [
+                  "Instrument/default/Name"
+                ],
+                "portfolioPropertyKeys": [
+                  "Portfolio/MyScope/FundManager"
+                ],
+                "limit": 1000
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ValuationPointSettlementActivityQueryParameters"
+              },
+              "example": {
+                "start": {
+                  "diaryEntry": "VP_04"
+                },
+                "end": {
+                  "diaryEntry": "VP_05"
+                },
+                "filter": "settlementActivity.activityBasis eq 'Instruction'",
+                "transactionPropertyKeys": [
+                  "Transaction/MyScope/TradeRef"
+                ],
+                "settlementInstructionPropertyKeys": [
+                  "SettlementInstruction/MyScope/CustodianRef"
+                ],
+                "custodianAccountPropertyKeys": [
+                  "CustodianAccount/MyScope/SafekeepingId"
+                ],
+                "instrumentPropertyKeys": [
+                  "Instrument/default/Name"
+                ],
+                "portfolioPropertyKeys": [
+                  "Portfolio/MyScope/FundManager"
+                ],
+                "limit": 1000
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The settlement activity between the specified Valuation Points for a Fund.",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValuationPointResourceListOfValuationPointSettlementActivity"
+                },
+                "example": {
+                  "startValuationPoint": {
+                    "aborId": {
+                      "scope": "aborScope",
+                      "code": "DiaryEntryCode"
+                    },
+                    "diaryEntryCode": "DiaryEntryCode",
+                    "type": "Period",
+                    "name": "2023_Q1",
+                    "status": "Final",
+                    "applyClearDown": false,
+                    "effectiveAt": "2023-04-02T15:10:10.0000000+00:00",
+                    "queryAsAt": "2023-04-15T15:10:10.0000000+00:00",
+                    "previousEntryTime": "0001-01-01T00:00:00.0000000+00:00",
+                    "properties": {
+                      "DiaryEntry/AccountingDiary/Reports": {
+                        "key": "DiaryEntry/AccountingDiary/Reports",
+                        "value": {
+                          "labelValue": "Some comments"
+                        }
+                      }
+                    }
+                  },
+                  "version": {
+                    "effectiveFrom": "2026-10-09T00:00:00.0000000+00:00",
+                    "asAtDate": "2026-10-09T17:00:00.0000000+00:00"
+                  },
+                  "values": [
+                    {
+                      "journalEntryAction": "Default",
+                      "accountingDate": "2026-10-08T00:00:00.0000000+00:00",
+                      "settlementCurrency": "USD",
+                      "portfolioId": {
+                        "scope": "MyScope",
+                        "code": "MyPortfolio"
+                      },
+                      "settlementActivity": {
+                        "activityId": "MyScope|MyPortfolio|SI|SI_BUY_02",
+                        "portfolioId": {
+                          "scope": "MyScope",
+                          "code": "MyPortfolio"
+                        },
+                        "activityType": "Settled",
+                        "activityBasis": "Instruction",
+                        "activityDate": "2026-10-08T00:00:00.0000000+00:00",
+                        "settlementCategory": "CashSettlement",
+                        "transactionId": "BUY_02",
+                        "settlementInstructionId": "SI_BUY_02",
+                        "holdingIds": [
+                          12345
+                        ],
+                        "lusidInstrumentId": "CCY_USD",
+                        "instrumentScope": "default",
+                        "contractualSettlementDate": "2026-10-08T00:00:00.0000000+00:00",
+                        "custodianAccountId": {
+                          "scope": "MyScope",
+                          "code": "MyCashAccount"
+                        },
+                        "custodianAccountNumber": "0012345",
+                        "custodianAccountName": "USD cash account",
+                        "units": -150000,
+                        "direction": "Debit",
+                        "daysOverdue": 0,
+                        "activityStatus": "Active"
+                      }
+                    },
+                    {
+                      "journalEntryAction": "Reversal",
+                      "accountingDate": "2026-10-07T00:00:00.0000000+00:00",
+                      "originalValuationPointCode": "VP_02",
+                      "correctionReason": "InstructionCancelled",
+                      "settlementCurrency": "USD",
+                      "portfolioId": {
+                        "scope": "MyScope",
+                        "code": "MyPortfolio"
+                      },
+                      "settlementActivity": {
+                        "activityId": "MyScope|MyPortfolio|SI|SI_BUY_01",
+                        "portfolioId": {
+                          "scope": "MyScope",
+                          "code": "MyPortfolio"
+                        },
+                        "activityType": "Settled",
+                        "activityBasis": "Instruction",
+                        "activityDate": "2026-10-01T00:00:00.0000000+00:00",
+                        "settlementCategory": "CashSettlement",
+                        "transactionId": "BUY_01",
+                        "settlementInstructionId": "SI_BUY_01",
+                        "holdingIds": [
+                          12345
+                        ],
+                        "lusidInstrumentId": "CCY_USD",
+                        "instrumentScope": "default",
+                        "contractualSettlementDate": "2026-10-01T00:00:00.0000000+00:00",
+                        "custodianAccountId": {
+                          "scope": "MyScope",
+                          "code": "MyCashAccount"
+                        },
+                        "custodianAccountNumber": "0012345",
+                        "custodianAccountName": "USD cash account",
+                        "units": -200000,
+                        "direction": "Debit",
+                        "daysOverdue": 0,
+                        "activityStatus": "ActiveReversal"
+                      }
+                    }
+                  ],
+                  "href": "http://example.com",
+                  "links": []
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValuationPointResourceListOfValuationPointSettlementActivity"
+                },
+                "example": {
+                  "startValuationPoint": {
+                    "aborId": {
+                      "scope": "aborScope",
+                      "code": "DiaryEntryCode"
+                    },
+                    "diaryEntryCode": "DiaryEntryCode",
+                    "type": "Period",
+                    "name": "2023_Q1",
+                    "status": "Final",
+                    "applyClearDown": false,
+                    "effectiveAt": "2023-04-02T15:10:10.0000000+00:00",
+                    "queryAsAt": "2023-04-15T15:10:10.0000000+00:00",
+                    "previousEntryTime": "0001-01-01T00:00:00.0000000+00:00",
+                    "properties": {
+                      "DiaryEntry/AccountingDiary/Reports": {
+                        "key": "DiaryEntry/AccountingDiary/Reports",
+                        "value": {
+                          "labelValue": "Some comments"
+                        }
+                      }
+                    }
+                  },
+                  "version": {
+                    "effectiveFrom": "2026-10-09T00:00:00.0000000+00:00",
+                    "asAtDate": "2026-10-09T17:00:00.0000000+00:00"
+                  },
+                  "values": [
+                    {
+                      "journalEntryAction": "Default",
+                      "accountingDate": "2026-10-08T00:00:00.0000000+00:00",
+                      "settlementCurrency": "USD",
+                      "portfolioId": {
+                        "scope": "MyScope",
+                        "code": "MyPortfolio"
+                      },
+                      "settlementActivity": {
+                        "activityId": "MyScope|MyPortfolio|SI|SI_BUY_02",
+                        "portfolioId": {
+                          "scope": "MyScope",
+                          "code": "MyPortfolio"
+                        },
+                        "activityType": "Settled",
+                        "activityBasis": "Instruction",
+                        "activityDate": "2026-10-08T00:00:00.0000000+00:00",
+                        "settlementCategory": "CashSettlement",
+                        "transactionId": "BUY_02",
+                        "settlementInstructionId": "SI_BUY_02",
+                        "holdingIds": [
+                          12345
+                        ],
+                        "lusidInstrumentId": "CCY_USD",
+                        "instrumentScope": "default",
+                        "contractualSettlementDate": "2026-10-08T00:00:00.0000000+00:00",
+                        "custodianAccountId": {
+                          "scope": "MyScope",
+                          "code": "MyCashAccount"
+                        },
+                        "custodianAccountNumber": "0012345",
+                        "custodianAccountName": "USD cash account",
+                        "units": -150000,
+                        "direction": "Debit",
+                        "daysOverdue": 0,
+                        "activityStatus": "Active"
+                      }
+                    },
+                    {
+                      "journalEntryAction": "Reversal",
+                      "accountingDate": "2026-10-07T00:00:00.0000000+00:00",
+                      "originalValuationPointCode": "VP_02",
+                      "correctionReason": "InstructionCancelled",
+                      "settlementCurrency": "USD",
+                      "portfolioId": {
+                        "scope": "MyScope",
+                        "code": "MyPortfolio"
+                      },
+                      "settlementActivity": {
+                        "activityId": "MyScope|MyPortfolio|SI|SI_BUY_01",
+                        "portfolioId": {
+                          "scope": "MyScope",
+                          "code": "MyPortfolio"
+                        },
+                        "activityType": "Settled",
+                        "activityBasis": "Instruction",
+                        "activityDate": "2026-10-01T00:00:00.0000000+00:00",
+                        "settlementCategory": "CashSettlement",
+                        "transactionId": "BUY_01",
+                        "settlementInstructionId": "SI_BUY_01",
+                        "holdingIds": [
+                          12345
+                        ],
+                        "lusidInstrumentId": "CCY_USD",
+                        "instrumentScope": "default",
+                        "contractualSettlementDate": "2026-10-01T00:00:00.0000000+00:00",
+                        "custodianAccountId": {
+                          "scope": "MyScope",
+                          "code": "MyCashAccount"
+                        },
+                        "custodianAccountNumber": "0012345",
+                        "custodianAccountName": "USD cash account",
+                        "units": -200000,
+                        "direction": "Debit",
+                        "daysOverdue": 0,
+                        "activityStatus": "ActiveReversal"
+                      }
+                    }
+                  ],
+                  "href": "http://example.com",
+                  "links": []
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValuationPointResourceListOfValuationPointSettlementActivity"
+                },
+                "example": {
+                  "startValuationPoint": {
+                    "aborId": {
+                      "scope": "aborScope",
+                      "code": "DiaryEntryCode"
+                    },
+                    "diaryEntryCode": "DiaryEntryCode",
+                    "type": "Period",
+                    "name": "2023_Q1",
+                    "status": "Final",
+                    "applyClearDown": false,
+                    "effectiveAt": "2023-04-02T15:10:10.0000000+00:00",
+                    "queryAsAt": "2023-04-15T15:10:10.0000000+00:00",
+                    "previousEntryTime": "0001-01-01T00:00:00.0000000+00:00",
+                    "properties": {
+                      "DiaryEntry/AccountingDiary/Reports": {
+                        "key": "DiaryEntry/AccountingDiary/Reports",
+                        "value": {
+                          "labelValue": "Some comments"
+                        }
+                      }
+                    }
+                  },
+                  "version": {
+                    "effectiveFrom": "2026-10-09T00:00:00.0000000+00:00",
+                    "asAtDate": "2026-10-09T17:00:00.0000000+00:00"
+                  },
+                  "values": [
+                    {
+                      "journalEntryAction": "Default",
+                      "accountingDate": "2026-10-08T00:00:00.0000000+00:00",
+                      "settlementCurrency": "USD",
+                      "portfolioId": {
+                        "scope": "MyScope",
+                        "code": "MyPortfolio"
+                      },
+                      "settlementActivity": {
+                        "activityId": "MyScope|MyPortfolio|SI|SI_BUY_02",
+                        "portfolioId": {
+                          "scope": "MyScope",
+                          "code": "MyPortfolio"
+                        },
+                        "activityType": "Settled",
+                        "activityBasis": "Instruction",
+                        "activityDate": "2026-10-08T00:00:00.0000000+00:00",
+                        "settlementCategory": "CashSettlement",
+                        "transactionId": "BUY_02",
+                        "settlementInstructionId": "SI_BUY_02",
+                        "holdingIds": [
+                          12345
+                        ],
+                        "lusidInstrumentId": "CCY_USD",
+                        "instrumentScope": "default",
+                        "contractualSettlementDate": "2026-10-08T00:00:00.0000000+00:00",
+                        "custodianAccountId": {
+                          "scope": "MyScope",
+                          "code": "MyCashAccount"
+                        },
+                        "custodianAccountNumber": "0012345",
+                        "custodianAccountName": "USD cash account",
+                        "units": -150000,
+                        "direction": "Debit",
+                        "daysOverdue": 0,
+                        "activityStatus": "Active"
+                      }
+                    },
+                    {
+                      "journalEntryAction": "Reversal",
+                      "accountingDate": "2026-10-07T00:00:00.0000000+00:00",
+                      "originalValuationPointCode": "VP_02",
+                      "correctionReason": "InstructionCancelled",
+                      "settlementCurrency": "USD",
+                      "portfolioId": {
+                        "scope": "MyScope",
+                        "code": "MyPortfolio"
+                      },
+                      "settlementActivity": {
+                        "activityId": "MyScope|MyPortfolio|SI|SI_BUY_01",
+                        "portfolioId": {
+                          "scope": "MyScope",
+                          "code": "MyPortfolio"
+                        },
+                        "activityType": "Settled",
+                        "activityBasis": "Instruction",
+                        "activityDate": "2026-10-01T00:00:00.0000000+00:00",
+                        "settlementCategory": "CashSettlement",
+                        "transactionId": "BUY_01",
+                        "settlementInstructionId": "SI_BUY_01",
+                        "holdingIds": [
+                          12345
+                        ],
+                        "lusidInstrumentId": "CCY_USD",
+                        "instrumentScope": "default",
+                        "contractualSettlementDate": "2026-10-01T00:00:00.0000000+00:00",
+                        "custodianAccountId": {
+                          "scope": "MyScope",
+                          "code": "MyCashAccount"
+                        },
+                        "custodianAccountNumber": "0012345",
+                        "custodianAccountName": "USD cash account",
+                        "units": -200000,
+                        "direction": "Debit",
+                        "daysOverdue": 0,
+                        "activityStatus": "ActiveReversal"
+                      }
+                    }
+                  ],
+                  "href": "http://example.com",
+                  "links": []
                 }
               }
             }
@@ -284793,6 +285373,9 @@
           },
           "variationMarginAccruedPortfolioCcy": {
             "$ref": "#/components/schemas/CurrencyAndAmount"
+          },
+          "washSale": {
+            "$ref": "#/components/schemas/PortfolioHoldingWashSale"
           }
         },
         "additionalProperties": false,
@@ -284814,6 +285397,28 @@
         },
         "additionalProperties": false,
         "description": "A holding entitlement to create or update, with the portfolio it belongs to."
+      },
+      "PortfolioHoldingWashSale": {
+        "type": "object",
+        "properties": {
+          "adjustment": {
+            "$ref": "#/components/schemas/CurrencyAndAmount"
+          },
+          "taxCost": {
+            "$ref": "#/components/schemas/CurrencyAndAmount"
+          },
+          "adjustedUnits": {
+            "type": "number",
+            "format": "double"
+          },
+          "adjustedHoldingStartDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "What a holding of a portfolio elected into the UsWashSales loss deferral regime carries for tax beside its\r\nbook figures: the disallowed losses sitting in its shares, its tax cost, and the date the holding period of\r\nthose shares runs from. The holding's own cost and purchase date are not changed. All amounts are in the\r\nportfolio currency."
       },
       "PortfolioId": {
         "type": "object",
@@ -287030,7 +287635,7 @@
           },
           "maturedInstrumentValuation": {
             "type": "string",
-            "description": "How a position in an instrument that has matured is valued. One of \"Fail\" (default: the request fails\r\nwith a maturity error, as it always has), \"ZeroPv\" (the position is valued at zero with the maturity\r\nerror attached as a diagnostic) or \"ValueAsHeld\" (a Bond, ComplexBond or InflationLinked position\r\nthat is still held is valued at its recorded quantity times the supplied price, with zero accrued\r\ninterest, at and after maturity, under SimpleStatic, BondLookupPricer or OverrideOnlyPricer; a missing\r\nprice fails as it would before maturity, and other instrument types and models behave as under\r\n\"ZeroPv\"). Supersedes returnZeroPv.instrumentMatured: when this is\r\nabsent, that flag set to true behaves as \"ZeroPv\" and false as \"Fail\". Available values: Fail, ZeroPv, ValueAsHeld.",
+            "description": "How a position in an instrument that has matured is valued. One of \"Fail\" (default: the request fails\r\nwith a maturity error, as it always has), \"ZeroPv\" (the position is valued at zero with the maturity\r\nerror attached as a diagnostic) or \"ValueAsHeld\" (a Bond, ComplexBond or InflationLinked position\r\nthat is still held is valued at its recorded quantity times the supplied price, with zero accrued\r\ninterest, at and after maturity, under SimpleStatic, BondLookupPricer or OverrideOnlyPricer, and a\r\nFlexibleLoan position likewise at its balance times the price under FlexibleLoanPricer with\r\nusePriceQuoteForCleanPV; a missing price fails as it would before maturity, and other instrument types\r\nand models behave as under \"ZeroPv\"). Supersedes returnZeroPv.instrumentMatured: when this is\r\nabsent, that flag set to true behaves as \"ZeroPv\" and false as \"Fail\". Available values: Fail, ZeroPv, ValueAsHeld.",
             "nullable": true
           },
           "inflationLinkedBondIndexationEvents": {
@@ -290560,6 +291165,9 @@
           },
           "recognition": {
             "$ref": "#/components/schemas/RealisedGainLossRecognition"
+          },
+          "washSale": {
+            "$ref": "#/components/schemas/RealisedGainLossWashSale"
           }
         },
         "additionalProperties": false
@@ -290654,6 +291262,135 @@
         },
         "additionalProperties": false,
         "description": "For a sale on a NAV type that recognises amortisation on a schedule: the amortisation the sold units had recognised\r\nat the last recognition date before the sale, and the catch-up the sale realises on top of it. Together they are\r\nthe sale's realised amortisation."
+      },
+      "RealisedGainLossWashSale": {
+        "type": "object",
+        "properties": {
+          "disallowedLoss": {
+            "$ref": "#/components/schemas/CurrencyAndAmount"
+          },
+          "allowedLoss": {
+            "$ref": "#/components/schemas/CurrencyAndAmount"
+          },
+          "adjustmentReleased": {
+            "$ref": "#/components/schemas/CurrencyAndAmount"
+          },
+          "taxCost": {
+            "$ref": "#/components/schemas/CurrencyAndAmount"
+          },
+          "taxGainLoss": {
+            "$ref": "#/components/schemas/CurrencyAndAmount"
+          },
+          "status": {
+            "type": "string",
+            "description": "Available values: Final, Provisional.",
+            "nullable": true
+          },
+          "parts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RealisedGainLossWashSalePart"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "The US wash sale figures the engine worked for a realised-gain/loss leg of a portfolio elected into the\r\nUsWashSales loss deferral regime: the loss disallowed and the loss that stands, the tax cost and the tax gain\r\nor loss, whether the figures can still change, and the parts of the leg with their holding period and the\r\nshares that replaced them. The leg's own cost and realised figures are the book figures and are not changed.\r\nAll amounts are in the portfolio currency."
+      },
+      "RealisedGainLossWashSalePart": {
+        "type": "object",
+        "properties": {
+          "units": {
+            "type": "number",
+            "format": "double"
+          },
+          "proceeds": {
+            "$ref": "#/components/schemas/CurrencyAndAmount"
+          },
+          "bookCost": {
+            "$ref": "#/components/schemas/CurrencyAndAmount"
+          },
+          "adjustmentReleased": {
+            "$ref": "#/components/schemas/CurrencyAndAmount"
+          },
+          "releasedWashSaleId": {
+            "type": "string",
+            "nullable": true
+          },
+          "taxCost": {
+            "$ref": "#/components/schemas/CurrencyAndAmount"
+          },
+          "disallowedLoss": {
+            "$ref": "#/components/schemas/CurrencyAndAmount"
+          },
+          "allowedLoss": {
+            "$ref": "#/components/schemas/CurrencyAndAmount"
+          },
+          "taxGainLoss": {
+            "$ref": "#/components/schemas/CurrencyAndAmount"
+          },
+          "adjustedHoldingStartDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "term": {
+            "type": "string",
+            "description": "Available values: Short, Long.",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "description": "Available values: Final, Provisional.",
+            "nullable": true
+          },
+          "replacements": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RealisedGainLossWashSaleReplacement"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "The shares of a realised-gain/loss leg that carried one wash sale adjustment and one holding period. A leg has\r\none part unless the tax lot it closed held shares that replaced an earlier loss beside shares that did not.\r\nAll amounts are in the portfolio currency."
+      },
+      "RealisedGainLossWashSaleReplacement": {
+        "type": "object",
+        "properties": {
+          "washSaleId": {
+            "type": "string",
+            "nullable": true
+          },
+          "transactionId": {
+            "type": "string",
+            "nullable": true
+          },
+          "taxLotId": {
+            "type": "string",
+            "nullable": true
+          },
+          "acquisitionDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "daysFromDisposal": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "units": {
+            "type": "number",
+            "format": "double"
+          },
+          "disallowedLoss": {
+            "$ref": "#/components/schemas/CurrencyAndAmount"
+          },
+          "adjustedHoldingStartDate": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The shares of one acquisition that replaced shares sold at a loss under the US wash sale rule, and the loss\r\nmoved into them."
       },
       "RecallableCapitalExpiryEvent": {
         "allOf": [
@@ -299632,6 +300369,14 @@
           },
           "settlementInstruction": {
             "$ref": "#/components/schemas/TransactionSettlementInstruction"
+          },
+          "activityStatus": {
+            "type": "string",
+            "description": "The status of the settlement on a fund's valuation point report, which follows the settlement and not the transaction: Active, ActiveReversal, ActiveTrueUp, Amended or Cancelled. Populated only on that report. Available values: Active, ActiveReversal, ActiveTrueUp, Amended, Cancelled.",
+            "nullable": true
+          },
+          "custodianAccount": {
+            "$ref": "#/components/schemas/CustodianAccount"
           }
         },
         "additionalProperties": false
@@ -316015,6 +316760,197 @@
         },
         "additionalProperties": false,
         "description": "ResourceList with extra header fields used by the various ValuationPoint endpoints for returning additional context related to the list of results."
+      },
+      "ValuationPointResourceListOfValuationPointSettlementActivity": {
+        "required": [
+          "values",
+          "version"
+        ],
+        "type": "object",
+        "properties": {
+          "startValuationPoint": {
+            "$ref": "#/components/schemas/DiaryEntry"
+          },
+          "diagnostics": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ValuationPointDiagnostic"
+            },
+            "nullable": true
+          },
+          "version": {
+            "$ref": "#/components/schemas/Version"
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ValuationPointSettlementActivity"
+            }
+          },
+          "href": {
+            "type": "string",
+            "format": "uri",
+            "nullable": true
+          },
+          "nextPage": {
+            "type": "string",
+            "nullable": true
+          },
+          "previousPage": {
+            "type": "string",
+            "nullable": true
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Link"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "ResourceList with extra header fields used by the various ValuationPoint endpoints for returning additional context related to the list of results."
+      },
+      "ValuationPointSettlementActivity": {
+        "required": [
+          "accountingDate",
+          "journalEntryAction",
+          "portfolioId",
+          "settlementActivity"
+        ],
+        "type": "object",
+        "properties": {
+          "journalEntryAction": {
+            "minLength": 1,
+            "type": "string",
+            "description": "Default for activity settled in the period. Reversal and TrueUp for the correction of activity dated in a period accepted before it: what was reported and is no longer so, and what replaced it. Available values: Default, Reversal, TrueUp."
+          },
+          "accountingDate": {
+            "type": "string",
+            "description": "The activity date of a Default row. The start of the period a Reversal or TrueUp row is reported in.",
+            "format": "date-time"
+          },
+          "originalValuationPointCode": {
+            "type": "string",
+            "description": "The valuation point whose period contains the activity date of a Reversal or TrueUp row. Not populated for a Default row.",
+            "nullable": true
+          },
+          "correctionReason": {
+            "type": "string",
+            "description": "Why a Reversal or TrueUp row is reported: TransactionBackdated, TransactionAmended, TransactionCancelled, InstructionAdded, InstructionAmended, InstructionCancelled, InstructionRejected, AutomaticCancelled, EventAdded, EventAmended, EventCancelled or EntitlementChanged. EventAdded is an event that did not exist when the period was accepted, and EventAmended one that did and has changed since. Not populated for a Default row. Available values: TransactionBackdated, TransactionAmended, TransactionCancelled, InstructionAdded, InstructionAmended, InstructionCancelled, InstructionRejected, AutomaticCancelled, EventAmended, EventCancelled, EntitlementChanged, EventAdded.",
+            "nullable": true
+          },
+          "settlementCurrency": {
+            "type": "string",
+            "description": "The ISO code of the currency the cash settled in. For a settlement in lieu this is the currency paid.",
+            "nullable": true
+          },
+          "portfolioId": {
+            "$ref": "#/components/schemas/ResourceId"
+          },
+          "settlementActivity": {
+            "$ref": "#/components/schemas/SettlementActivity"
+          },
+          "properties": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Property"
+            },
+            "description": "The requested properties of the instrument the activity settles, and of its portfolio. Not populated when none are asked for.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ValuationPointSettlementActivityQueryParameters": {
+        "required": [
+          "end"
+        ],
+        "type": "object",
+        "properties": {
+          "start": {
+            "$ref": "#/components/schemas/DateOrDiaryEntry"
+          },
+          "end": {
+            "$ref": "#/components/schemas/DateOrDiaryEntry"
+          },
+          "variant": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9\\-_]+$",
+            "type": "string",
+            "description": "The variant of the end valuation point, which can only be given when it is an Estimate.",
+            "nullable": true
+          },
+          "filter": {
+            "maxLength": 16384,
+            "minLength": 0,
+            "pattern": "^[\\s\\S]*$",
+            "type": "string",
+            "description": "Expression to filter the results. Every field returned can be filtered on, as can every property asked for, for example \"settlementActivity.activityBasis eq 'Instruction'\".",
+            "nullable": true
+          },
+          "transactionPropertyKeys": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "The key that uniquely identifies the property. It has the format {domain}/{scope}/{code}."
+            },
+            "description": "Property keys from the 'Transaction' domain to decorate onto each row's transaction.",
+            "nullable": true
+          },
+          "settlementInstructionPropertyKeys": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "The key that uniquely identifies the property. It has the format {domain}/{scope}/{code}."
+            },
+            "description": "Property keys from the 'SettlementInstruction' domain to decorate onto each row's settlement instruction.",
+            "nullable": true
+          },
+          "custodianAccountPropertyKeys": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "The key that uniquely identifies the property. It has the format {domain}/{scope}/{code}."
+            },
+            "description": "Property keys from the 'CustodianAccount' domain to decorate onto each row's custodian account.",
+            "nullable": true
+          },
+          "instrumentPropertyKeys": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "The key that uniquely identifies the property. It has the format {domain}/{scope}/{code}."
+            },
+            "description": "Property keys from the 'Instrument' domain to decorate onto each row, for the instrument it settles.",
+            "nullable": true
+          },
+          "portfolioPropertyKeys": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "The key that uniquely identifies the property. It has the format {domain}/{scope}/{code}."
+            },
+            "description": "Property keys from the 'Portfolio' domain to decorate onto each row, for its portfolio.",
+            "nullable": true
+          },
+          "limit": {
+            "type": "integer",
+            "description": "When paginating, limit the number of returned results to this many. Defaults to 100 if not specified.",
+            "format": "int32",
+            "nullable": true
+          },
+          "page": {
+            "maxLength": 500,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9\\+/]*={0,3}$",
+            "type": "string",
+            "description": "The pagination token to use to continue listing settlement activity from a previous call. The other fields must be as they were in that call.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
       },
       "ValuationRequest": {
         "required": [
