@@ -9,7 +9,7 @@
       "url": "https://www.finbourne.com",
       "email": "info@finbourne.com"
     },
-    "version": "2.0.1812",
+    "version": "2.0.1813",
     "x-logo": {
       "url": "https://www.lusid.com/app/assets/logo_white.png",
       "backgroundColor": "#415464"
@@ -67702,7 +67702,7 @@
           "Funds"
         ],
         "summary": "[EARLY ACCESS] ListTaxChanges: [EARLY ACCESS] ListTaxChanges: List what changed in the tax records of a Fund between two asAt times.",
-        "description": "Compares the tax records of one tax period as they stood at fromAsAt with how they stand at toAsAt, and returns one row for each item that differs: a return line, a provision, a pool record, a holding, a disposal match or a classification. Each row carries the item's figures at both asAt times, the tax period and whether its return was Final at toAsAt, and the changes written between the two asAt times that explain it. Where no cause can be attributed the causes are empty, and where several changes explain a row all of them are returned. Pass level and itemId to compare one item. A Fund outside the UK chargeable gains regime has no rows. The two asAt times may be at most 31 days apart, and a read that finds more than 2,000 changed items is refused: narrow it with level, cause or itemId. A read is also refused where the provisions of more than 12 valuation points may have changed between the two asAt times and are not approved, since each of those is computed again from the Fund's records: bring the two asAt times closer together, or pass a level other than Provision. An instrument event is read only where the Fund holds or has traded its instrument. An event on an instrument held only through holdings adjustments and no longer held at the period end is not read, nor is an event a corporate action source inherits from another source: neither is named as a cause, and a provision changed only by one is not listed. The rows of a list are kept for up to 10 minutes for the user who read them, so that its later pages do not read the Fund again: a change to what that user is entitled to read is applied to a list already started only after that time.",
+        "description": "Compares the tax records of one tax period as they stood at fromAsAt with how they stand at toAsAt, and returns one row for each item that differs: a return line, a provision, a pool record, a holding, a disposal match or a classification. Each row carries the item's figures at both asAt times, the tax period and whether its return was Final at toAsAt, and the changes written between the two asAt times that explain it. Where no cause can be attributed the causes are empty, and where several changes explain a row all of them are returned. Pass level and itemId to compare one item. An acknowledgement of a Final return's late changes that was recorded after fromAsAt and no later than toAsAt is a row as well, at the level Acknowledgement, with who acknowledged, when and why as its cause. A Fund outside the UK chargeable gains regime has no rows. The two asAt times may be at most 31 days apart, and a read that finds more than 2,000 changed items is refused: narrow it with level, cause or itemId. A read is also refused where the provisions of more than 12 valuation points may have changed between the two asAt times and are not approved, since each of those is computed again from the Fund's records: bring the two asAt times closer together, or pass a level other than Provision. An instrument event is read only where the Fund holds or has traded its instrument. An event on an instrument held only through holdings adjustments and no longer held at the period end is not read, nor is an event a corporate action source inherits from another source: neither is named as a cause, and a provision changed only by one is not listed. The rows of a list are kept for up to 10 minutes for the user who read them, so that its later pages do not read the Fund again: a change to what that user is entitled to read is applied to a list already started only after that time.",
         "operationId": "ListTaxChanges",
         "parameters": [
           {
@@ -67772,7 +67772,7 @@
           {
             "name": "level",
             "in": "query",
-            "description": "Return only the rows at this level. Available values: ReturnLine, Provision, PoolRecord, Holding, DisposalMatch, Classification.",
+            "description": "Return only the rows at this level. Available values: ReturnLine, Provision, PoolRecord, Holding, DisposalMatch, Classification, Acknowledgement.",
             "schema": {
               "maxLength": 64,
               "minLength": 0,
@@ -67782,7 +67782,7 @@
           {
             "name": "cause",
             "in": "query",
-            "description": "Return only the rows with a cause of this type. Available values: TransactionAdded, TransactionAmended, TransactionCancelled, InstrumentEvent, Price, Classification, Override, ConfigurationVersion, or Unattributed for the rows with no cause.",
+            "description": "Return only the rows with a cause of this type. Available values: TransactionAdded, TransactionAmended, TransactionCancelled, InstrumentEvent, Price, Classification, Override, ConfigurationVersion, Acknowledgement, or Unattributed for the rows with no cause.",
             "schema": {
               "maxLength": 64,
               "minLength": 0,
@@ -69294,7 +69294,7 @@
           "Funds"
         ],
         "summary": "[EARLY ACCESS] ListTaxLateChanges: [EARLY ACCESS] ListTaxLateChanges: List the items of a tax period that changed after its tax return went Final.",
-        "description": "Compares the tax records of one tax period as they stood when its return went Final with how they stand at asAt, and returns one row for each item that differs: a return line, a provision, a pool record, a holding, a disposal match or a classification. These are the items the impact of GetTaxLateChangeImpact counts, with each item's figures before and after and the changes that explain it. A return that is not Final has no rows. Where the provisions of more than 12 valuation points would have to be computed again they are left out of the comparison. A read that finds more than 2,000 items after the filters are applied is refused: narrow it with level, cause or itemId.",
+        "description": "Compares the tax records of one tax period as they stood when its return went Final with how they stand at asAt, and returns one row for each item that differs: a return line, a provision, a pool record, a holding, a disposal match or a classification. These are the items the impact of GetTaxLateChangeImpact counts, with each item's figures before and after and the changes that explain it. Each acknowledgement recorded with AcknowledgeTaxLateChanges by asAt is a row as well, at the level Acknowledgement, with who acknowledged, when and why as its cause; these rows are not among the items the impact counts. A return that is not Final has no rows. Where the provisions of more than 12 valuation points would have to be computed again they are left out of the comparison. A read that finds more than 2,000 items after the filters are applied is refused: narrow it with level, cause or itemId.",
         "operationId": "ListTaxLateChanges",
         "parameters": [
           {
@@ -69353,7 +69353,7 @@
           {
             "name": "level",
             "in": "query",
-            "description": "Return only the rows at this level. Available values: ReturnLine, Provision, PoolRecord, Holding, DisposalMatch, Classification.",
+            "description": "Return only the rows at this level. Available values: ReturnLine, Provision, PoolRecord, Holding, DisposalMatch, Classification, Acknowledgement.",
             "schema": {
               "maxLength": 64,
               "minLength": 0,
@@ -69363,7 +69363,7 @@
           {
             "name": "cause",
             "in": "query",
-            "description": "Return only the rows with a cause of this type. Available values: TransactionAdded, TransactionAmended, TransactionCancelled, InstrumentEvent, Price, Classification, Override, ConfigurationVersion, or Unattributed for the rows with no cause.",
+            "description": "Return only the rows with a cause of this type. Available values: TransactionAdded, TransactionAmended, TransactionCancelled, InstrumentEvent, Price, Classification, Override, ConfigurationVersion, Acknowledgement, or Unattributed for the rows with no cause.",
             "schema": {
               "maxLength": 64,
               "minLength": 0,
@@ -69729,6 +69729,600 @@
               "text/json": {
                 "schema": {
                   "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": []
+          }
+        ],
+        "x-fbn-apistatus": "EarlyAccess"
+      }
+    },
+    "/api/funds/{scope}/{code}/tax/late-changes/$acknowledge": {
+      "post": {
+        "tags": [
+          "Funds"
+        ],
+        "summary": "[EARLY ACCESS] AcknowledgeTaxLateChanges: [EARLY ACCESS] AcknowledgeTaxLateChanges: Acknowledge the changes made to a tax period after its tax return went Final.",
+        "description": "Records that the user of the request has seen and accepts the late changes to a tax period as they stand now, with the reason given. Nothing is posted or held: the ledger of the Tax NAV type books its corrections whether or not the late changes are acknowledged. The request carries the impactDigest of the impact that was read with GetTaxLateChangeImpact. It is refused when the return is not Final, when the period has no late changes, and when the impactDigest is not that of the late changes as they stand now, because the period's records have changed since the impact was read: read the impact again and acknowledge what it shows. The impact is returned with acknowledged true and the acknowledgement added to its acknowledgements. Acknowledging the same late changes again, as the same user and for the same reason, records nothing more. When the period's records change again the digest changes, acknowledged goes back to false and the earlier acknowledgements stay on the record. Each acknowledgement is also a row of ListTaxLateChanges and of ListTaxChanges, at the level Acknowledgement.",
+        "operationId": "AcknowledgeTaxLateChanges",
+        "parameters": [
+          {
+            "name": "scope",
+            "in": "path",
+            "description": "The scope of the Fund.",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9\\-_]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "code",
+            "in": "path",
+            "description": "The code of the Fund. Together with the scope this uniquely identifies the Fund.",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9\\-_]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "The tax period, the digest of the impact that was read and the reason the late changes are accepted.",
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/TaxLateChangeAcknowledgementRequest"
+              },
+              "example": {
+                "taxPeriod": "2024",
+                "impactDigest": "5b1f6f0a9c3e4d7b8a2c1e0f9d8c7b6a5f4e3d2c1b0a9f8e7d6c5b4a39281706",
+                "reason": "Late sale agreed with the tax team; the gain of 100 goes into the 2025 return as a prior-period line"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TaxLateChangeAcknowledgementRequest"
+              },
+              "example": {
+                "taxPeriod": "2024",
+                "impactDigest": "5b1f6f0a9c3e4d7b8a2c1e0f9d8c7b6a5f4e3d2c1b0a9f8e7d6c5b4a39281706",
+                "reason": "Late sale agreed with the tax team; the gain of 100 goes into the 2025 return as a prior-period line"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TaxLateChangeAcknowledgementRequest"
+              },
+              "example": {
+                "taxPeriod": "2024",
+                "impactDigest": "5b1f6f0a9c3e4d7b8a2c1e0f9d8c7b6a5f4e3d2c1b0a9f8e7d6c5b4a39281706",
+                "reason": "Late sale agreed with the tax team; the gain of 100 goes into the 2025 return as a prior-period line"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/TaxLateChangeAcknowledgementRequest"
+              },
+              "example": {
+                "taxPeriod": "2024",
+                "impactDigest": "5b1f6f0a9c3e4d7b8a2c1e0f9d8c7b6a5f4e3d2c1b0a9f8e7d6c5b4a39281706",
+                "reason": "Late sale agreed with the tax team; the gain of 100 goes into the 2025 return as a prior-period line"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The impact of the late changes to the tax period, with the acknowledgement on it.",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaxLateChangeImpact"
+                },
+                "example": {
+                  "taxPeriod": {
+                    "label": "2024",
+                    "start": "2024-01-01T00:00:00.0000000+00:00",
+                    "end": "2024-12-31T00:00:00.0000000+00:00"
+                  },
+                  "returnStatus": "Final",
+                  "finalAsAt": "2025-03-03T16:00:00.0000000+00:00",
+                  "asAt": "2025-04-22T09:00:00.0000000+00:00",
+                  "hasLateChanges": true,
+                  "impactDigest": "5b1f6f0a9c3e4d7b8a2c1e0f9d8c7b6a5f4e3d2c1b0a9f8e7d6c5b4a39281706",
+                  "acknowledged": true,
+                  "figures": [
+                    {
+                      "name": "LineA",
+                      "description": "Line A: chargeable gains on disposals",
+                      "before": 120,
+                      "after": 220,
+                      "change": 100
+                    },
+                    {
+                      "name": "LineD",
+                      "description": "Line D: deemed disposal instalments",
+                      "before": 0,
+                      "after": 0,
+                      "change": 0
+                    },
+                    {
+                      "name": "LineLR",
+                      "description": "Line LR: loan relationship net credit or debit",
+                      "before": 0,
+                      "after": 0,
+                      "change": 0
+                    },
+                    {
+                      "name": "LedgerCapitalGainLoss",
+                      "description": "Ledger capital gain or loss over the period",
+                      "before": 240,
+                      "after": 300,
+                      "change": 60
+                    }
+                  ],
+                  "changedItemCounts": [
+                    {
+                      "level": "ReturnLine",
+                      "added": 0,
+                      "removed": 0,
+                      "changed": 1
+                    },
+                    {
+                      "level": "Provision",
+                      "added": 0,
+                      "removed": 0,
+                      "changed": 0
+                    },
+                    {
+                      "level": "PoolRecord",
+                      "added": 0,
+                      "removed": 0,
+                      "changed": 1
+                    },
+                    {
+                      "level": "Holding",
+                      "added": 0,
+                      "removed": 0,
+                      "changed": 1
+                    },
+                    {
+                      "level": "DisposalMatch",
+                      "added": 1,
+                      "removed": 0,
+                      "changed": 0
+                    },
+                    {
+                      "level": "Classification",
+                      "added": 0,
+                      "removed": 0,
+                      "changed": 0
+                    }
+                  ],
+                  "provisionsCompared": true,
+                  "lateTransactions": [
+                    {
+                      "portfolio": {
+                        "scope": "FundScope",
+                        "code": "EquityPortfolio"
+                      },
+                      "transactionId": "TXN-000187",
+                      "changeType": "TransactionAdded",
+                      "instrumentId": "LUID_00003D4X",
+                      "instrumentName": "Example Equity plc",
+                      "transactionType": "Sell",
+                      "tradeDate": "2024-12-02T00:00:00.0000000+00:00",
+                      "settlementDate": "2024-12-04T00:00:00.0000000+00:00",
+                      "enteredAt": "2025-04-14T11:20:00.0000000+00:00",
+                      "userId": "00u91lo2d7X42sdse2p7",
+                      "inPeriod": true
+                    }
+                  ],
+                  "lateTransactionCount": 1,
+                  "instrumentEvents": [],
+                  "corrections": {
+                    "from": "2024-01-01T00:00:00.0000000+00:00",
+                    "to": "2025-04-22T09:00:00.0000000+00:00",
+                    "reversalTotal": 0,
+                    "trueUpTotal": 100,
+                    "netTotal": 100,
+                    "lineCount": 2,
+                    "lines": [
+                      {
+                        "transactionId": "TXN-000187",
+                        "journalEntryAction": "TrueUp",
+                        "accountingDate": "2024-12-31T00:00:00.0000000+00:00",
+                        "activityDate": "2024-12-02T00:00:00.0000000+00:00",
+                        "instrumentId": "LUID_00003D4X",
+                        "economicBucket": "NA_Cost",
+                        "baseAmount": 100
+                      },
+                      {
+                        "transactionId": "TXN-000187",
+                        "journalEntryAction": "TrueUp",
+                        "accountingDate": "2024-12-31T00:00:00.0000000+00:00",
+                        "activityDate": "2024-12-02T00:00:00.0000000+00:00",
+                        "instrumentId": "LUID_00003D4X",
+                        "economicBucket": "PL_RealPriceGL",
+                        "baseAmount": -100
+                      }
+                    ]
+                  },
+                  "acknowledgements": [
+                    {
+                      "impactDigest": "5b1f6f0a9c3e4d7b8a2c1e0f9d8c7b6a5f4e3d2c1b0a9f8e7d6c5b4a39281706",
+                      "acknowledgedAt": "2025-04-22T09:00:00.0000000+00:00",
+                      "userId": "00u91lo2d7X42sdse2p7",
+                      "reason": "Late sale agreed with the tax team; the gain of 100 goes into the 2025 return as a prior-period line"
+                    }
+                  ]
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaxLateChangeImpact"
+                },
+                "example": {
+                  "taxPeriod": {
+                    "label": "2024",
+                    "start": "2024-01-01T00:00:00.0000000+00:00",
+                    "end": "2024-12-31T00:00:00.0000000+00:00"
+                  },
+                  "returnStatus": "Final",
+                  "finalAsAt": "2025-03-03T16:00:00.0000000+00:00",
+                  "asAt": "2025-04-22T09:00:00.0000000+00:00",
+                  "hasLateChanges": true,
+                  "impactDigest": "5b1f6f0a9c3e4d7b8a2c1e0f9d8c7b6a5f4e3d2c1b0a9f8e7d6c5b4a39281706",
+                  "acknowledged": true,
+                  "figures": [
+                    {
+                      "name": "LineA",
+                      "description": "Line A: chargeable gains on disposals",
+                      "before": 120,
+                      "after": 220,
+                      "change": 100
+                    },
+                    {
+                      "name": "LineD",
+                      "description": "Line D: deemed disposal instalments",
+                      "before": 0,
+                      "after": 0,
+                      "change": 0
+                    },
+                    {
+                      "name": "LineLR",
+                      "description": "Line LR: loan relationship net credit or debit",
+                      "before": 0,
+                      "after": 0,
+                      "change": 0
+                    },
+                    {
+                      "name": "LedgerCapitalGainLoss",
+                      "description": "Ledger capital gain or loss over the period",
+                      "before": 240,
+                      "after": 300,
+                      "change": 60
+                    }
+                  ],
+                  "changedItemCounts": [
+                    {
+                      "level": "ReturnLine",
+                      "added": 0,
+                      "removed": 0,
+                      "changed": 1
+                    },
+                    {
+                      "level": "Provision",
+                      "added": 0,
+                      "removed": 0,
+                      "changed": 0
+                    },
+                    {
+                      "level": "PoolRecord",
+                      "added": 0,
+                      "removed": 0,
+                      "changed": 1
+                    },
+                    {
+                      "level": "Holding",
+                      "added": 0,
+                      "removed": 0,
+                      "changed": 1
+                    },
+                    {
+                      "level": "DisposalMatch",
+                      "added": 1,
+                      "removed": 0,
+                      "changed": 0
+                    },
+                    {
+                      "level": "Classification",
+                      "added": 0,
+                      "removed": 0,
+                      "changed": 0
+                    }
+                  ],
+                  "provisionsCompared": true,
+                  "lateTransactions": [
+                    {
+                      "portfolio": {
+                        "scope": "FundScope",
+                        "code": "EquityPortfolio"
+                      },
+                      "transactionId": "TXN-000187",
+                      "changeType": "TransactionAdded",
+                      "instrumentId": "LUID_00003D4X",
+                      "instrumentName": "Example Equity plc",
+                      "transactionType": "Sell",
+                      "tradeDate": "2024-12-02T00:00:00.0000000+00:00",
+                      "settlementDate": "2024-12-04T00:00:00.0000000+00:00",
+                      "enteredAt": "2025-04-14T11:20:00.0000000+00:00",
+                      "userId": "00u91lo2d7X42sdse2p7",
+                      "inPeriod": true
+                    }
+                  ],
+                  "lateTransactionCount": 1,
+                  "instrumentEvents": [],
+                  "corrections": {
+                    "from": "2024-01-01T00:00:00.0000000+00:00",
+                    "to": "2025-04-22T09:00:00.0000000+00:00",
+                    "reversalTotal": 0,
+                    "trueUpTotal": 100,
+                    "netTotal": 100,
+                    "lineCount": 2,
+                    "lines": [
+                      {
+                        "transactionId": "TXN-000187",
+                        "journalEntryAction": "TrueUp",
+                        "accountingDate": "2024-12-31T00:00:00.0000000+00:00",
+                        "activityDate": "2024-12-02T00:00:00.0000000+00:00",
+                        "instrumentId": "LUID_00003D4X",
+                        "economicBucket": "NA_Cost",
+                        "baseAmount": 100
+                      },
+                      {
+                        "transactionId": "TXN-000187",
+                        "journalEntryAction": "TrueUp",
+                        "accountingDate": "2024-12-31T00:00:00.0000000+00:00",
+                        "activityDate": "2024-12-02T00:00:00.0000000+00:00",
+                        "instrumentId": "LUID_00003D4X",
+                        "economicBucket": "PL_RealPriceGL",
+                        "baseAmount": -100
+                      }
+                    ]
+                  },
+                  "acknowledgements": [
+                    {
+                      "impactDigest": "5b1f6f0a9c3e4d7b8a2c1e0f9d8c7b6a5f4e3d2c1b0a9f8e7d6c5b4a39281706",
+                      "acknowledgedAt": "2025-04-22T09:00:00.0000000+00:00",
+                      "userId": "00u91lo2d7X42sdse2p7",
+                      "reason": "Late sale agreed with the tax team; the gain of 100 goes into the 2025 return as a prior-period line"
+                    }
+                  ]
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaxLateChangeImpact"
+                },
+                "example": {
+                  "taxPeriod": {
+                    "label": "2024",
+                    "start": "2024-01-01T00:00:00.0000000+00:00",
+                    "end": "2024-12-31T00:00:00.0000000+00:00"
+                  },
+                  "returnStatus": "Final",
+                  "finalAsAt": "2025-03-03T16:00:00.0000000+00:00",
+                  "asAt": "2025-04-22T09:00:00.0000000+00:00",
+                  "hasLateChanges": true,
+                  "impactDigest": "5b1f6f0a9c3e4d7b8a2c1e0f9d8c7b6a5f4e3d2c1b0a9f8e7d6c5b4a39281706",
+                  "acknowledged": true,
+                  "figures": [
+                    {
+                      "name": "LineA",
+                      "description": "Line A: chargeable gains on disposals",
+                      "before": 120,
+                      "after": 220,
+                      "change": 100
+                    },
+                    {
+                      "name": "LineD",
+                      "description": "Line D: deemed disposal instalments",
+                      "before": 0,
+                      "after": 0,
+                      "change": 0
+                    },
+                    {
+                      "name": "LineLR",
+                      "description": "Line LR: loan relationship net credit or debit",
+                      "before": 0,
+                      "after": 0,
+                      "change": 0
+                    },
+                    {
+                      "name": "LedgerCapitalGainLoss",
+                      "description": "Ledger capital gain or loss over the period",
+                      "before": 240,
+                      "after": 300,
+                      "change": 60
+                    }
+                  ],
+                  "changedItemCounts": [
+                    {
+                      "level": "ReturnLine",
+                      "added": 0,
+                      "removed": 0,
+                      "changed": 1
+                    },
+                    {
+                      "level": "Provision",
+                      "added": 0,
+                      "removed": 0,
+                      "changed": 0
+                    },
+                    {
+                      "level": "PoolRecord",
+                      "added": 0,
+                      "removed": 0,
+                      "changed": 1
+                    },
+                    {
+                      "level": "Holding",
+                      "added": 0,
+                      "removed": 0,
+                      "changed": 1
+                    },
+                    {
+                      "level": "DisposalMatch",
+                      "added": 1,
+                      "removed": 0,
+                      "changed": 0
+                    },
+                    {
+                      "level": "Classification",
+                      "added": 0,
+                      "removed": 0,
+                      "changed": 0
+                    }
+                  ],
+                  "provisionsCompared": true,
+                  "lateTransactions": [
+                    {
+                      "portfolio": {
+                        "scope": "FundScope",
+                        "code": "EquityPortfolio"
+                      },
+                      "transactionId": "TXN-000187",
+                      "changeType": "TransactionAdded",
+                      "instrumentId": "LUID_00003D4X",
+                      "instrumentName": "Example Equity plc",
+                      "transactionType": "Sell",
+                      "tradeDate": "2024-12-02T00:00:00.0000000+00:00",
+                      "settlementDate": "2024-12-04T00:00:00.0000000+00:00",
+                      "enteredAt": "2025-04-14T11:20:00.0000000+00:00",
+                      "userId": "00u91lo2d7X42sdse2p7",
+                      "inPeriod": true
+                    }
+                  ],
+                  "lateTransactionCount": 1,
+                  "instrumentEvents": [],
+                  "corrections": {
+                    "from": "2024-01-01T00:00:00.0000000+00:00",
+                    "to": "2025-04-22T09:00:00.0000000+00:00",
+                    "reversalTotal": 0,
+                    "trueUpTotal": 100,
+                    "netTotal": 100,
+                    "lineCount": 2,
+                    "lines": [
+                      {
+                        "transactionId": "TXN-000187",
+                        "journalEntryAction": "TrueUp",
+                        "accountingDate": "2024-12-31T00:00:00.0000000+00:00",
+                        "activityDate": "2024-12-02T00:00:00.0000000+00:00",
+                        "instrumentId": "LUID_00003D4X",
+                        "economicBucket": "NA_Cost",
+                        "baseAmount": 100
+                      },
+                      {
+                        "transactionId": "TXN-000187",
+                        "journalEntryAction": "TrueUp",
+                        "accountingDate": "2024-12-31T00:00:00.0000000+00:00",
+                        "activityDate": "2024-12-02T00:00:00.0000000+00:00",
+                        "instrumentId": "LUID_00003D4X",
+                        "economicBucket": "PL_RealPriceGL",
+                        "baseAmount": -100
+                      }
+                    ]
+                  },
+                  "acknowledgements": [
+                    {
+                      "impactDigest": "5b1f6f0a9c3e4d7b8a2c1e0f9d8c7b6a5f4e3d2c1b0a9f8e7d6c5b4a39281706",
+                      "acknowledgedAt": "2025-04-22T09:00:00.0000000+00:00",
+                      "userId": "00u91lo2d7X42sdse2p7",
+                      "reason": "Late sale agreed with the tax team; the gain of 100 goes into the 2025 return as a prior-period line"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The details of the input related failure",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The impactDigest is not that of the late changes as they stand now.",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The acknowledgements stored for the tax period cannot be read.",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidProblemDetails"
                 }
               }
             }
@@ -96800,6 +97394,19 @@
               "type": "string",
               "default": "default"
             }
+          },
+          {
+            "name": "failureMode",
+            "in": "query",
+            "description": "What to return when the recipe's pricing model cannot produce a payment diary. 'Fail', the default, returns the model's failure or its empty diary. 'ContractualSchedule' returns the instrument's contractual payment schedule with a warning, where the schedule has at least one row; the discount factor and discounted amount of those rows are not set. Default value: Fail. Available values: Fail, ContractualSchedule.",
+            "schema": {
+              "enum": [
+                "Fail",
+                "ContractualSchedule"
+              ],
+              "type": "string"
+            },
+            "x-nullable": true
           }
         ],
         "responses": {
@@ -96834,7 +97441,8 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "warnings": []
                 }
               },
               "application/json": {
@@ -96865,7 +97473,8 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "warnings": []
                 }
               },
               "text/json": {
@@ -96896,7 +97505,8 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "warnings": []
                 }
               }
             }
@@ -266260,6 +266870,13 @@
             "format": "uri",
             "nullable": true
           },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Warning"
+            },
+            "nullable": true
+          },
           "links": {
             "type": "array",
             "items": {
@@ -266345,12 +266962,14 @@
           "discountFactor": {
             "type": "number",
             "description": "Weighting factor to discount cashflow to the present value.",
-            "format": "double"
+            "format": "double",
+            "nullable": true
           },
           "discountedExpectedCashFlowAmount": {
             "type": "number",
             "description": "The expected cashflow amount taking into account the discount factor.",
-            "format": "double"
+            "format": "double",
+            "nullable": true
           },
           "dayCountFraction": {
             "type": "number",
@@ -305867,12 +306486,12 @@
           "level": {
             "minLength": 1,
             "type": "string",
-            "description": "The level of the tax records the item sits at. Available values: ReturnLine, Provision, PoolRecord, Holding, DisposalMatch, Classification. A Provision is that of one valuation point of the Tax NAV type and a Classification that of one instrument."
+            "description": "The level of the tax records the item sits at. Available values: ReturnLine, Provision, PoolRecord, Holding, DisposalMatch, Classification, Acknowledgement. A Provision is that of one valuation point of the Tax NAV type and a Classification that of one instrument. An Acknowledgement is not a tax record: it is an acknowledgement of the late changes to a Final return, always Added, with the digest acknowledged and the reason as its fields and who acknowledged and when on its cause."
           },
           "itemId": {
             "minLength": 1,
             "type": "string",
-            "description": "The identity of the item within its level, the same at both as-at times. Pass it as itemId, with the level, to compare the one item. A ReturnLine is LineA, LineD or LineLR; a Provision is navTypeCode:valuationPointCode; a Holding is portfolioScope/portfolioCode:instrument; a PoolRecord is a Holding's id followed by :role; a DisposalMatch is portfolioScope/portfolioCode:transactionId:instrument:matchRule; a Classification is the instrument."
+            "description": "The identity of the item within its level, the same at both as-at times. Pass it as itemId, with the level, to compare the one item. A ReturnLine is LineA, LineD or LineLR; a Provision is navTypeCode:valuationPointCode; a Holding is portfolioScope/portfolioCode:instrument; a PoolRecord is a Holding's id followed by :role; a DisposalMatch is portfolioScope/portfolioCode:transactionId:instrument:matchRule; a Classification is the instrument; an Acknowledgement is its place among the period's acknowledgements, as six digits."
           },
           "changeType": {
             "minLength": 1,
@@ -305932,17 +306551,17 @@
           "type": {
             "minLength": 1,
             "type": "string",
-            "description": "The kind of change. Available values: TransactionAdded, TransactionAmended, TransactionCancelled, InstrumentEvent, Price, Classification, Override, ConfigurationVersion. Price and ConfigurationVersion are never produced, and further values may be added."
+            "description": "The kind of change. Available values: TransactionAdded, TransactionAmended, TransactionCancelled, InstrumentEvent, Price, Classification, Override, ConfigurationVersion, Acknowledgement. Price and ConfigurationVersion are never produced, and further values may be added."
           },
           "id": {
             "minLength": 1,
             "type": "string",
-            "description": "The identifier of the change: the transaction id for a transaction cause, the instrument event id for an InstrumentEvent, and instrument:property for a Classification or an Override."
+            "description": "The identifier of the change: the transaction id for a transaction cause, the instrument event id for an InstrumentEvent, instrument:property for a Classification or an Override, and the row's itemId for an Acknowledgement."
           },
           "description": {
             "minLength": 1,
             "type": "string",
-            "description": "A description of the change."
+            "description": "A description of the change. The reason given, for an Acknowledgement."
           },
           "portfolio": {
             "$ref": "#/components/schemas/ResourceId"
@@ -306694,6 +307313,36 @@
         },
         "additionalProperties": false
       },
+      "TaxLateChangeAcknowledgementRequest": {
+        "required": [
+          "impactDigest",
+          "reason",
+          "taxPeriod"
+        ],
+        "type": "object",
+        "properties": {
+          "taxPeriod": {
+            "maxLength": 64,
+            "minLength": 1,
+            "type": "string",
+            "description": "The tax period whose late changes are acknowledged: a calendar year as four digits."
+          },
+          "impactDigest": {
+            "maxLength": 64,
+            "minLength": 64,
+            "type": "string",
+            "description": "The impactDigest of the impact that was read with GetTaxLateChangeImpact. The request is refused when it is not the digest of the late changes as they stand now."
+          },
+          "reason": {
+            "maxLength": 1024,
+            "minLength": 1,
+            "type": "string",
+            "description": "The reason the late changes are accepted. It is kept on the acknowledgement."
+          }
+        },
+        "additionalProperties": false,
+        "description": "A request to acknowledge the late changes to a tax period: the period, the digest of the impact that was read and\r\nthe reason the changes are accepted."
+      },
       "TaxLateChangeCorrectionLine": {
         "required": [
           "accountingDate",
@@ -306881,7 +307530,7 @@
           },
           "acknowledged": {
             "type": "boolean",
-            "description": "Whether the late changes this digest identifies have been acknowledged. Acknowledgements are not recorded yet, so this is always false."
+            "description": "Whether the late changes this digest identifies have been acknowledged: true when the latest acknowledgement recorded by asAt is of this digest. It goes back to false when the period's records change again."
           },
           "figures": {
             "type": "array",
@@ -306928,7 +307577,7 @@
             "items": {
               "$ref": "#/components/schemas/TaxLateChangeAcknowledgement"
             },
-            "description": "The acknowledgements recorded against the return's late changes. Acknowledgements are not recorded yet, so this is always empty."
+            "description": "The acknowledgements recorded against the return's late changes by asAt, oldest first. Each is of the late changes as they stood when it was made, which its impactDigest identifies."
           }
         },
         "additionalProperties": false

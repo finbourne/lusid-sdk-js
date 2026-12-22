@@ -1825,6 +1825,7 @@ export * from './taxFundReconciliationHoldingResponse';
 export * from './taxFundReconciliationProxyRow';
 export * from './taxFundReconciliationResponse';
 export * from './taxLateChangeAcknowledgement';
+export * from './taxLateChangeAcknowledgementRequest';
 export * from './taxLateChangeCorrectionLine';
 export * from './taxLateChangeCorrections';
 export * from './taxLateChangeFigure';
@@ -3962,6 +3963,7 @@ import { TaxFundReconciliationHoldingResponse } from './taxFundReconciliationHol
 import { TaxFundReconciliationProxyRow } from './taxFundReconciliationProxyRow';
 import { TaxFundReconciliationResponse } from './taxFundReconciliationResponse';
 import { TaxLateChangeAcknowledgement } from './taxLateChangeAcknowledgement';
+import { TaxLateChangeAcknowledgementRequest } from './taxLateChangeAcknowledgementRequest';
 import { TaxLateChangeCorrectionLine } from './taxLateChangeCorrectionLine';
 import { TaxLateChangeCorrections } from './taxLateChangeCorrections';
 import { TaxLateChangeFigure } from './taxLateChangeFigure';
@@ -6884,6 +6886,7 @@ let typeMap: {[index: string]: any} = {
     "TaxFundReconciliationProxyRow": TaxFundReconciliationProxyRow,
     "TaxFundReconciliationResponse": TaxFundReconciliationResponse,
     "TaxLateChangeAcknowledgement": TaxLateChangeAcknowledgement,
+    "TaxLateChangeAcknowledgementRequest": TaxLateChangeAcknowledgementRequest,
     "TaxLateChangeCorrectionLine": TaxLateChangeCorrectionLine,
     "TaxLateChangeCorrections": TaxLateChangeCorrections,
     "TaxLateChangeFigure": TaxLateChangeFigure,
