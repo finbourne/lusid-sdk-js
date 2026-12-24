@@ -9,7 +9,7 @@
       "url": "https://www.finbourne.com",
       "email": "info@finbourne.com"
     },
-    "version": "2.0.1813",
+    "version": "2.0.1814",
     "x-logo": {
       "url": "https://www.lusid.com/app/assets/logo_white.png",
       "backgroundColor": "#415464"
@@ -63873,6 +63873,851 @@
         "x-fbn-apistatus": "EarlyAccess"
       }
     },
+    "/api/funds/{scope}/{code}/partnerallocationtables": {
+      "post": {
+        "tags": [
+          "Funds"
+        ],
+        "summary": "[EARLY ACCESS] CreatePartnerAllocationTable: [EXPERIMENTAL] CreatePartnerAllocationTable: Supply a partner allocation table for a period of the Fund.",
+        "description": "Store the amounts of one period's profit and loss that each investor record takes exactly, bucket by bucket.\r\nThe table is created a Draft at version 1, and is identified by the scope of the Fund and the code in the\r\nrequest. A Fund has one table for a period, so a second table for the same period is refused. Nothing is\r\nallocated or booked.",
+        "operationId": "CreatePartnerAllocationTable",
+        "parameters": [
+          {
+            "name": "scope",
+            "in": "path",
+            "description": "The scope of the Fund.",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9\\-_]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "code",
+            "in": "path",
+            "description": "The code of the Fund. Together with the scope this uniquely identifies the Fund.",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9\\-_]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "The table: its code, its period, its declarations of completeness and its rows.",
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/PartnerAllocationTableRequest"
+              },
+              "example": {
+                "code": "2026-Q1",
+                "periodStart": "2025-12-31T00:00:00.0000000+00:00",
+                "periodEnd": "2026-03-31T00:00:00.0000000+00:00",
+                "complete": false,
+                "completeBuckets": [
+                  "INCOME"
+                ],
+                "rows": [
+                  {
+                    "investorRecordId": "INV-0001",
+                    "bucket": "INCOME",
+                    "amount": 75000
+                  },
+                  {
+                    "investorRecordId": "INV-0002",
+                    "bucket": "INCOME",
+                    "amount": 25000
+                  }
+                ]
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PartnerAllocationTableRequest"
+              },
+              "example": {
+                "code": "2026-Q1",
+                "periodStart": "2025-12-31T00:00:00.0000000+00:00",
+                "periodEnd": "2026-03-31T00:00:00.0000000+00:00",
+                "complete": false,
+                "completeBuckets": [
+                  "INCOME"
+                ],
+                "rows": [
+                  {
+                    "investorRecordId": "INV-0001",
+                    "bucket": "INCOME",
+                    "amount": 75000
+                  },
+                  {
+                    "investorRecordId": "INV-0002",
+                    "bucket": "INCOME",
+                    "amount": 25000
+                  }
+                ]
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PartnerAllocationTableRequest"
+              },
+              "example": {
+                "code": "2026-Q1",
+                "periodStart": "2025-12-31T00:00:00.0000000+00:00",
+                "periodEnd": "2026-03-31T00:00:00.0000000+00:00",
+                "complete": false,
+                "completeBuckets": [
+                  "INCOME"
+                ],
+                "rows": [
+                  {
+                    "investorRecordId": "INV-0001",
+                    "bucket": "INCOME",
+                    "amount": 75000
+                  },
+                  {
+                    "investorRecordId": "INV-0002",
+                    "bucket": "INCOME",
+                    "amount": 25000
+                  }
+                ]
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/PartnerAllocationTableRequest"
+              },
+              "example": {
+                "code": "2026-Q1",
+                "periodStart": "2025-12-31T00:00:00.0000000+00:00",
+                "periodEnd": "2026-03-31T00:00:00.0000000+00:00",
+                "complete": false,
+                "completeBuckets": [
+                  "INCOME"
+                ],
+                "rows": [
+                  {
+                    "investorRecordId": "INV-0001",
+                    "bucket": "INCOME",
+                    "amount": 75000
+                  },
+                  {
+                    "investorRecordId": "INV-0002",
+                    "bucket": "INCOME",
+                    "amount": 25000
+                  }
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "The newly created partner allocation table.",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartnerAllocationTable"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartnerAllocationTable"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartnerAllocationTable"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The details of the input related failure",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": []
+          }
+        ],
+        "x-fbn-apistatus": "EarlyAccess"
+      },
+      "get": {
+        "tags": [
+          "Funds"
+        ],
+        "summary": "[EARLY ACCESS] ListPartnerAllocationTables: [EXPERIMENTAL] ListPartnerAllocationTables: List the partner allocation tables of the Fund.",
+        "description": "List the partner allocation tables of the Fund a page at a time, by period start, then period end, then code. Each\r\ntable is listed without its rows, with how many it has. Get a table to read its rows.",
+        "operationId": "ListPartnerAllocationTables",
+        "parameters": [
+          {
+            "name": "scope",
+            "in": "path",
+            "description": "The scope of the Fund.",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9\\-_]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "code",
+            "in": "path",
+            "description": "The code of the Fund. Together with the scope this uniquely identifies the Fund.",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9\\-_]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "asAt",
+            "in": "query",
+            "description": "The asAt datetime at which to list the tables. Defaults to return the latest version of each if not specified.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "x-nullable": true
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "The pagination token to use to continue listing the tables; this value is returned from the previous call.\r\n            If a pagination token is provided, the asAt field must not have changed since the original request.",
+            "schema": {
+              "maxLength": 500,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9\\+/]*={0,3}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "When paginating, limit the results to this number. Defaults to 100 if not specified, which is also the most a page holds.",
+            "schema": {
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer",
+              "format": "int32"
+            },
+            "x-nullable": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The partner allocation tables of the Fund.",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedResourceListOfPartnerAllocationTableSummary"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedResourceListOfPartnerAllocationTableSummary"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedResourceListOfPartnerAllocationTableSummary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The details of the input related failure",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": []
+          }
+        ],
+        "x-fbn-apistatus": "EarlyAccess"
+      }
+    },
+    "/api/funds/{scope}/{code}/partnerallocationtables/{tableCode}": {
+      "put": {
+        "tags": [
+          "Funds"
+        ],
+        "summary": "[EARLY ACCESS] ReplacePartnerAllocationTable: [EXPERIMENTAL] ReplacePartnerAllocationTable: Replace the content of a partner allocation table.",
+        "description": "Replace the table's declarations of completeness and its rows. The table keeps its period, takes the next\r\nversion and is a Draft again, as whatever a dry run computed from the content it held no longer stands.\r\nContent the table already holds changes nothing and makes no new version. A table that is booked or reversed\r\nis not replaced.",
+        "operationId": "ReplacePartnerAllocationTable",
+        "parameters": [
+          {
+            "name": "scope",
+            "in": "path",
+            "description": "The scope of the Fund.",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9\\-_]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "code",
+            "in": "path",
+            "description": "The code of the Fund. Together with the scope this uniquely identifies the Fund.",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9\\-_]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "tableCode",
+            "in": "path",
+            "description": "The code of the partner allocation table.",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9\\-_]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "The content to replace the table's content with.",
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/PartnerAllocationTableContentRequest"
+              },
+              "example": {
+                "complete": false,
+                "rows": [
+                  {
+                    "investorRecordId": "INV-0001",
+                    "bucket": "INCOME",
+                    "amount": 80000
+                  }
+                ]
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PartnerAllocationTableContentRequest"
+              },
+              "example": {
+                "complete": false,
+                "rows": [
+                  {
+                    "investorRecordId": "INV-0001",
+                    "bucket": "INCOME",
+                    "amount": 80000
+                  }
+                ]
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PartnerAllocationTableContentRequest"
+              },
+              "example": {
+                "complete": false,
+                "rows": [
+                  {
+                    "investorRecordId": "INV-0001",
+                    "bucket": "INCOME",
+                    "amount": 80000
+                  }
+                ]
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/PartnerAllocationTableContentRequest"
+              },
+              "example": {
+                "complete": false,
+                "rows": [
+                  {
+                    "investorRecordId": "INV-0001",
+                    "bucket": "INCOME",
+                    "amount": 80000
+                  }
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The partner allocation table with its content replaced.",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartnerAllocationTable"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartnerAllocationTable"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartnerAllocationTable"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The details of the input related failure",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": []
+          }
+        ],
+        "x-fbn-apistatus": "EarlyAccess"
+      },
+      "get": {
+        "tags": [
+          "Funds"
+        ],
+        "summary": "[EARLY ACCESS] GetPartnerAllocationTable: [EXPERIMENTAL] GetPartnerAllocationTable: Get a partner allocation table of the Fund.",
+        "description": "Retrieve the table with its rows, its status and its version.",
+        "operationId": "GetPartnerAllocationTable",
+        "parameters": [
+          {
+            "name": "scope",
+            "in": "path",
+            "description": "The scope of the Fund.",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9\\-_]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "code",
+            "in": "path",
+            "description": "The code of the Fund. Together with the scope this uniquely identifies the Fund.",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9\\-_]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "tableCode",
+            "in": "path",
+            "description": "The code of the partner allocation table.",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9\\-_]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "asAt",
+            "in": "query",
+            "description": "The asAt datetime at which to retrieve the table. Defaults to return the latest version if not specified.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "x-nullable": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The requested partner allocation table.",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartnerAllocationTable"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartnerAllocationTable"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartnerAllocationTable"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The details of the input related failure",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": []
+          }
+        ],
+        "x-fbn-apistatus": "EarlyAccess"
+      },
+      "delete": {
+        "tags": [
+          "Funds"
+        ],
+        "summary": "[EARLY ACCESS] DeletePartnerAllocationTable: [EXPERIMENTAL] DeletePartnerAllocationTable: Delete a partner allocation table.",
+        "description": "Delete a table that is a Draft, Computed or Reversed. A table that is booked is not deleted.",
+        "operationId": "DeletePartnerAllocationTable",
+        "parameters": [
+          {
+            "name": "scope",
+            "in": "path",
+            "description": "The scope of the Fund.",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9\\-_]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "code",
+            "in": "path",
+            "description": "The code of the Fund. Together with the scope this uniquely identifies the Fund.",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9\\-_]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "tableCode",
+            "in": "path",
+            "description": "The code of the partner allocation table.",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9\\-_]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The datetime that the partner allocation table was deleted.",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeletedEntityResponse"
+                },
+                "example": {
+                  "asAt": "2018-03-05T10:10:10.0000000+00:00"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeletedEntityResponse"
+                },
+                "example": {
+                  "asAt": "2018-03-05T10:10:10.0000000+00:00"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeletedEntityResponse"
+                },
+                "example": {
+                  "asAt": "2018-03-05T10:10:10.0000000+00:00"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The details of the input related failure",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": []
+          }
+        ],
+        "x-fbn-apistatus": "EarlyAccess"
+      }
+    },
+    "/api/funds/{scope}/{code}/partnerallocationtables/{tableCode}/$dryrun": {
+      "post": {
+        "tags": [
+          "Funds"
+        ],
+        "summary": "[EARLY ACCESS] DryRunPartnerAllocationTable: [EXPERIMENTAL] DryRunPartnerAllocationTable: Dry-run a partner allocation table.",
+        "description": "Allocate the table's period with each of its rows taken exactly and the rest of each pool shared across the\r\nother partners, and say what became of each bucket the table holds. Nothing is booked. A table whose dry run\r\npasses is marked Computed; a dry run that is refused leaves the table as it is.",
+        "operationId": "DryRunPartnerAllocationTable",
+        "parameters": [
+          {
+            "name": "scope",
+            "in": "path",
+            "description": "The scope of the Fund.",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9\\-_]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "code",
+            "in": "path",
+            "description": "The code of the Fund. Together with the scope this uniquely identifies the Fund.",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9\\-_]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "tableCode",
+            "in": "path",
+            "description": "The code of the partner allocation table.",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9\\-_]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "navTypeCode",
+            "in": "query",
+            "description": "The NAV type to allocate under. Defaults to the Fund's primary NAV type.",
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9\\-_]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The dry run of the partner allocation table.",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartnerAllocationTableDryRunResult"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartnerAllocationTableDryRunResult"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartnerAllocationTableDryRunResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The details of the input related failure",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": []
+          }
+        ],
+        "x-fbn-apistatus": "EarlyAccess"
+      }
+    },
     "/api/funds/{scope}/{code}/partners": {
       "get": {
         "tags": [
@@ -72170,7 +73015,7 @@
         "x-fbn-apistatus": "EarlyAccess"
       }
     },
-    "/api/funds/{scope}/{code}/tax/return/advance": {
+    "/api/funds/{scope}/{code}/tax/return/$advance": {
       "post": {
         "tags": [
           "Funds"
@@ -72582,7 +73427,7 @@
         "x-fbn-apistatus": "EarlyAccess"
       }
     },
-    "/api/funds/{scope}/{code}/tax/return/send-back": {
+    "/api/funds/{scope}/{code}/tax/return/$sendback": {
       "post": {
         "tags": [
           "Funds"
@@ -85990,7 +86835,7 @@
         "x-fbn-apistatus": "EarlyAccess"
       }
     },
-    "/api/funds/{scope}/{code}/valuationpoints/{diaryEntryCode}/tax/provision/approve": {
+    "/api/funds/{scope}/{code}/valuationpoints/{diaryEntryCode}/tax/provision/$approve": {
       "post": {
         "tags": [
           "Funds"
@@ -95607,6 +96452,31 @@
                 }
               },
               "example": {
+                "rating-history": {
+                  "identifierType": "Figi",
+                  "identifier": "BBG000BLNNV0",
+                  "properties": [
+                    {
+                      "key": "Instrument/MyScope/CreditRating",
+                      "value": {
+                        "labelValue": "AA+"
+                      },
+                      "effectiveFrom": "2020-01-01T00:00:00.0000000+00:00"
+                    },
+                    {
+                      "key": "Instrument/MyScope/CreditRating",
+                      "value": {
+                        "labelValue": "A"
+                      },
+                      "effectiveFrom": "2022-01-01T00:00:00.0000000+00:00"
+                    },
+                    {
+                      "key": "Instrument/MyScope/CreditRating",
+                      "effectiveFrom": "2023-06-30T00:00:00.0000000+00:00"
+                    }
+                  ],
+                  "propertiesPattern": "TimeSeriesReplace"
+                },
                 "correlation": {
                   "identifierType": "LusidInstrumentId",
                   "identifier": "LUID_00000000",
@@ -95653,6 +96523,31 @@
                 }
               },
               "example": {
+                "rating-history": {
+                  "identifierType": "Figi",
+                  "identifier": "BBG000BLNNV0",
+                  "properties": [
+                    {
+                      "key": "Instrument/MyScope/CreditRating",
+                      "value": {
+                        "labelValue": "AA+"
+                      },
+                      "effectiveFrom": "2020-01-01T00:00:00.0000000+00:00"
+                    },
+                    {
+                      "key": "Instrument/MyScope/CreditRating",
+                      "value": {
+                        "labelValue": "A"
+                      },
+                      "effectiveFrom": "2022-01-01T00:00:00.0000000+00:00"
+                    },
+                    {
+                      "key": "Instrument/MyScope/CreditRating",
+                      "effectiveFrom": "2023-06-30T00:00:00.0000000+00:00"
+                    }
+                  ],
+                  "propertiesPattern": "TimeSeriesReplace"
+                },
                 "correlation": {
                   "identifierType": "LusidInstrumentId",
                   "identifier": "LUID_00000000",
@@ -95699,6 +96594,31 @@
                 }
               },
               "example": {
+                "rating-history": {
+                  "identifierType": "Figi",
+                  "identifier": "BBG000BLNNV0",
+                  "properties": [
+                    {
+                      "key": "Instrument/MyScope/CreditRating",
+                      "value": {
+                        "labelValue": "AA+"
+                      },
+                      "effectiveFrom": "2020-01-01T00:00:00.0000000+00:00"
+                    },
+                    {
+                      "key": "Instrument/MyScope/CreditRating",
+                      "value": {
+                        "labelValue": "A"
+                      },
+                      "effectiveFrom": "2022-01-01T00:00:00.0000000+00:00"
+                    },
+                    {
+                      "key": "Instrument/MyScope/CreditRating",
+                      "effectiveFrom": "2023-06-30T00:00:00.0000000+00:00"
+                    }
+                  ],
+                  "propertiesPattern": "TimeSeriesReplace"
+                },
                 "correlation": {
                   "identifierType": "LusidInstrumentId",
                   "identifier": "LUID_00000000",
@@ -95745,6 +96665,31 @@
                 }
               },
               "example": {
+                "rating-history": {
+                  "identifierType": "Figi",
+                  "identifier": "BBG000BLNNV0",
+                  "properties": [
+                    {
+                      "key": "Instrument/MyScope/CreditRating",
+                      "value": {
+                        "labelValue": "AA+"
+                      },
+                      "effectiveFrom": "2020-01-01T00:00:00.0000000+00:00"
+                    },
+                    {
+                      "key": "Instrument/MyScope/CreditRating",
+                      "value": {
+                        "labelValue": "A"
+                      },
+                      "effectiveFrom": "2022-01-01T00:00:00.0000000+00:00"
+                    },
+                    {
+                      "key": "Instrument/MyScope/CreditRating",
+                      "effectiveFrom": "2023-06-30T00:00:00.0000000+00:00"
+                    }
+                  ],
+                  "propertiesPattern": "TimeSeriesReplace"
+                },
                 "correlation": {
                   "identifierType": "LusidInstrumentId",
                   "identifier": "LUID_00000000",
@@ -150618,7 +151563,8 @@
                       "suppressAutomaticLoanPrincipalRepayment": false,
                       "useLoanFacilityRolloverTemplate": false,
                       "inflationLinkedBondIndexationEvents": false,
-                      "swapNotionalStepTransactions": false
+                      "swapNotionalStepTransactions": false,
+                      "priceZeroUnitHoldingsForPerUnitMeasures": false
                     },
                     "resultDataRules": [],
                     "holdingPricingInfo": {
@@ -150713,7 +151659,8 @@
                       "suppressAutomaticLoanPrincipalRepayment": false,
                       "useLoanFacilityRolloverTemplate": false,
                       "inflationLinkedBondIndexationEvents": false,
-                      "swapNotionalStepTransactions": false
+                      "swapNotionalStepTransactions": false,
+                      "priceZeroUnitHoldingsForPerUnitMeasures": false
                     },
                     "resultDataRules": [],
                     "holdingPricingInfo": {
@@ -150808,7 +151755,8 @@
                       "suppressAutomaticLoanPrincipalRepayment": false,
                       "useLoanFacilityRolloverTemplate": false,
                       "inflationLinkedBondIndexationEvents": false,
-                      "swapNotionalStepTransactions": false
+                      "swapNotionalStepTransactions": false,
+                      "priceZeroUnitHoldingsForPerUnitMeasures": false
                     },
                     "resultDataRules": [],
                     "holdingPricingInfo": {
@@ -150903,7 +151851,8 @@
                       "suppressAutomaticLoanPrincipalRepayment": false,
                       "useLoanFacilityRolloverTemplate": false,
                       "inflationLinkedBondIndexationEvents": false,
-                      "swapNotionalStepTransactions": false
+                      "swapNotionalStepTransactions": false,
+                      "priceZeroUnitHoldingsForPerUnitMeasures": false
                     },
                     "resultDataRules": [],
                     "holdingPricingInfo": {
@@ -151108,7 +152057,8 @@
                             "suppressAutomaticLoanPrincipalRepayment": false,
                             "useLoanFacilityRolloverTemplate": false,
                             "inflationLinkedBondIndexationEvents": false,
-                            "swapNotionalStepTransactions": false
+                            "swapNotionalStepTransactions": false,
+                            "priceZeroUnitHoldingsForPerUnitMeasures": false
                           },
                           "resultDataRules": [],
                           "holdingPricingInfo": {
@@ -151198,7 +152148,8 @@
                             "suppressAutomaticLoanPrincipalRepayment": false,
                             "useLoanFacilityRolloverTemplate": false,
                             "inflationLinkedBondIndexationEvents": false,
-                            "swapNotionalStepTransactions": false
+                            "swapNotionalStepTransactions": false,
+                            "priceZeroUnitHoldingsForPerUnitMeasures": false
                           },
                           "resultDataRules": [],
                           "holdingPricingInfo": {
@@ -151318,7 +152269,8 @@
                             "suppressAutomaticLoanPrincipalRepayment": false,
                             "useLoanFacilityRolloverTemplate": false,
                             "inflationLinkedBondIndexationEvents": false,
-                            "swapNotionalStepTransactions": false
+                            "swapNotionalStepTransactions": false,
+                            "priceZeroUnitHoldingsForPerUnitMeasures": false
                           },
                           "resultDataRules": [],
                           "holdingPricingInfo": {
@@ -151408,7 +152360,8 @@
                             "suppressAutomaticLoanPrincipalRepayment": false,
                             "useLoanFacilityRolloverTemplate": false,
                             "inflationLinkedBondIndexationEvents": false,
-                            "swapNotionalStepTransactions": false
+                            "swapNotionalStepTransactions": false,
+                            "priceZeroUnitHoldingsForPerUnitMeasures": false
                           },
                           "resultDataRules": [],
                           "holdingPricingInfo": {
@@ -151528,7 +152481,8 @@
                             "suppressAutomaticLoanPrincipalRepayment": false,
                             "useLoanFacilityRolloverTemplate": false,
                             "inflationLinkedBondIndexationEvents": false,
-                            "swapNotionalStepTransactions": false
+                            "swapNotionalStepTransactions": false,
+                            "priceZeroUnitHoldingsForPerUnitMeasures": false
                           },
                           "resultDataRules": [],
                           "holdingPricingInfo": {
@@ -151618,7 +152572,8 @@
                             "suppressAutomaticLoanPrincipalRepayment": false,
                             "useLoanFacilityRolloverTemplate": false,
                             "inflationLinkedBondIndexationEvents": false,
-                            "swapNotionalStepTransactions": false
+                            "swapNotionalStepTransactions": false,
+                            "priceZeroUnitHoldingsForPerUnitMeasures": false
                           },
                           "resultDataRules": [],
                           "holdingPricingInfo": {
@@ -152408,7 +153363,8 @@
                         "suppressAutomaticLoanPrincipalRepayment": false,
                         "useLoanFacilityRolloverTemplate": false,
                         "inflationLinkedBondIndexationEvents": false,
-                        "swapNotionalStepTransactions": false
+                        "swapNotionalStepTransactions": false,
+                        "priceZeroUnitHoldingsForPerUnitMeasures": false
                       },
                       "resultDataRules": [],
                       "holdingPricingInfo": {
@@ -152515,7 +153471,8 @@
                         "suppressAutomaticLoanPrincipalRepayment": false,
                         "useLoanFacilityRolloverTemplate": false,
                         "inflationLinkedBondIndexationEvents": false,
-                        "swapNotionalStepTransactions": false
+                        "swapNotionalStepTransactions": false,
+                        "priceZeroUnitHoldingsForPerUnitMeasures": false
                       },
                       "resultDataRules": [],
                       "holdingPricingInfo": {
@@ -152622,7 +153579,8 @@
                         "suppressAutomaticLoanPrincipalRepayment": false,
                         "useLoanFacilityRolloverTemplate": false,
                         "inflationLinkedBondIndexationEvents": false,
-                        "swapNotionalStepTransactions": false
+                        "swapNotionalStepTransactions": false,
+                        "priceZeroUnitHoldingsForPerUnitMeasures": false
                       },
                       "resultDataRules": [],
                       "holdingPricingInfo": {
@@ -153090,7 +154048,8 @@
                             "suppressAutomaticLoanPrincipalRepayment": false,
                             "useLoanFacilityRolloverTemplate": false,
                             "inflationLinkedBondIndexationEvents": false,
-                            "swapNotionalStepTransactions": false
+                            "swapNotionalStepTransactions": false,
+                            "priceZeroUnitHoldingsForPerUnitMeasures": false
                           },
                           "resultDataRules": [],
                           "holdingPricingInfo": {
@@ -153180,7 +154139,8 @@
                             "suppressAutomaticLoanPrincipalRepayment": false,
                             "useLoanFacilityRolloverTemplate": false,
                             "inflationLinkedBondIndexationEvents": false,
-                            "swapNotionalStepTransactions": false
+                            "swapNotionalStepTransactions": false,
+                            "priceZeroUnitHoldingsForPerUnitMeasures": false
                           },
                           "resultDataRules": [],
                           "holdingPricingInfo": {
@@ -153300,7 +154260,8 @@
                             "suppressAutomaticLoanPrincipalRepayment": false,
                             "useLoanFacilityRolloverTemplate": false,
                             "inflationLinkedBondIndexationEvents": false,
-                            "swapNotionalStepTransactions": false
+                            "swapNotionalStepTransactions": false,
+                            "priceZeroUnitHoldingsForPerUnitMeasures": false
                           },
                           "resultDataRules": [],
                           "holdingPricingInfo": {
@@ -153390,7 +154351,8 @@
                             "suppressAutomaticLoanPrincipalRepayment": false,
                             "useLoanFacilityRolloverTemplate": false,
                             "inflationLinkedBondIndexationEvents": false,
-                            "swapNotionalStepTransactions": false
+                            "swapNotionalStepTransactions": false,
+                            "priceZeroUnitHoldingsForPerUnitMeasures": false
                           },
                           "resultDataRules": [],
                           "holdingPricingInfo": {
@@ -153510,7 +154472,8 @@
                             "suppressAutomaticLoanPrincipalRepayment": false,
                             "useLoanFacilityRolloverTemplate": false,
                             "inflationLinkedBondIndexationEvents": false,
-                            "swapNotionalStepTransactions": false
+                            "swapNotionalStepTransactions": false,
+                            "priceZeroUnitHoldingsForPerUnitMeasures": false
                           },
                           "resultDataRules": [],
                           "holdingPricingInfo": {
@@ -153600,7 +154563,8 @@
                             "suppressAutomaticLoanPrincipalRepayment": false,
                             "useLoanFacilityRolloverTemplate": false,
                             "inflationLinkedBondIndexationEvents": false,
-                            "swapNotionalStepTransactions": false
+                            "swapNotionalStepTransactions": false,
+                            "priceZeroUnitHoldingsForPerUnitMeasures": false
                           },
                           "resultDataRules": [],
                           "holdingPricingInfo": {
@@ -153807,7 +154771,8 @@
                         "suppressAutomaticLoanPrincipalRepayment": false,
                         "useLoanFacilityRolloverTemplate": false,
                         "inflationLinkedBondIndexationEvents": false,
-                        "swapNotionalStepTransactions": false
+                        "swapNotionalStepTransactions": false,
+                        "priceZeroUnitHoldingsForPerUnitMeasures": false
                       },
                       "resultDataRules": [],
                       "holdingPricingInfo": {
@@ -153914,7 +154879,8 @@
                         "suppressAutomaticLoanPrincipalRepayment": false,
                         "useLoanFacilityRolloverTemplate": false,
                         "inflationLinkedBondIndexationEvents": false,
-                        "swapNotionalStepTransactions": false
+                        "swapNotionalStepTransactions": false,
+                        "priceZeroUnitHoldingsForPerUnitMeasures": false
                       },
                       "resultDataRules": [],
                       "holdingPricingInfo": {
@@ -154021,7 +154987,8 @@
                         "suppressAutomaticLoanPrincipalRepayment": false,
                         "useLoanFacilityRolloverTemplate": false,
                         "inflationLinkedBondIndexationEvents": false,
-                        "swapNotionalStepTransactions": false
+                        "swapNotionalStepTransactions": false,
+                        "priceZeroUnitHoldingsForPerUnitMeasures": false
                       },
                       "resultDataRules": [],
                       "holdingPricingInfo": {
@@ -154217,7 +155184,8 @@
                         "suppressAutomaticLoanPrincipalRepayment": false,
                         "useLoanFacilityRolloverTemplate": false,
                         "inflationLinkedBondIndexationEvents": false,
-                        "swapNotionalStepTransactions": false
+                        "swapNotionalStepTransactions": false,
+                        "priceZeroUnitHoldingsForPerUnitMeasures": false
                       },
                       "resultDataRules": [],
                       "holdingPricingInfo": {
@@ -154324,7 +155292,8 @@
                         "suppressAutomaticLoanPrincipalRepayment": false,
                         "useLoanFacilityRolloverTemplate": false,
                         "inflationLinkedBondIndexationEvents": false,
-                        "swapNotionalStepTransactions": false
+                        "swapNotionalStepTransactions": false,
+                        "priceZeroUnitHoldingsForPerUnitMeasures": false
                       },
                       "resultDataRules": [],
                       "holdingPricingInfo": {
@@ -154431,7 +155400,8 @@
                         "suppressAutomaticLoanPrincipalRepayment": false,
                         "useLoanFacilityRolloverTemplate": false,
                         "inflationLinkedBondIndexationEvents": false,
-                        "swapNotionalStepTransactions": false
+                        "swapNotionalStepTransactions": false,
+                        "priceZeroUnitHoldingsForPerUnitMeasures": false
                       },
                       "resultDataRules": [],
                       "holdingPricingInfo": {
@@ -163805,6 +164775,26 @@
                       "applyWhenValue": "Any",
                       "scenarioShiftType": "RateCurveShiftDefinition"
                     }
+                  ],
+                  "cashFlowRules": [
+                    {
+                      "ruleId": "PrivateFundDistributions",
+                      "filter": "instrumentDefinition.instrumentType eq 'SimpleInstrument'",
+                      "flowType": "Distribution",
+                      "direction": "Receive",
+                      "haircutType": "Flat",
+                      "rate": 0.5,
+                      "delay": "3M"
+                    }
+                  ],
+                  "liquiditySchedule": [
+                    {
+                      "code": "MonthlyFund",
+                      "instrumentFilter": "properties[Instrument/default/AssetType] eq 'ExternalFund'",
+                      "frequency": "1M",
+                      "notice": "5BD",
+                      "fractionPerWindow": 0.25
+                    }
                   ]
                 }
               }
@@ -163832,6 +164822,26 @@
                       "windowBounds": "Inclusive",
                       "applyWhenValue": "Any",
                       "scenarioShiftType": "RateCurveShiftDefinition"
+                    }
+                  ],
+                  "cashFlowRules": [
+                    {
+                      "ruleId": "PrivateFundDistributions",
+                      "filter": "instrumentDefinition.instrumentType eq 'SimpleInstrument'",
+                      "flowType": "Distribution",
+                      "direction": "Receive",
+                      "haircutType": "Flat",
+                      "rate": 0.5,
+                      "delay": "3M"
+                    }
+                  ],
+                  "liquiditySchedule": [
+                    {
+                      "code": "MonthlyFund",
+                      "instrumentFilter": "properties[Instrument/default/AssetType] eq 'ExternalFund'",
+                      "frequency": "1M",
+                      "notice": "5BD",
+                      "fractionPerWindow": 0.25
                     }
                   ]
                 }
@@ -163861,6 +164871,26 @@
                       "applyWhenValue": "Any",
                       "scenarioShiftType": "RateCurveShiftDefinition"
                     }
+                  ],
+                  "cashFlowRules": [
+                    {
+                      "ruleId": "PrivateFundDistributions",
+                      "filter": "instrumentDefinition.instrumentType eq 'SimpleInstrument'",
+                      "flowType": "Distribution",
+                      "direction": "Receive",
+                      "haircutType": "Flat",
+                      "rate": 0.5,
+                      "delay": "3M"
+                    }
+                  ],
+                  "liquiditySchedule": [
+                    {
+                      "code": "MonthlyFund",
+                      "instrumentFilter": "properties[Instrument/default/AssetType] eq 'ExternalFund'",
+                      "frequency": "1M",
+                      "notice": "5BD",
+                      "fractionPerWindow": 0.25
+                    }
                   ]
                 }
               }
@@ -163888,6 +164918,26 @@
                       "windowBounds": "Inclusive",
                       "applyWhenValue": "Any",
                       "scenarioShiftType": "RateCurveShiftDefinition"
+                    }
+                  ],
+                  "cashFlowRules": [
+                    {
+                      "ruleId": "PrivateFundDistributions",
+                      "filter": "instrumentDefinition.instrumentType eq 'SimpleInstrument'",
+                      "flowType": "Distribution",
+                      "direction": "Receive",
+                      "haircutType": "Flat",
+                      "rate": 0.5,
+                      "delay": "3M"
+                    }
+                  ],
+                  "liquiditySchedule": [
+                    {
+                      "code": "MonthlyFund",
+                      "instrumentFilter": "properties[Instrument/default/AssetType] eq 'ExternalFund'",
+                      "frequency": "1M",
+                      "notice": "5BD",
+                      "fractionPerWindow": 0.25
                     }
                   ]
                 }
@@ -174968,6 +176018,832 @@
                   ],
                   "href": "http://example.com/api/tax/exceptions",
                   "links": []
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The details of the input related failure",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": []
+          }
+        ],
+        "x-fbn-apistatus": "EarlyAccess"
+      }
+    },
+    "/api/taxpayerscopes": {
+      "get": {
+        "tags": [
+          "Taxpayer Scopes"
+        ],
+        "summary": "[EARLY ACCESS] ListTaxpayerScopes: List Taxpayer Scopes.",
+        "description": "List all the Taxpayer Scopes matching the given criteria.",
+        "operationId": "ListTaxpayerScopes",
+        "parameters": [
+          {
+            "name": "effectiveAt",
+            "in": "query",
+            "description": "The effective datetime or cut label at which to list the Taxpayer Scopes. Defaults to the current LUSID system datetime if not specified.",
+            "schema": {
+              "type": "string",
+              "format": "dateorcutlabel"
+            }
+          },
+          {
+            "name": "asAt",
+            "in": "query",
+            "description": "The asAt datetime at which to list Taxpayer Scopes. Defaults to returning the latest version of each Taxpayer Scope if not specified.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "x-nullable": true
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "The pagination token to use to continue listing Taxpayer Scopes; this value is returned from the previous call. If a pagination token is provided, the filter, effectiveAt and asAt fields must not have changed since the original request.",
+            "schema": {
+              "maxLength": 500,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9\\+/]*={0,3}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "When paginating, limit the results to this number. Defaults to 100 if not specified.",
+            "schema": {
+              "maximum": 5000,
+              "minimum": 1,
+              "type": "integer",
+              "format": "int32"
+            },
+            "x-nullable": true
+          },
+          {
+            "name": "filter",
+            "in": "query",
+            "description": "Expression to filter the results. The filterable fields are Id.Scope, Id.Code, DisplayName, Description, EquivalenceGroupDatasetId.Scope, EquivalenceGroupDatasetId.Code and Version. For example, to filter on the display name, specify \"DisplayName startswith 'Example'\". For more information about filtering results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid.",
+            "schema": {
+              "maxLength": 16384,
+              "minLength": 0,
+              "pattern": "^[\\s\\S]*$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "sortBy",
+            "in": "query",
+            "description": "A list of field names to sort by, each suffixed by \" ASC\" or \" DESC\".",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "x-nullable": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The requested Taxpayer Scopes.",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedResourceListOfTaxpayerScope"
+                },
+                "example": {
+                  "values": [
+                    {
+                      "href": "http://example.com/api/taxpayerscopes/Tax/ExampleCapitalPartners",
+                      "id": {
+                        "scope": "Tax",
+                        "code": "ExampleCapitalPartners"
+                      },
+                      "displayName": "Example Capital Partners LP",
+                      "description": "The taxable accounts of Example Capital Partners LP.",
+                      "windowDaysBefore": 30,
+                      "windowDaysAfter": 30,
+                      "inScopeInstrumentTypes": [
+                        "Equity",
+                        "Bond"
+                      ],
+                      "exceptionOnlyInstrumentTypes": [
+                        "EquityOption"
+                      ],
+                      "includeDigitalAssets": false,
+                      "taxYearEnd": {
+                        "month": 6,
+                        "day": 30
+                      },
+                      "equivalenceGroupDatasetId": {
+                        "scope": "Tax",
+                        "code": "EquivalenceGroups"
+                      }
+                    }
+                  ],
+                  "links": []
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedResourceListOfTaxpayerScope"
+                },
+                "example": {
+                  "values": [
+                    {
+                      "href": "http://example.com/api/taxpayerscopes/Tax/ExampleCapitalPartners",
+                      "id": {
+                        "scope": "Tax",
+                        "code": "ExampleCapitalPartners"
+                      },
+                      "displayName": "Example Capital Partners LP",
+                      "description": "The taxable accounts of Example Capital Partners LP.",
+                      "windowDaysBefore": 30,
+                      "windowDaysAfter": 30,
+                      "inScopeInstrumentTypes": [
+                        "Equity",
+                        "Bond"
+                      ],
+                      "exceptionOnlyInstrumentTypes": [
+                        "EquityOption"
+                      ],
+                      "includeDigitalAssets": false,
+                      "taxYearEnd": {
+                        "month": 6,
+                        "day": 30
+                      },
+                      "equivalenceGroupDatasetId": {
+                        "scope": "Tax",
+                        "code": "EquivalenceGroups"
+                      }
+                    }
+                  ],
+                  "links": []
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedResourceListOfTaxpayerScope"
+                },
+                "example": {
+                  "values": [
+                    {
+                      "href": "http://example.com/api/taxpayerscopes/Tax/ExampleCapitalPartners",
+                      "id": {
+                        "scope": "Tax",
+                        "code": "ExampleCapitalPartners"
+                      },
+                      "displayName": "Example Capital Partners LP",
+                      "description": "The taxable accounts of Example Capital Partners LP.",
+                      "windowDaysBefore": 30,
+                      "windowDaysAfter": 30,
+                      "inScopeInstrumentTypes": [
+                        "Equity",
+                        "Bond"
+                      ],
+                      "exceptionOnlyInstrumentTypes": [
+                        "EquityOption"
+                      ],
+                      "includeDigitalAssets": false,
+                      "taxYearEnd": {
+                        "month": 6,
+                        "day": 30
+                      },
+                      "equivalenceGroupDatasetId": {
+                        "scope": "Tax",
+                        "code": "EquivalenceGroups"
+                      }
+                    }
+                  ],
+                  "links": []
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The details of the input related failure",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": []
+          }
+        ],
+        "x-fbn-apistatus": "EarlyAccess"
+      }
+    },
+    "/api/taxpayerscopes/{scope}/{code}": {
+      "get": {
+        "tags": [
+          "Taxpayer Scopes"
+        ],
+        "summary": "[EARLY ACCESS] GetTaxpayerScope: Get a Taxpayer Scope.",
+        "description": "Retrieve a particular Taxpayer Scope, with the options in force at an effective and asAt datetime.",
+        "operationId": "GetTaxpayerScope",
+        "parameters": [
+          {
+            "name": "scope",
+            "in": "path",
+            "description": "The scope of the Taxpayer Scope.",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9\\-_]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "code",
+            "in": "path",
+            "description": "The code of the Taxpayer Scope. Together with the scope this uniquely identifies the Taxpayer Scope.",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9\\-_]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "effectiveAt",
+            "in": "query",
+            "description": "The effective datetime or cut label at which to retrieve the Taxpayer Scope. Defaults to the current LUSID system datetime if not specified.",
+            "schema": {
+              "type": "string",
+              "format": "dateorcutlabel"
+            }
+          },
+          {
+            "name": "asAt",
+            "in": "query",
+            "description": "The asAt datetime at which to retrieve the Taxpayer Scope. Defaults to returning the latest version if not specified.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "x-nullable": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The requested Taxpayer Scope.",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaxpayerScope"
+                },
+                "example": {
+                  "href": "http://example.com/api/taxpayerscopes/Tax/ExampleCapitalPartners",
+                  "id": {
+                    "scope": "Tax",
+                    "code": "ExampleCapitalPartners"
+                  },
+                  "displayName": "Example Capital Partners LP",
+                  "description": "The taxable accounts of Example Capital Partners LP.",
+                  "windowDaysBefore": 30,
+                  "windowDaysAfter": 30,
+                  "inScopeInstrumentTypes": [
+                    "Equity",
+                    "Bond"
+                  ],
+                  "exceptionOnlyInstrumentTypes": [
+                    "EquityOption"
+                  ],
+                  "includeDigitalAssets": false,
+                  "taxYearEnd": {
+                    "month": 6,
+                    "day": 30
+                  },
+                  "equivalenceGroupDatasetId": {
+                    "scope": "Tax",
+                    "code": "EquivalenceGroups"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaxpayerScope"
+                },
+                "example": {
+                  "href": "http://example.com/api/taxpayerscopes/Tax/ExampleCapitalPartners",
+                  "id": {
+                    "scope": "Tax",
+                    "code": "ExampleCapitalPartners"
+                  },
+                  "displayName": "Example Capital Partners LP",
+                  "description": "The taxable accounts of Example Capital Partners LP.",
+                  "windowDaysBefore": 30,
+                  "windowDaysAfter": 30,
+                  "inScopeInstrumentTypes": [
+                    "Equity",
+                    "Bond"
+                  ],
+                  "exceptionOnlyInstrumentTypes": [
+                    "EquityOption"
+                  ],
+                  "includeDigitalAssets": false,
+                  "taxYearEnd": {
+                    "month": 6,
+                    "day": 30
+                  },
+                  "equivalenceGroupDatasetId": {
+                    "scope": "Tax",
+                    "code": "EquivalenceGroups"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaxpayerScope"
+                },
+                "example": {
+                  "href": "http://example.com/api/taxpayerscopes/Tax/ExampleCapitalPartners",
+                  "id": {
+                    "scope": "Tax",
+                    "code": "ExampleCapitalPartners"
+                  },
+                  "displayName": "Example Capital Partners LP",
+                  "description": "The taxable accounts of Example Capital Partners LP.",
+                  "windowDaysBefore": 30,
+                  "windowDaysAfter": 30,
+                  "inScopeInstrumentTypes": [
+                    "Equity",
+                    "Bond"
+                  ],
+                  "exceptionOnlyInstrumentTypes": [
+                    "EquityOption"
+                  ],
+                  "includeDigitalAssets": false,
+                  "taxYearEnd": {
+                    "month": 6,
+                    "day": 30
+                  },
+                  "equivalenceGroupDatasetId": {
+                    "scope": "Tax",
+                    "code": "EquivalenceGroups"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The details of the input related failure",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": []
+          }
+        ],
+        "x-fbn-apistatus": "EarlyAccess"
+      },
+      "put": {
+        "tags": [
+          "Taxpayer Scopes"
+        ],
+        "summary": "[EARLY ACCESS] UpsertTaxpayerScope: Upsert a Taxpayer Scope.",
+        "description": "Create a Taxpayer Scope, or replace all of its options from an effective datetime. A change becomes a new\r\nbitemporal version: the options in force at earlier effective datetimes, and as of earlier asAt datetimes,\r\nremain retrievable. An option that the request leaves out takes its default, and not the value it had before.",
+        "operationId": "UpsertTaxpayerScope",
+        "parameters": [
+          {
+            "name": "scope",
+            "in": "path",
+            "description": "The scope of the Taxpayer Scope.",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9\\-_]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "code",
+            "in": "path",
+            "description": "The code of the Taxpayer Scope. Together with the scope this uniquely identifies the Taxpayer Scope.",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9\\-_]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "The options of the Taxpayer Scope from the effective datetime in the request, or the current LUSID system datetime if not specified.",
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpsertTaxpayerScopeRequest"
+              },
+              "example": {
+                "displayName": "Example Capital Partners LP",
+                "description": "The taxable accounts of Example Capital Partners LP.",
+                "windowDaysBefore": 30,
+                "windowDaysAfter": 30,
+                "inScopeInstrumentTypes": [
+                  "Equity",
+                  "Bond"
+                ],
+                "exceptionOnlyInstrumentTypes": [
+                  "EquityOption"
+                ],
+                "includeDigitalAssets": false,
+                "taxYearEnd": {
+                  "month": 6,
+                  "day": 30
+                },
+                "equivalenceGroupDatasetId": {
+                  "scope": "Tax",
+                  "code": "EquivalenceGroups"
+                },
+                "effectiveAt": "2026-01-01T00:00:00.0000000+00:00"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpsertTaxpayerScopeRequest"
+              },
+              "example": {
+                "displayName": "Example Capital Partners LP",
+                "description": "The taxable accounts of Example Capital Partners LP.",
+                "windowDaysBefore": 30,
+                "windowDaysAfter": 30,
+                "inScopeInstrumentTypes": [
+                  "Equity",
+                  "Bond"
+                ],
+                "exceptionOnlyInstrumentTypes": [
+                  "EquityOption"
+                ],
+                "includeDigitalAssets": false,
+                "taxYearEnd": {
+                  "month": 6,
+                  "day": 30
+                },
+                "equivalenceGroupDatasetId": {
+                  "scope": "Tax",
+                  "code": "EquivalenceGroups"
+                },
+                "effectiveAt": "2026-01-01T00:00:00.0000000+00:00"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpsertTaxpayerScopeRequest"
+              },
+              "example": {
+                "displayName": "Example Capital Partners LP",
+                "description": "The taxable accounts of Example Capital Partners LP.",
+                "windowDaysBefore": 30,
+                "windowDaysAfter": 30,
+                "inScopeInstrumentTypes": [
+                  "Equity",
+                  "Bond"
+                ],
+                "exceptionOnlyInstrumentTypes": [
+                  "EquityOption"
+                ],
+                "includeDigitalAssets": false,
+                "taxYearEnd": {
+                  "month": 6,
+                  "day": 30
+                },
+                "equivalenceGroupDatasetId": {
+                  "scope": "Tax",
+                  "code": "EquivalenceGroups"
+                },
+                "effectiveAt": "2026-01-01T00:00:00.0000000+00:00"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpsertTaxpayerScopeRequest"
+              },
+              "example": {
+                "displayName": "Example Capital Partners LP",
+                "description": "The taxable accounts of Example Capital Partners LP.",
+                "windowDaysBefore": 30,
+                "windowDaysAfter": 30,
+                "inScopeInstrumentTypes": [
+                  "Equity",
+                  "Bond"
+                ],
+                "exceptionOnlyInstrumentTypes": [
+                  "EquityOption"
+                ],
+                "includeDigitalAssets": false,
+                "taxYearEnd": {
+                  "month": 6,
+                  "day": 30
+                },
+                "equivalenceGroupDatasetId": {
+                  "scope": "Tax",
+                  "code": "EquivalenceGroups"
+                },
+                "effectiveAt": "2026-01-01T00:00:00.0000000+00:00"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Taxpayer Scope as it stands from the effective datetime.",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaxpayerScope"
+                },
+                "example": {
+                  "href": "http://example.com/api/taxpayerscopes/Tax/ExampleCapitalPartners",
+                  "id": {
+                    "scope": "Tax",
+                    "code": "ExampleCapitalPartners"
+                  },
+                  "displayName": "Example Capital Partners LP",
+                  "description": "The taxable accounts of Example Capital Partners LP.",
+                  "windowDaysBefore": 30,
+                  "windowDaysAfter": 30,
+                  "inScopeInstrumentTypes": [
+                    "Equity",
+                    "Bond"
+                  ],
+                  "exceptionOnlyInstrumentTypes": [
+                    "EquityOption"
+                  ],
+                  "includeDigitalAssets": false,
+                  "taxYearEnd": {
+                    "month": 6,
+                    "day": 30
+                  },
+                  "equivalenceGroupDatasetId": {
+                    "scope": "Tax",
+                    "code": "EquivalenceGroups"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaxpayerScope"
+                },
+                "example": {
+                  "href": "http://example.com/api/taxpayerscopes/Tax/ExampleCapitalPartners",
+                  "id": {
+                    "scope": "Tax",
+                    "code": "ExampleCapitalPartners"
+                  },
+                  "displayName": "Example Capital Partners LP",
+                  "description": "The taxable accounts of Example Capital Partners LP.",
+                  "windowDaysBefore": 30,
+                  "windowDaysAfter": 30,
+                  "inScopeInstrumentTypes": [
+                    "Equity",
+                    "Bond"
+                  ],
+                  "exceptionOnlyInstrumentTypes": [
+                    "EquityOption"
+                  ],
+                  "includeDigitalAssets": false,
+                  "taxYearEnd": {
+                    "month": 6,
+                    "day": 30
+                  },
+                  "equivalenceGroupDatasetId": {
+                    "scope": "Tax",
+                    "code": "EquivalenceGroups"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaxpayerScope"
+                },
+                "example": {
+                  "href": "http://example.com/api/taxpayerscopes/Tax/ExampleCapitalPartners",
+                  "id": {
+                    "scope": "Tax",
+                    "code": "ExampleCapitalPartners"
+                  },
+                  "displayName": "Example Capital Partners LP",
+                  "description": "The taxable accounts of Example Capital Partners LP.",
+                  "windowDaysBefore": 30,
+                  "windowDaysAfter": 30,
+                  "inScopeInstrumentTypes": [
+                    "Equity",
+                    "Bond"
+                  ],
+                  "exceptionOnlyInstrumentTypes": [
+                    "EquityOption"
+                  ],
+                  "includeDigitalAssets": false,
+                  "taxYearEnd": {
+                    "month": 6,
+                    "day": 30
+                  },
+                  "equivalenceGroupDatasetId": {
+                    "scope": "Tax",
+                    "code": "EquivalenceGroups"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The details of the input related failure",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": []
+          }
+        ],
+        "x-fbn-apistatus": "EarlyAccess"
+      },
+      "delete": {
+        "tags": [
+          "Taxpayer Scopes"
+        ],
+        "summary": "[EARLY ACCESS] DeleteTaxpayerScope: Delete a Taxpayer Scope.",
+        "description": "Delete a Taxpayer Scope from the given effective datetime. It remains retrievable at earlier effective datetimes.",
+        "operationId": "DeleteTaxpayerScope",
+        "parameters": [
+          {
+            "name": "scope",
+            "in": "path",
+            "description": "The scope of the Taxpayer Scope to be deleted.",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9\\-_]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "code",
+            "in": "path",
+            "description": "The code of the Taxpayer Scope to be deleted. Together with the scope this uniquely identifies the Taxpayer Scope.",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[a-zA-Z0-9\\-_]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "effectiveAt",
+            "in": "query",
+            "description": "The effective datetime or cut label from which the Taxpayer Scope is deleted. Defaults to the current LUSID system datetime if not specified.",
+            "schema": {
+              "type": "string",
+              "format": "dateorcutlabel"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The datetime that the Taxpayer Scope was deleted.",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeletedEntityResponse"
+                },
+                "example": {
+                  "asAt": "2018-03-05T10:10:10.0000000+00:00"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeletedEntityResponse"
+                },
+                "example": {
+                  "asAt": "2018-03-05T10:10:10.0000000+00:00"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeletedEntityResponse"
+                },
+                "example": {
+                  "asAt": "2018-03-05T10:10:10.0000000+00:00"
                 }
               }
             }
@@ -207769,6 +209645,217 @@
         "x-fbn-apistatus": "EarlyAccess"
       }
     },
+    "/api/withholdingtax/claims/corrections/$query": {
+      "post": {
+        "tags": [
+          "Withholding Tax"
+        ],
+        "summary": "[EARLY ACCESS] QueryWithholdingTaxClaimCorrections: Query the corrections of the instructions of a Withholding Tax reclaim claim.",
+        "description": "Lists what later writes changed on the receipts, write-offs and confirmations of held cash of one claim: a\r\nchange of the amount, of the actual settlement datetime or of the kind, a cancellation, a reactivation, a deletion\r\nand a rebooking, each with the asAt datetime at which it was entered. A change to anything else, such as a reason\r\ncode, is not a correction. The instructions are those that the claims query lists for the claim at the\r\neffective datetime, and the deleted instructions that it would list. A correction that was entered after the\r\nasAt datetime of the request is not listed. With includeYearEnd, a booking that is late for the last year-end\r\nof the portfolio's fund is listed too, and each correction says if it is since that year-end.\r\n            \r\nThe claims of one instrument event that differ in custodian account, currency, pay date or direction have the\r\nsame id, so the response has one item for each claim with the id. It is empty when the portfolio has no claim\r\nwith the id. The request is refused when the claims query refuses the caller for the portfolio.",
+        "operationId": "QueryWithholdingTaxClaimCorrections",
+        "parameters": [
+          {
+            "name": "asAt",
+            "in": "query",
+            "description": "The asAt datetime at which to read the claim and its corrections. Defaults to the latest version if not specified.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "x-nullable": true
+          }
+        ],
+        "requestBody": {
+          "description": "The portfolio, the id of the claim, and the effective datetime at which to read the claim.",
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/QueryWithholdingTaxClaimCorrectionsRequest"
+              },
+              "example": {
+                "portfolioId": {
+                  "scope": "UKLife",
+                  "code": "GlobalEquity"
+                },
+                "claimId": "DIVIDEND-2026-03",
+                "effectiveAt": "2026-05-01T00:00:00.0000000+00:00",
+                "includeYearEnd": false
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QueryWithholdingTaxClaimCorrectionsRequest"
+              },
+              "example": {
+                "portfolioId": {
+                  "scope": "UKLife",
+                  "code": "GlobalEquity"
+                },
+                "claimId": "DIVIDEND-2026-03",
+                "effectiveAt": "2026-05-01T00:00:00.0000000+00:00",
+                "includeYearEnd": false
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QueryWithholdingTaxClaimCorrectionsRequest"
+              },
+              "example": {
+                "portfolioId": {
+                  "scope": "UKLife",
+                  "code": "GlobalEquity"
+                },
+                "claimId": "DIVIDEND-2026-03",
+                "effectiveAt": "2026-05-01T00:00:00.0000000+00:00",
+                "includeYearEnd": false
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/QueryWithholdingTaxClaimCorrectionsRequest"
+              },
+              "example": {
+                "portfolioId": {
+                  "scope": "UKLife",
+                  "code": "GlobalEquity"
+                },
+                "claimId": "DIVIDEND-2026-03",
+                "effectiveAt": "2026-05-01T00:00:00.0000000+00:00",
+                "includeYearEnd": false
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The corrections of the instructions of the claims with the id.",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResourceListOfWithholdingTaxClaimCorrections"
+                },
+                "example": {
+                  "values": [
+                    {
+                      "claimId": "DIVIDEND-2026-03",
+                      "lusidInstrumentId": "LUID_00003D4X",
+                      "currency": "GBP",
+                      "payDate": "2026-03-16T00:00:00.0000000+00:00",
+                      "claimAmount": 750,
+                      "corrections": [
+                        {
+                          "instructionId": "RECLAIM-RECEIPT-1",
+                          "kind": "Receipt",
+                          "type": "AmountChanged",
+                          "modifiedAsAt": "2026-04-15T09:30:00.0000000+00:00",
+                          "amountBefore": 280,
+                          "amountAfter": 300
+                        }
+                      ]
+                    }
+                  ],
+                  "href": "https://example.lusid.com/api/withholdingtax/claims/corrections/$query",
+                  "links": []
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResourceListOfWithholdingTaxClaimCorrections"
+                },
+                "example": {
+                  "values": [
+                    {
+                      "claimId": "DIVIDEND-2026-03",
+                      "lusidInstrumentId": "LUID_00003D4X",
+                      "currency": "GBP",
+                      "payDate": "2026-03-16T00:00:00.0000000+00:00",
+                      "claimAmount": 750,
+                      "corrections": [
+                        {
+                          "instructionId": "RECLAIM-RECEIPT-1",
+                          "kind": "Receipt",
+                          "type": "AmountChanged",
+                          "modifiedAsAt": "2026-04-15T09:30:00.0000000+00:00",
+                          "amountBefore": 280,
+                          "amountAfter": 300
+                        }
+                      ]
+                    }
+                  ],
+                  "href": "https://example.lusid.com/api/withholdingtax/claims/corrections/$query",
+                  "links": []
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResourceListOfWithholdingTaxClaimCorrections"
+                },
+                "example": {
+                  "values": [
+                    {
+                      "claimId": "DIVIDEND-2026-03",
+                      "lusidInstrumentId": "LUID_00003D4X",
+                      "currency": "GBP",
+                      "payDate": "2026-03-16T00:00:00.0000000+00:00",
+                      "claimAmount": 750,
+                      "corrections": [
+                        {
+                          "instructionId": "RECLAIM-RECEIPT-1",
+                          "kind": "Receipt",
+                          "type": "AmountChanged",
+                          "modifiedAsAt": "2026-04-15T09:30:00.0000000+00:00",
+                          "amountBefore": 280,
+                          "amountAfter": 300
+                        }
+                      ]
+                    }
+                  ],
+                  "href": "https://example.lusid.com/api/withholdingtax/claims/corrections/$query",
+                  "links": []
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The details of the input related failure",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LusidProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2": []
+          }
+        ],
+        "x-fbn-apistatus": "EarlyAccess"
+      }
+    },
     "/api/withholdingtax/configurations": {
       "get": {
         "tags": [
@@ -217023,6 +219110,12 @@
             "format": "int32",
             "nullable": true
           },
+          "amount": {
+            "type": "number",
+            "description": "The value allocated, in the currency of the price, excluding accrued interest and fees. When supplied it is used in place of quantity x price for the allocation's value and its booked total consideration.",
+            "format": "double",
+            "nullable": true
+          },
           "links": {
             "type": "array",
             "items": {
@@ -220133,6 +222226,12 @@
           },
           "custodianAccountId": {
             "$ref": "#/components/schemas/ResourceId"
+          },
+          "amount": {
+            "type": "number",
+            "description": "The value allocated, in the currency of the price, excluding accrued interest and fees. When supplied it is used in place of quantity x price for the allocation's value and its booked total consideration.",
+            "format": "double",
+            "nullable": true
           }
         },
         "additionalProperties": false,
@@ -220767,7 +222866,7 @@
           }
         },
         "additionalProperties": false,
-        "description": "The redemption a bond's cost is amortised towards, chosen per tax lot by whether the lot is held at a premium\r\n(cost per unit above par) or a discount. Each value is one of Maturity, NextCall, NextPut, YieldToWorst, YieldToBest or WeightedAverageLife and\r\ndefaults to Maturity. NextCall strikes a lot to its next call where the call price is below the lot's carrying\r\nvalue, else to maturity until that call passes, so a discount lot is never struck to a call at or above par.\r\nNextPut strikes to the next put at its price. YieldToWorst strikes to whichever call or the maturity gives the\r\nlowest yield from the lot's cost, and YieldToBest to whichever gives the highest. WeightedAverageLife strikes a\r\nbond that repays its principal in instalments to the date that principal is repaid on average, at par."
+        "description": "The redemption a bond's cost is amortised towards, chosen per tax lot by whether the lot is held at a premium\r\n(cost per unit above par) or a discount. Each value is one of Maturity, NextCall, NextPut, YieldToWorst, YieldToBest or WeightedAverageLife and\r\ndefaults to Maturity. NextCall strikes a lot to its next call where the call price is below the lot's carrying\r\nvalue, else to maturity until that call passes, so a discount lot is never struck to a call at or above par.\r\nNextPut strikes to the next put at its price. YieldToWorst strikes to whichever call or the maturity gives the\r\nlowest yield from the lot's cost, and YieldToBest to whichever gives the highest. WeightedAverageLife strikes a\r\nbond that repays its principal in instalments to the date that principal is repaid on average, at par.\r\nThe date sets the rate of amortisation only until the next repayment. It is worked out again at each\r\nrepayment, from the lot's amortised cost there and the repayments still to come, and is the maturity once\r\none repayment is left. So by straight line the premium or discount is written off in step with the\r\nprincipal outstanding over time. By either method the last of it is recognised at maturity, not on an\r\naverage-life date. Amortisation already recognised is kept."
       },
       "AmortisationRecognition": {
         "type": "object",
@@ -220829,7 +222928,7 @@
             "maximum": 30,
             "minimum": 0,
             "type": "integer",
-            "description": "The number of calendar days after a tax lot's settlement date that its amortisation starts, for the holdings this rule applies to. For example, 1 starts amortisation on the day after settlement. It can only be set with an amortisation method that starts from the settlement date (StraightLineSettlementDate or EffectiveYieldSettlementDate), and defaults to 0 if not specified. Only the start moves: a sale still amortises up to its own settlement date. The offset applies to tax lots opened while the rule applies.",
+            "description": "The number of calendar days after a tax lot's settlement date that its amortisation starts, for the holdings this rule applies to. For example, 1 starts amortisation on the day after settlement. It can only be set with an amortisation method that starts from the settlement date (StraightLineSettlementDate or EffectiveYieldSettlementDate), and defaults to 0 if not specified. A rule with no offset, or with an offset of 0, is returned without this field. Only the start moves: a sale still amortises up to its own settlement date. Units sold amortise nothing before their tax lot's amortisation starts, so a sale that settles on or before that start realises no amortisation. The offset applies to tax lots opened while the rule applies.",
             "format": "int32",
             "nullable": true
           },
@@ -230551,6 +232650,12 @@
             "description": "The sub-holding keys of the holding that produced the cashflow, keyed by property key. Each cashflow carries the keys of its own portfolio's holding, so when drilling into a portfolio group whose portfolios share the same sub-holding keys, those keys are reported on every cashflow. Empty when the portfolio defines no sub-holding keys.",
             "nullable": true
           },
+          "contractualDate": {
+            "type": "string",
+            "description": "The date the cashflow is contractually due, present only when a scenario's cash flow rule delayed its payment; PaymentDate is then the delayed date.",
+            "format": "date-time",
+            "nullable": true
+          },
           "links": {
             "type": "array",
             "items": {
@@ -234749,7 +236854,7 @@
                 "maxLength": 50,
                 "minLength": 0,
                 "type": "string",
-                "description": "The calculation type applied to the bond coupon amount. This is required for bonds that have a particular type of computing the period coupon, such as simple compounding,\r\nirregular coupons etc.\r\nThe default CalculationType is `Standard`, which returns a coupon amount equal to Principal * Coupon Rate / Coupon Frequency. Coupon Frequency is 12M / Payment Frequency.\r\nPayment Frequency can be 1M, 3M, 6M, 12M etc. So Coupon Frequency can be 12, 4, 2, 1 respectively.\r\nA `Standard` coupon stays Principal * Coupon Rate / Coupon Frequency on every regular (non-stub) period whatever the day count convention, while the accrued interest follows the day count.\r\nSo on an Act360 or Act365 bond the accrued interest on the day before a payment can be more or less than the coupon.\r\nUse `DayCountCoupon` when each coupon is Principal * Coupon Rate * YearFraction(accrual start date, accrual end date), so that it equals the interest accrued over the period.\r\nOn an asset-backed bond `Standard` pays Principal * Coupon Rate * YearFraction(accrual start date, accrual end date) on the outstanding face. Use `StandardRateOverFrequency` for an asset-backed bond that pays Principal * Coupon Rate / Coupon Frequency on the outstanding face on every regular period; its stubs and accrued interest are as under `Standard`, and the accrued interest is not capped at the coupon.\r\n\r\nSupported string (enumeration) values are: [Standard, DayCountCoupon, NoCalculationFloater, BrazilFixedCoupon, StandardWithCappedAccruedInterest, StandardRateOverFrequency].",
+                "description": "The calculation type applied to the bond coupon amount. This is required for bonds that have a particular type of computing the period coupon, such as simple compounding,\r\nirregular coupons etc.\r\nThe default CalculationType is `Standard`, which returns a coupon amount equal to Principal * Coupon Rate / Coupon Frequency. Coupon Frequency is 12M / Payment Frequency.\r\nPayment Frequency can be 1M, 3M, 6M, 12M etc. So Coupon Frequency can be 12, 4, 2, 1 respectively.\r\nA `Standard` coupon stays Principal * Coupon Rate / Coupon Frequency on every regular (non-stub) period whatever the day count convention, while the accrued interest follows the day count.\r\nSo on an Act360 or Act365 bond the accrued interest on the day before a payment can be more or less than the coupon.\r\nUse `DayCountCoupon` when each coupon is Principal * Coupon Rate * YearFraction(accrual start date, accrual end date), so that it equals the interest accrued over the period.\r\nOn an asset-backed bond `Standard` pays Principal * Coupon Rate * YearFraction(accrual start date, accrual end date) on the outstanding face. Use `StandardRateOverFrequency` for an asset-backed bond that pays Principal * Coupon Rate / Coupon Frequency on the outstanding face on every regular period; its accrued interest builds evenly to the coupon over the days of each regular period, so it equals the coupon at the period end, and its stubs are as under `Standard`. A bond that is not asset-backed pays and accrues exactly as under `Standard`.\r\n\r\nSupported string (enumeration) values are: [Standard, DayCountCoupon, NoCalculationFloater, BrazilFixedCoupon, StandardWithCappedAccruedInterest, StandardRateOverFrequency].",
                 "nullable": true
               },
               "schedules": {
@@ -248975,6 +251080,12 @@
             "format": "double",
             "nullable": true
           },
+          "amount": {
+            "type": "number",
+            "description": "The value executed, in the currency of the price, excluding accrued interest and fees. When supplied it is used in place of quantity x price for the execution's value.",
+            "format": "double",
+            "nullable": true
+          },
           "version": {
             "$ref": "#/components/schemas/Version"
           },
@@ -249082,6 +251193,12 @@
           "averagePrice": {
             "type": "number",
             "description": "The average price of all executions for a given placement at the time of upsert",
+            "format": "double",
+            "nullable": true
+          },
+          "amount": {
+            "type": "number",
+            "description": "The value executed, in the currency of the price, excluding accrued interest and fees. When supplied it is used in place of quantity x price for the execution's value.",
             "format": "double",
             "nullable": true
           }
@@ -257104,7 +259221,7 @@
           },
           "economicBucketComponent": {
             "type": "string",
-            "description": "Sub bucket of the economic bucket. Premium/OID/MarketDiscount/AcquisitionPremium: the element of amortised cost realised on the line. CoreMarket: the realised price gain/loss in the local currency. CrossGainLoss: the realised gain/loss from the interaction of the price and FX movements. TradedInterest: interest bought or sold with the position, with variant 'Bought' or 'Sold'. Income/Expense: the line is the income or expense declared on the movement that produced it. Fee/Tax: the kind of charge declared on the movement, where the charge is a slice of a wider bucket such as 'CA_Capital', or of the income named by variant 'Coupon' or 'Dividend' on 'PL_Carry'. ChargeableGain/IndexationAllowance/Rebasing1982: the split of a realised price gain under the UK chargeable-gains rules into the chargeable gain, the indexation allowance taken against it and, for a holding held on 31 March 1982, the rebasing difference; for a holding not in sterling the statutory gain is ChargeableGain plus the disposal's CrossGainLoss and PL_RealFXGL lines. Dilution: the dilution adjustment of a deal split into price components, on the line of the movement that reads Transaction/system/PriceComponentDilution. Available values: Undefined, Premium, OID, MarketDiscount, AcquisitionPremium, CoreMarket, CrossGainLoss, TradedInterest, Income, Expense, Fee, Tax, ChargeableGain, IndexationAllowance, Rebasing1982, Dilution.",
+            "description": "Sub bucket of the economic bucket. Premium/OID/MarketDiscount/AcquisitionPremium: the element of amortised cost realised on the line. CoreMarket: the realised price gain/loss in the local currency. CrossGainLoss: the realised gain/loss from the interaction of the price and FX movements. TradedInterest: interest bought or sold with the position, with variant 'Bought' or 'Sold'. Income/Expense: the line is the income or expense declared on the movement that produced it. Fee/Tax: the kind of charge declared on the movement, where the charge is a slice of a wider bucket such as 'CA_Capital', or of the income named by variant 'Coupon' or 'Dividend' on 'PL_Carry'. ChargeableGain/IndexationAllowance/Rebasing1982: the split of a realised price gain under the UK chargeable-gains rules into the chargeable gain, the indexation allowance taken against it and, for a holding held on 31 March 1982, the rebasing difference; for a holding not in sterling the statutory gain is ChargeableGain plus the disposal's CrossGainLoss and PL_RealFXGL lines. Dilution: the dilution adjustment of a deal split into price components, on the line of the movement that reads Transaction/system/PriceComponentDilution. WashSaleDeferral: a loss the US wash sale rule disallows, on the ledger of a portfolio that elects the rule; on the date the replacement shares take the loss, lines of the same amount on their tax lot debit 'NA_Cost' and credit 'PL_RealPriceGL', and credit 'NA_UnrealPriceGL' and debit 'PL_UnrealPriceGL' so that net assets do not move, and the lines are reversed when the replacement shares are sold. The 'PL_RealPriceGL' line carries the variant 'ShortTerm' or 'LongTerm' for the tax holding period of the shares sold, and the other lines carry none. Where the term of a sale for tax differs from its term on the books, a pair of lines that sums to nil, on 'PL_RealPriceGL' and on 'PL_RealFXGL', moves the sale's book gain or loss from the one variant to the other. The term for tax counts days and includes the holding period carried over from shares sold at a deferred loss. A lot taken on already carrying a disallowed loss ('washSaleTakeOn') has no line with this component on the date it is taken on yet, and its sale writes the lines of the reversal alone. The component is to appear on the take-on as well, on lines of the amount carried that debit 'NA_Cost', credit 'NA_UnrealPriceGL', debit 'PL_UnrealPriceGL' and credit 'PL_Other', because that loss was realised before the lot was taken on; for such a lot the lines of this component then do not sum to nil in each economic bucket. Available values: Undefined, Premium, OID, MarketDiscount, AcquisitionPremium, CoreMarket, CrossGainLoss, TradedInterest, Income, Expense, Fee, Tax, ChargeableGain, IndexationAllowance, Rebasing1982, Dilution, WashSaleDeferral.",
             "nullable": true
           },
           "economicBucketVariant": {
@@ -268658,7 +270775,7 @@
           },
           "economicBucketComponent": {
             "type": "string",
-            "description": "Sub bucket of the economic bucket. Premium/OID/MarketDiscount/AcquisitionPremium: the element of amortised cost realised on the line. CoreMarket: the realised price gain/loss in the local currency. CrossGainLoss: the realised gain/loss from the interaction of the price and FX movements. TradedInterest: interest bought or sold with the position, with variant 'Bought' or 'Sold'. Income/Expense: the line is the income or expense declared on the movement that produced it. Fee/Tax: the kind of charge declared on the movement, where the charge is a slice of a wider bucket such as 'CA_Capital', or of the income named by variant 'Coupon' or 'Dividend' on 'PL_Carry'. ChargeableGain/IndexationAllowance/Rebasing1982: the split of a realised price gain under the UK chargeable-gains rules into the chargeable gain, the indexation allowance taken against it and, for a holding held on 31 March 1982, the rebasing difference; for a holding not in sterling the statutory gain is ChargeableGain plus the disposal's CrossGainLoss and PL_RealFXGL lines. Dilution: the dilution adjustment of a deal split into price components, on the line of the movement that reads Transaction/system/PriceComponentDilution. Available values: Undefined, Premium, OID, MarketDiscount, AcquisitionPremium, CoreMarket, CrossGainLoss, TradedInterest, Income, Expense, Fee, Tax, ChargeableGain, IndexationAllowance, Rebasing1982, Dilution.",
+            "description": "Sub bucket of the economic bucket. Premium/OID/MarketDiscount/AcquisitionPremium: the element of amortised cost realised on the line. CoreMarket: the realised price gain/loss in the local currency. CrossGainLoss: the realised gain/loss from the interaction of the price and FX movements. TradedInterest: interest bought or sold with the position, with variant 'Bought' or 'Sold'. Income/Expense: the line is the income or expense declared on the movement that produced it. Fee/Tax: the kind of charge declared on the movement, where the charge is a slice of a wider bucket such as 'CA_Capital', or of the income named by variant 'Coupon' or 'Dividend' on 'PL_Carry'. ChargeableGain/IndexationAllowance/Rebasing1982: the split of a realised price gain under the UK chargeable-gains rules into the chargeable gain, the indexation allowance taken against it and, for a holding held on 31 March 1982, the rebasing difference; for a holding not in sterling the statutory gain is ChargeableGain plus the disposal's CrossGainLoss and PL_RealFXGL lines. Dilution: the dilution adjustment of a deal split into price components, on the line of the movement that reads Transaction/system/PriceComponentDilution. WashSaleDeferral: a loss the US wash sale rule disallows, on the ledger of a portfolio that elects the rule; on the date the replacement shares take the loss, lines of the same amount on their tax lot debit 'NA_Cost' and credit 'PL_RealPriceGL', and credit 'NA_UnrealPriceGL' and debit 'PL_UnrealPriceGL' so that net assets do not move, and the lines are reversed when the replacement shares are sold. The 'PL_RealPriceGL' line carries the variant 'ShortTerm' or 'LongTerm' for the tax holding period of the shares sold, and the other lines carry none. Where the term of a sale for tax differs from its term on the books, a pair of lines that sums to nil, on 'PL_RealPriceGL' and on 'PL_RealFXGL', moves the sale's book gain or loss from the one variant to the other. The term for tax counts days and includes the holding period carried over from shares sold at a deferred loss. A lot taken on already carrying a disallowed loss ('washSaleTakeOn') has no line with this component on the date it is taken on yet, and its sale writes the lines of the reversal alone. The component is to appear on the take-on as well, on lines of the amount carried that debit 'NA_Cost', credit 'NA_UnrealPriceGL', debit 'PL_UnrealPriceGL' and credit 'PL_Other', because that loss was realised before the lot was taken on; for such a lot the lines of this component then do not sum to nil in each economic bucket. Available values: Undefined, Premium, OID, MarketDiscount, AcquisitionPremium, CoreMarket, CrossGainLoss, TradedInterest, Income, Expense, Fee, Tax, ChargeableGain, IndexationAllowance, Rebasing1982, Dilution, WashSaleDeferral.",
             "nullable": true
           },
           "economicBucketVariant": {
@@ -269385,6 +271502,66 @@
           }
         ],
         "description": "A liquidation payment event (LIQU)."
+      },
+      "LiquidityScheduleRow": {
+        "required": [
+          "code"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "maxLength": 64,
+            "minLength": 1,
+            "type": "string",
+            "description": "The code of the row, unique within the schedule. Reported as the rule on each holding the row matches."
+          },
+          "instrumentFilter": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "type": "string",
+            "description": "A filter in the language of a price shift's filter, read against each valuation row; scope and identifiers[...] are not supported. The row may also be read directly with AddressKeys[...], for example AddressKeys[CustodianAccount/CustodianAccountId/Code]. When omitted the row matches every holding.",
+            "nullable": true
+          },
+          "frequency": {
+            "maxLength": 16,
+            "minLength": 0,
+            "type": "string",
+            "description": "How often the holding can be sold or redeemed, as a positive tenor such as '1M' or '1BD', where BD counts weekdays.",
+            "nullable": true
+          },
+          "notice": {
+            "maxLength": 16,
+            "minLength": 0,
+            "type": "string",
+            "description": "The notice needed before a window, as a positive tenor. Omit for no notice.",
+            "nullable": true
+          },
+          "settlement": {
+            "maxLength": 16,
+            "minLength": 0,
+            "type": "string",
+            "description": "The time from a window to cash, as a positive tenor. Omit for cash on the window date.",
+            "nullable": true
+          },
+          "fractionPerWindow": {
+            "maximum": 1,
+            "minimum": 0,
+            "exclusiveMinimum": true,
+            "type": "number",
+            "description": "The share of the holding's value that can leave in one window, above 0 and up to 1.",
+            "format": "double",
+            "nullable": true
+          },
+          "suspendedFor": {
+            "maxLength": 16,
+            "minLength": 0,
+            "type": "string",
+            "description": "No window opens before the effective date plus this positive tenor.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "How fast the holdings a row matches can be sold or redeemed under a scenario. Rows are read in order and only\r\nthe first row that matches a holding applies to it."
       },
       "ListAggregationBlock": {
         "type": "object",
@@ -275737,7 +277914,7 @@
             "items": {
               "$ref": "#/components/schemas/EconomicBucketAmount"
             },
-            "description": "The net asset economic buckets at the closing of the window, from the closing valuation. Empty when nothing is held. Signs as for the opening.",
+            "description": "The net asset economic buckets at the closing of the window, from the closing valuation. Empty when nothing is held. Signs as for the opening. The balances are the book figures: for a NAV type that elects the US wash sale rule, a loss the rule defers is in the movements (component 'WashSaleDeferral') and not in the opening or closing 'NA_Cost' and 'NA_UnrealPriceGL'.",
             "nullable": true
           },
           "movements": {
@@ -275745,7 +277922,7 @@
             "items": {
               "$ref": "#/components/schemas/EconomicBucketAmount"
             },
-            "description": "The period's movements by economic bucket, component and variant, classified exactly as the journal entry lines classify them: the transaction lines of the window (cost flows in the NA buckets, carry, fees and realised gains in the PL buckets) plus the remeasurement of each net asset bucket between the two valuations, booked to its PL bucket. Signs follow the journal entry line convention, so income and gains are negative. The row reconciles as: closing = opening + movements in NA buckets - movements in the remeasurement buckets (PL_UnrealPriceGL, PL_UnrealFXGL, PL_Accrued, PL_UnrealisedAmortised, PL_PIKAccrued, PL_DelayedCompensation); any residual is booked to PL_Rounding.",
+            "description": "The period's movements by economic bucket, component and variant, classified exactly as the journal entry lines classify them: the transaction lines of the window (cost flows in the NA buckets, carry, fees and realised gains in the PL buckets) plus the remeasurement of each net asset bucket between the two valuations, booked to its PL bucket. Signs follow the journal entry line convention, so income and gains are negative. The row reconciles as: closing = opening + movements in NA buckets - movements in the remeasurement buckets (PL_UnrealPriceGL, PL_UnrealFXGL, PL_Accrued, PL_UnrealisedAmortised, PL_PIKAccrued, PL_DelayedCompensation); any residual is booked to PL_Rounding. A 'PL_UnrealPriceGL' movement with the component 'WashSaleDeferral' is not a remeasurement and is left out of that sum: the 'NA_Cost' and 'NA_UnrealPriceGL' movements of the same component offset each other.",
             "nullable": true
           },
           "openingMetrics": {
@@ -280127,6 +282304,41 @@
         },
         "additionalProperties": false
       },
+      "PagedResourceListOfPartnerAllocationTableSummary": {
+        "required": [
+          "values"
+        ],
+        "type": "object",
+        "properties": {
+          "nextPage": {
+            "type": "string",
+            "nullable": true
+          },
+          "previousPage": {
+            "type": "string",
+            "nullable": true
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PartnerAllocationTableSummary"
+            }
+          },
+          "href": {
+            "type": "string",
+            "format": "uri",
+            "nullable": true
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Link"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "PagedResourceListOfPerson": {
         "required": [
           "values"
@@ -280775,6 +282987,41 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/TaxChange"
+            }
+          },
+          "href": {
+            "type": "string",
+            "format": "uri",
+            "nullable": true
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Link"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "PagedResourceListOfTaxpayerScope": {
+        "required": [
+          "values"
+        ],
+        "type": "object",
+        "properties": {
+          "nextPage": {
+            "type": "string",
+            "nullable": true
+          },
+          "previousPage": {
+            "type": "string",
+            "nullable": true
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TaxpayerScope"
             }
           },
           "href": {
@@ -282367,6 +284614,332 @@
         },
         "additionalProperties": false,
         "description": "The outcome of a partner allocation run: the pools the period's income was split into and what, if anything,\r\ncould not be attributed to a pool."
+      },
+      "PartnerAllocationTable": {
+        "required": [
+          "asAt",
+          "complete",
+          "completeBuckets",
+          "fundId",
+          "id",
+          "periodEnd",
+          "periodStart",
+          "rows",
+          "status",
+          "version"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/ResourceId"
+          },
+          "fundId": {
+            "$ref": "#/components/schemas/ResourceId"
+          },
+          "periodStart": {
+            "type": "string",
+            "description": "The start of the period the amounts belong to, exclusive. A date: midnight UTC.",
+            "format": "date-time"
+          },
+          "periodEnd": {
+            "type": "string",
+            "description": "The end of the period the amounts belong to, inclusive. A date: midnight UTC. A fund has one table for a period.",
+            "format": "date-time"
+          },
+          "complete": {
+            "type": "boolean",
+            "description": "Whether the rows are the whole of the period's allocation in every bucket, so nothing is left to share. Defaults to false."
+          },
+          "completeBuckets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The buckets the rows are the whole of the period's allocation in, where the table is not complete as a whole."
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PartnerAllocationTableRow"
+            },
+            "description": "The amounts supplied, in the order they were supplied."
+          },
+          "status": {
+            "minLength": 1,
+            "type": "string",
+            "description": "Where the table is in its life. Available values: Draft, Computed, Booked, Reversed. A table is a Draft when it is created and when its content is replaced, and Computed once a dry run of it has passed."
+          },
+          "version": {
+            "type": "integer",
+            "description": "Counts the contents the table has held: 1 when it is created, and one more each time its content is replaced. A change of status alone leaves it as it is.",
+            "format": "int32"
+          },
+          "asAt": {
+            "type": "string",
+            "description": "The asAt datetime at which the table reads this way.",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false,
+        "description": "A partner allocation table as it is stored: the amounts of one period's profit and loss an accountant supplied for\r\na partnership fund, with where the table is in its life and how many contents it has held."
+      },
+      "PartnerAllocationTableBucketOutcome": {
+        "required": [
+          "bucket",
+          "complete",
+          "poolAmount",
+          "remainder",
+          "remainderSharedBy",
+          "supplied"
+        ],
+        "type": "object",
+        "properties": {
+          "bucket": {
+            "minLength": 1,
+            "type": "string",
+            "description": "The allocation bucket."
+          },
+          "poolAmount": {
+            "type": "number",
+            "description": "The period's amount in the bucket, signed as the partners' capital moves.",
+            "format": "double"
+          },
+          "supplied": {
+            "type": "number",
+            "description": "The sum of the table's rows in the bucket.",
+            "format": "double"
+          },
+          "remainder": {
+            "type": "number",
+            "description": "The pool amount less the supplied sum, of either sign. Zero for a complete bucket.",
+            "format": "double"
+          },
+          "complete": {
+            "type": "boolean",
+            "description": "Whether the table declares the bucket complete."
+          },
+          "remainderSharedBy": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The investor records who shared the remainder. Empty when there was none."
+          }
+        },
+        "additionalProperties": false,
+        "description": "What became of one bucket a partner allocation table holds in a dry run."
+      },
+      "PartnerAllocationTableContentRequest": {
+        "required": [
+          "rows"
+        ],
+        "type": "object",
+        "properties": {
+          "complete": {
+            "type": "boolean",
+            "description": "Whether the rows are the whole of the period's allocation in every bucket, so nothing is left to share. Defaults to false."
+          },
+          "completeBuckets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The buckets the rows are the whole of the period's allocation in, where the table is not complete as a whole.",
+            "nullable": true
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PartnerAllocationTableRow"
+            },
+            "description": "The amounts supplied, in the order they were supplied."
+          }
+        },
+        "additionalProperties": false,
+        "description": "The request to replace the content of a partner allocation table: its declarations of completeness and its rows.\r\nThe table keeps its fund and its period."
+      },
+      "PartnerAllocationTableDryRunResult": {
+        "required": [
+          "buckets",
+          "run",
+          "table"
+        ],
+        "type": "object",
+        "properties": {
+          "table": {
+            "$ref": "#/components/schemas/PartnerAllocationTable"
+          },
+          "run": {
+            "$ref": "#/components/schemas/PartnerAllocationRunResult"
+          },
+          "buckets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PartnerAllocationTableBucketOutcome"
+            },
+            "description": "What became of each bucket the table holds."
+          }
+        },
+        "additionalProperties": false,
+        "description": "The dry run of a partner allocation table: the table as the dry run left it, the period's allocation with the\r\ntable's rows applied, and what became of each bucket the table holds. Nothing is booked."
+      },
+      "PartnerAllocationTableRequest": {
+        "required": [
+          "code",
+          "periodEnd",
+          "periodStart",
+          "rows"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9\\-_]+$",
+            "type": "string",
+            "description": "The code of the table. Together with the scope of the fund this uniquely identifies the table."
+          },
+          "periodStart": {
+            "type": "string",
+            "description": "The start of the period the amounts belong to, exclusive. A date: midnight UTC.",
+            "format": "date-time"
+          },
+          "periodEnd": {
+            "type": "string",
+            "description": "The end of the period the amounts belong to, inclusive. A date: midnight UTC. A fund has one table for a period.",
+            "format": "date-time"
+          },
+          "complete": {
+            "type": "boolean",
+            "description": "Whether the rows are the whole of the period's allocation in every bucket, so nothing is left to share. Defaults to false."
+          },
+          "completeBuckets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The buckets the rows are the whole of the period's allocation in, where the table is not complete as a whole.",
+            "nullable": true
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PartnerAllocationTableRow"
+            },
+            "description": "The amounts supplied, in the order they were supplied."
+          }
+        },
+        "additionalProperties": false,
+        "description": "The request to supply a partner allocation table for a partnership fund: the amounts of one period's profit and\r\nloss that each investor record takes exactly, bucket by bucket."
+      },
+      "PartnerAllocationTableRow": {
+        "required": [
+          "amount",
+          "bucket",
+          "investorRecordId"
+        ],
+        "type": "object",
+        "properties": {
+          "investorRecordId": {
+            "maxLength": 256,
+            "minLength": 0,
+            "type": "string",
+            "description": "The investor record the amount is for."
+          },
+          "bucket": {
+            "maxLength": 64,
+            "minLength": 1,
+            "type": "string",
+            "description": "The allocation bucket of the fund's allocation bucket set the amount is in."
+          },
+          "amount": {
+            "type": "number",
+            "description": "The amount the investor record takes exactly, in the fund's currency, signed as the partner's capital moves.",
+            "format": "double"
+          },
+          "lineId": {
+            "maxLength": 256,
+            "minLength": 0,
+            "type": "string",
+            "description": "The register line the amount is for, where the row names one.",
+            "nullable": true
+          },
+          "currency": {
+            "maxLength": 3,
+            "minLength": 3,
+            "type": "string",
+            "description": "The currency of the amount, where the row states one. The amount is in the fund's currency, so a dry run refuses a row that states another.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "One row of a partner allocation table: the amount of the period's profit and loss in one allocation bucket that\r\nan investor record takes exactly."
+      },
+      "PartnerAllocationTableSummary": {
+        "required": [
+          "asAt",
+          "complete",
+          "completeBuckets",
+          "fundId",
+          "id",
+          "periodEnd",
+          "periodStart",
+          "rowCount",
+          "status",
+          "version"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/ResourceId"
+          },
+          "fundId": {
+            "$ref": "#/components/schemas/ResourceId"
+          },
+          "periodStart": {
+            "type": "string",
+            "description": "The start of the period the amounts belong to, exclusive. A date: midnight UTC.",
+            "format": "date-time"
+          },
+          "periodEnd": {
+            "type": "string",
+            "description": "The end of the period the amounts belong to, inclusive. A date: midnight UTC. A fund has one table for a period.",
+            "format": "date-time"
+          },
+          "complete": {
+            "type": "boolean",
+            "description": "Whether the rows are the whole of the period's allocation in every bucket, so nothing is left to share. Defaults to false."
+          },
+          "completeBuckets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The buckets the rows are the whole of the period's allocation in, where the table is not complete as a whole."
+          },
+          "rowCount": {
+            "type": "integer",
+            "description": "How many rows the table has. Get the table to read them.",
+            "format": "int32"
+          },
+          "status": {
+            "minLength": 1,
+            "type": "string",
+            "description": "Where the table is in its life. Available values: Draft, Computed, Booked, Reversed. A table is a Draft when it is created and when its content is replaced, and Computed once a dry run of it has passed."
+          },
+          "version": {
+            "type": "integer",
+            "description": "Counts the contents the table has held: 1 when it is created, and one more each time its content is replaced. A change of status alone leaves it as it is.",
+            "format": "int32"
+          },
+          "asAt": {
+            "type": "string",
+            "description": "The asAt datetime at which the table reads this way.",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false,
+        "description": "A partner allocation table as a list of a fund's tables gives it: everything of the stored table but its rows,\r\nwith how many rows it has. The rows are read by getting the table."
       },
       "PartnerCapitalAccount": {
         "required": [
@@ -288492,6 +291065,10 @@
           "swapNotionalStepTransactions": {
             "type": "boolean",
             "description": "Book a SwapNotionalStep memo transaction for each notional step of a swap leg that carries an amortisation\r\nschedule and exchanges no notional. The memo's units carry the leg's notional change for the units held and its\r\ntotal consideration is zero; the type has no movements, so nothing moves. A leg that exchanges notional is\r\nleft out: its notional changes are the business of its principal cash flows, not of this memo. A leg that\r\namortises through a cash-flow override alone has no step schedule and books nothing. Defaults to false.\r\nThe memo uses the SwapNotionalStep transaction type, which ships only in LUSID's default transaction type\r\nsource: a customised default source must add it, with no movements, or every holding gets a \"not configured\"\r\ntransaction diagnostic for each step."
+          },
+          "priceZeroUnitHoldingsForPerUnitMeasures": {
+            "type": "boolean",
+            "description": "Price a holding with zero units (a closed position) when the valuation request asks for a per-unit measure\r\nof its instrument: a key that is not scaled by units (such as Valuation/CleanPriceKey, Valuation/InstrumentPV\r\nor Valuation/InstrumentAccrued), a model analytic (such as Analytic/YieldToMaturity or\r\nAnalytic/ModifiedDuration) or a Quotes key. The row's per-unit measures are then those of its instrument, as\r\non any other holding of it, and its holding-level measures (Valuation/PV, Valuation/Accrued, exposure) stay\r\nzero. A row of a matured instrument is not priced, and a request that names no per-unit measure is\r\nunchanged. When the row's pricing fails, for example on missing market data, the row reports the failure\r\nin its measures and Aggregation/Errors, as an unpriced row with units does, and the request does not fail. Defaults to false: a zero-unit row is not\r\npriced, its unscaled valuation keys read zero and its analytics and quotes are empty."
           }
         },
         "additionalProperties": false,
@@ -290745,6 +293322,9 @@
             "type": "string",
             "description": "How a cash flow is allocated to a period. Only RoundUp, the default, is supported; RoundDown is refused. Which period a cash flow on a boundary falls in is decided by StartInclusive and EndInclusive. Available values: RoundUp, RoundDown.",
             "nullable": true
+          },
+          "scenario": {
+            "$ref": "#/components/schemas/ResourceId"
           }
         },
         "additionalProperties": false,
@@ -291100,6 +293680,35 @@
         "additionalProperties": false,
         "description": "Query for tradetickets resulting from events on instrument that are taken from one or more portfolios"
       },
+      "QueryWithholdingTaxClaimCorrectionsRequest": {
+        "required": [
+          "claimId",
+          "portfolioId"
+        ],
+        "type": "object",
+        "properties": {
+          "portfolioId": {
+            "$ref": "#/components/schemas/ResourceId"
+          },
+          "claimId": {
+            "maxLength": 1024,
+            "minLength": 1,
+            "type": "string",
+            "description": "The id of the claim: the id of the instrument event that booked its dividends, or the id of the dividend transaction when the dividend is not from an event."
+          },
+          "effectiveAt": {
+            "type": "string",
+            "description": "The effective datetime or cut label at which to read the claim. The corrections are those of the instructions that are dated up to this datetime. Defaults to the current LUSID system datetime if not specified.",
+            "format": "dateorcutlabel",
+            "nullable": true
+          },
+          "includeYearEnd": {
+            "type": "boolean",
+            "description": "Whether each correction says if it is since the last year-end of the portfolio's fund, and whether a booking that is late for that year-end is listed. It reads the year-end of the fund, so set it only when the answer is used. Defaults to false."
+          }
+        },
+        "additionalProperties": false
+      },
       "QueryWithholdingTaxClaimsRequest": {
         "required": [
           "portfolioEntityIds"
@@ -291133,7 +293742,7 @@
           },
           "includeYearEnd": {
             "type": "boolean",
-            "description": "Whether each claim gets its yearEnd block: the claim as the last year-end of the portfolio's fund reported it. The block makes the list read each portfolio that has a fund year-end a second time, so ask for it only when it is shown. Defaults to false."
+            "description": "Whether each claim gets its yearEnd block: the claim as the last year-end of the portfolio's fund reported it. The block makes the list read each portfolio that has a fund year-end two more times, so ask for it only when it is shown. Defaults to false."
           }
         },
         "additionalProperties": false
@@ -298132,6 +300741,41 @@
         },
         "additionalProperties": false
       },
+      "ResourceListOfWithholdingTaxClaimCorrections": {
+        "required": [
+          "values"
+        ],
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WithholdingTaxClaimCorrections"
+            }
+          },
+          "href": {
+            "type": "string",
+            "format": "uri",
+            "nullable": true
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Link"
+            },
+            "nullable": true
+          },
+          "nextPage": {
+            "type": "string",
+            "nullable": true
+          },
+          "previousPage": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "ResourceListWithPostBodiesOfSettlementActivityToSettlementActivityQuery": {
         "required": [
           "values"
@@ -299644,6 +302288,70 @@
         "additionalProperties": false,
         "description": "The request body for the SaveAllocations endpoint."
       },
+      "ScenarioCashFlowRule": {
+        "required": [
+          "ruleId"
+        ],
+        "type": "object",
+        "properties": {
+          "ruleId": {
+            "maxLength": 64,
+            "minLength": 1,
+            "type": "string",
+            "description": "The identifier of the rule, unique within the scenario and compared exactly. Reported on each cash flow the rule applies to."
+          },
+          "filter": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "type": "string",
+            "description": "An instrument filter in the language of a price shift's filter: eq, neq, gt, gte, lt, lte, in, and and or over name, lusidInstrumentId, assetClass, instrumentDefinition.instrumentType, domCcy, scope, identifiers[...] and properties[Instrument/{scope}/{code}]. When omitted the rule matches every instrument.",
+            "nullable": true
+          },
+          "flowType": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string",
+            "description": "The name of the cash flow type the rule matches, built in (such as 'Coupon') or the client's own. When omitted the rule matches every type.",
+            "nullable": true
+          },
+          "direction": {
+            "type": "string",
+            "description": "Which cash flows the rule matches by direction. One of 'Receive', 'Pay' or 'Both'. Defaults to 'Both'. Available values: Both, Receive, Pay.",
+            "nullable": true
+          },
+          "haircutType": {
+            "type": "string",
+            "description": "The form of the haircut. One of 'Flat' or 'CumulativeAnnualised', as on a cash flow haircut rule. Requires exactly one of Rate and TermStructure. Available values: CumulativeAnnualised, Flat.",
+            "nullable": true
+          },
+          "rate": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number",
+            "description": "The haircut rate as a fraction in the range [0, 1]. Requires HaircutType; exactly one of Rate and TermStructure may be given.",
+            "format": "double",
+            "nullable": true
+          },
+          "termStructure": {
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CashFlowHaircutTermPoint"
+            },
+            "description": "The haircut rate term structure, with a distinct positive tenor on each point, all in business days (BD), all in days or weeks (D, W), or all in months or years (M, Y). Requires HaircutType; exactly one of Rate and TermStructure may be given.",
+            "nullable": true
+          },
+          "delay": {
+            "maxLength": 16,
+            "minLength": 0,
+            "type": "string",
+            "description": "How much later each matching payment is made, as a positive tenor such as '3M' or '5BD', where BD counts weekdays. A rule needs a haircut, a delay or both.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "What a scenario does to the cash flows it matches: a haircut, a delay of the payment date, or both. Rules are\r\nread in order and only the first rule that matches a cash flow applies to it."
+      },
       "ScenarioDefinition": {
         "required": [
           "code",
@@ -299696,6 +302404,24 @@
             "items": {
               "$ref": "#/components/schemas/ScenarioShiftDefinition"
             },
+            "nullable": true
+          },
+          "cashFlowRules": {
+            "maxItems": 200,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ScenarioCashFlowRule"
+            },
+            "description": "What the scenario does to cash flows: a haircut, a delay of the payment date, or both. Rules are read in order and only the first rule that matches a cash flow applies to it. At most 200. Empty when not given.",
+            "nullable": true
+          },
+          "liquiditySchedule": {
+            "maxItems": 200,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LiquidityScheduleRow"
+            },
+            "description": "How fast holdings can be sold or redeemed under the scenario. Rows are read in order and only the first row that matches a holding applies to it. At most 200. Empty when not given.",
             "nullable": true
           }
         },
@@ -306334,6 +309060,9 @@
             "description": "The effective yield of the tax-lot, as an annual rate compounded on the bond's coupon frequency, for example 0.05 for 5%. If supplied, the tax-lot's cost is amortised at this yield from the adjustment date forward, in place of the yield LUSID solves, and any balance the yield leaves is recognised on the date the amortisation runs to; if not supplied, a tax-lot that already has a supplied effective yield keeps it. A yield supplied before a call or put date the tax-lot is amortised to ends with that date, after which the cost is amortised at the yield LUSID solves unless a yield is supplied on or after that date; a yield supplied on or after that date, whether or not its value has changed, is used from the day after it is supplied towards the next call, put or maturity. A valuation on the date of an adjustment that carries a yield reports no amortisation diagnostics for the tax-lot, because the tax-lot is stated on that date; this shows on a call or put date where the yield is restated, on the date a corrected yield arrives and on a take-on date.",
             "format": "double",
             "nullable": true
+          },
+          "washSaleTakeOn": {
+            "$ref": "#/components/schemas/WashSaleTakeOn"
           }
         },
         "additionalProperties": false,
@@ -306439,6 +309168,9 @@
             "description": "The effective yield of the tax-lot, as an annual rate compounded on the bond's coupon frequency, for example 0.05 for 5%. If supplied, the tax-lot's cost is amortised at this yield from the adjustment date forward, in place of the yield LUSID solves, and any balance the yield leaves is recognised on the date the amortisation runs to; if not supplied, a tax-lot that already has a supplied effective yield keeps it. A yield supplied before a call or put date the tax-lot is amortised to ends with that date, after which the cost is amortised at the yield LUSID solves unless a yield is supplied on or after that date; a yield supplied on or after that date, whether or not its value has changed, is used from the day after it is supplied towards the next call, put or maturity. A valuation on the date of an adjustment that carries a yield reports no amortisation diagnostics for the tax-lot, because the tax-lot is stated on that date; this shows on a call or put date where the yield is restated, on the date a corrected yield arrives and on a take-on date.",
             "format": "double",
             "nullable": true
+          },
+          "washSaleTakeOn": {
+            "$ref": "#/components/schemas/WashSaleTakeOn"
           }
         },
         "additionalProperties": false
@@ -307812,6 +310544,115 @@
           }
         },
         "additionalProperties": false
+      },
+      "TaxpayerScope": {
+        "required": [
+          "displayName",
+          "exceptionOnlyInstrumentTypes",
+          "id",
+          "includeDigitalAssets",
+          "inScopeInstrumentTypes",
+          "taxYearEnd",
+          "windowDaysAfter",
+          "windowDaysBefore"
+        ],
+        "type": "object",
+        "properties": {
+          "href": {
+            "type": "string",
+            "description": "The specific Uniform Resource Identifier (URI) for this resource at the requested effective and asAt datetime.",
+            "format": "uri",
+            "nullable": true
+          },
+          "id": {
+            "$ref": "#/components/schemas/ResourceId"
+          },
+          "displayName": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string",
+            "description": "The name of the taxpayer. Filterable."
+          },
+          "description": {
+            "maxLength": 1024,
+            "minLength": 0,
+            "pattern": "^[\\s\\S]*$",
+            "type": "string",
+            "description": "A description of the taxpayer. Optional. Filterable.",
+            "nullable": true
+          },
+          "windowDaysBefore": {
+            "type": "integer",
+            "description": "The number of days before a loss sale in which an acquisition is a replacement, from 0 to 365. Defaults to 30 if not specified.",
+            "format": "int32"
+          },
+          "windowDaysAfter": {
+            "type": "integer",
+            "description": "The number of days after a loss sale in which an acquisition is a replacement, from 0 to 365. Defaults to 30 if not specified.",
+            "format": "int32"
+          },
+          "inScopeInstrumentTypes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The instrument types the loss deferral rule is applied to, for example 'Equity'. Letters and digits only, at most 100 entries. An empty list leaves the choice to the defaults of the regime."
+          },
+          "exceptionOnlyInstrumentTypes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The instrument types that are raised as an exception for review and never matched automatically. Letters and digits only, at most 100 entries. An instrument type cannot also be in inScopeInstrumentTypes."
+          },
+          "includeDigitalAssets": {
+            "type": "boolean",
+            "description": "Whether the loss deferral rule is applied to spot digital assets. Defaults to false if not specified."
+          },
+          "taxYearEnd": {
+            "$ref": "#/components/schemas/TaxpayerScopeTaxYearEnd"
+          },
+          "equivalenceGroupDatasetId": {
+            "$ref": "#/components/schemas/ResourceId"
+          },
+          "version": {
+            "$ref": "#/components/schemas/Version"
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Link"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "One taxpayer, and the options of the loss deferral rule that apply to it."
+      },
+      "TaxpayerScopeTaxYearEnd": {
+        "required": [
+          "day",
+          "month"
+        ],
+        "type": "object",
+        "properties": {
+          "month": {
+            "maximum": 12,
+            "minimum": 1,
+            "type": "integer",
+            "description": "The month of the last day of the tax year, from 1 to 12.",
+            "format": "int32"
+          },
+          "day": {
+            "maximum": 31,
+            "minimum": 1,
+            "type": "integer",
+            "description": "The day of the month of the last day of the tax year. It must be a day the month has in every year, so 29 February is not accepted. 28 February means the last day of February, so a tax year that ends in February ends on 29 February in a leap year. A 52-53 week tax year cannot be stored.",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The last day of a taxpayer's tax year, as a month and a day of that month."
       },
       "TaxPortfolioSyncStatus": {
         "required": [
@@ -310986,7 +313827,7 @@
             "items": {
               "type": "string"
             },
-            "description": "Allows extra specifications for the movement. The options currently available are 'DirectAdjustment', 'IncludesTradedInterest', 'Virtual', 'Income', 'Expense', 'Bought', 'Sold', 'Coupon', 'Dividend', 'Fee', 'Tax', 'TaxLotAdjustment', 'Registry' and 'ReturnOfCapital'. More than one option may be given. A movement type of 'StockMovement' with an option of 'DirectAdjusment' will allow you to adjust the units of a holding without affecting its cost base. You will, therefore, be able to reflect the impact of a stock split by loading a Transaction. A movement type of 'Carry' with the option as 'Expense' will not impact the interest accrual for cash-type holdings such loans, loan facilities and deposits. 'Bought' and 'Sold' declare the direction of traded interest and are only valid alongside 'IncludesTradedInterest' on a 'Carry' or 'CarryAsPnl' movement; without them the direction is inferred from the sign of the amount. 'Coupon' and 'Dividend' declare the kind of income and are valid alongside 'Income' for the gross income line, or alongside 'Fee' or 'Tax' on a 'Carry' or 'CarryAsPnl' movement for a charge taken out of that income, such as withholding tax on a dividend. 'Fee' and 'Tax' declare the kind of charge and are valid on 'Fee', 'Capital', 'Carry' and 'CarryAsPnl' movements; on a 'Carry' or 'CarryAsPnl' movement they must be declared alongside 'Expense', 'Coupon' or 'Dividend', and they cannot be combined with 'Income' or 'IncludesTradedInterest'. 'Income', 'Expense' and 'IncludesTradedInterest' are mutually exclusive, as are 'Bought' and 'Sold', 'Coupon' and 'Dividend', and 'Fee' and 'Tax'. 'TaxLotAdjustment' is valid only on its own on a 'StockMovement'. It sets the amortised cost of the tax lot named by 'Transaction/default/TargetTaxlotId', or apportions one across the holding's open lots when no lot is named, from 'Transaction/default/TargetAmortisedCostPerUnit' or 'Transaction/default/TargetIncomeToAmortisePerUnit', anchored at the transaction's date or, given in 'Transaction/default/AmortisationAnchorDate' for a named lot, at the lot's amortisation start date, and books no units, cost or cash. The outcome is reported on the output transaction as 'Transaction/system/TaxLotAdjustmentResult'. 'Registry' applies the movement to the portfolio's registry collection, where the partner register lines of a partnership live, instead of its holdings: the line takes the units, cost and capital balances but is never a holding, is never valued and never appears in the holdings output. It is valid only on a movement type that includes 'Traded', such as 'StockMovement'; declared beside 'Virtual' on a zero-unit movement with holding property deltas it moves the line's capital balances without booking cost. 'ReturnOfCapital' is valid only alongside 'Registry', and not with 'Virtual'. It books the cost the movement takes off a partner register line to the 'CA_Capital' economic bucket in place of 'NA_Cost': the partners' capital a fund returns, so that a valuation lowers NAV by the amount paid.",
+            "description": "Allows extra specifications for the movement. The options currently available are 'DirectAdjustment', 'IncludesTradedInterest', 'Virtual', 'Income', 'Expense', 'Bought', 'Sold', 'Coupon', 'Dividend', 'Fee', 'Tax', 'TaxLotAdjustment', 'Registry' and 'ReturnOfCapital'. More than one option may be given. A movement type of 'StockMovement' with an option of 'DirectAdjusment' will allow you to adjust the units of a holding without affecting its cost base. You will, therefore, be able to reflect the impact of a stock split by loading a Transaction. A movement type of 'Carry' with the option as 'Expense' will not impact the interest accrual for cash-type holdings such loans, loan facilities and deposits. 'Bought' and 'Sold' declare the direction of traded interest and are only valid alongside 'IncludesTradedInterest' on a 'Carry' or 'CarryAsPnl' movement; without them the direction is inferred from the sign of the amount. 'Coupon' and 'Dividend' declare the kind of income and are valid alongside 'Income' for the gross income line, or alongside 'Fee' or 'Tax' on a 'Carry' or 'CarryAsPnl' movement for a charge taken out of that income, such as withholding tax on a dividend. 'Fee' and 'Tax' declare the kind of charge and are valid on 'Fee', 'Capital', 'Carry' and 'CarryAsPnl' movements; on a 'Carry' or 'CarryAsPnl' movement they must be declared alongside 'Expense', 'Coupon' or 'Dividend', and they cannot be combined with 'Income' or 'IncludesTradedInterest'. 'Income', 'Expense' and 'IncludesTradedInterest' are mutually exclusive, as are 'Bought' and 'Sold', 'Coupon' and 'Dividend', and 'Fee' and 'Tax'. 'TaxLotAdjustment' is valid only on its own on a 'StockMovement'. It sets the amortised cost of the tax lot named by 'Transaction/default/TargetTaxlotId', or of each of the holding's open lots when no lot is named, from 'Transaction/default/TargetAmortisedCostPerUnit' or 'Transaction/default/TargetIncomeToAmortisePerUnit', anchored at the transaction's date or, given in 'Transaction/default/AmortisationAnchorDate' for a named lot, at the lot's amortisation start date, and books no units, cost or cash. An amortised cost per unit given for a whole holding is apportioned across its open lots pro rata by their amortised cost, so the lots sum to the figure. An income per unit given for a whole holding is not apportioned: each lot takes it from its own anchor, on its own units. The outcome is reported on the output transaction as 'Transaction/system/TaxLotAdjustmentResult'. 'Registry' applies the movement to the portfolio's registry collection, where the partner register lines of a partnership live, instead of its holdings: the line takes the units, cost and capital balances but is never a holding, is never valued and never appears in the holdings output. It is valid only on a movement type that includes 'Traded', such as 'StockMovement'; declared beside 'Virtual' on a zero-unit movement with holding property deltas it moves the line's capital balances without booking cost. 'ReturnOfCapital' is valid only alongside 'Registry', and not with 'Virtual'. It books the cost the movement takes off a partner register line to the 'CA_Capital' economic bucket in place of 'NA_Cost': the partners' capital a fund returns, so that a valuation lowers NAV by the amount paid.",
             "nullable": true
           }
         },
@@ -311066,7 +313907,7 @@
             "items": {
               "type": "string"
             },
-            "description": "Allows extra specifications for the movement. The options currently available are 'DirectAdjustment', 'IncludesTradedInterest', 'Virtual', 'Income', 'Expense', 'Bought', 'Sold', 'Coupon', 'Dividend', 'Fee', 'Tax', 'TaxLotAdjustment', 'Registry' and 'ReturnOfCapital'. More than one option may be given. A movement type of 'StockMovement' with an option of 'DirectAdjusment' will allow you to adjust the units of a holding without affecting its cost base. You will, therefore, be able to reflect the impact of a stock split by loading a Transaction. A movement type of 'Carry' with the option as 'Expense' will not impact the interest accrual for cash-type holdings such loans, loan facilities and deposits. 'Bought' and 'Sold' declare the direction of traded interest and are only valid alongside 'IncludesTradedInterest' on a 'Carry' or 'CarryAsPnl' movement; without them the direction is inferred from the sign of the amount. 'Coupon' and 'Dividend' declare the kind of income and are valid alongside 'Income' for the gross income line, or alongside 'Fee' or 'Tax' on a 'Carry' or 'CarryAsPnl' movement for a charge taken out of that income, such as withholding tax on a dividend. 'Fee' and 'Tax' declare the kind of charge and are valid on 'Fee', 'Capital', 'Carry' and 'CarryAsPnl' movements; on a 'Carry' or 'CarryAsPnl' movement they must be declared alongside 'Expense', 'Coupon' or 'Dividend', and they cannot be combined with 'Income' or 'IncludesTradedInterest'. 'Income', 'Expense' and 'IncludesTradedInterest' are mutually exclusive, as are 'Bought' and 'Sold', 'Coupon' and 'Dividend', and 'Fee' and 'Tax'. 'TaxLotAdjustment' is valid only on its own on a 'StockMovement'. It sets the amortised cost of the tax lot named by 'Transaction/default/TargetTaxlotId', or apportions one across the holding's open lots when no lot is named, from 'Transaction/default/TargetAmortisedCostPerUnit' or 'Transaction/default/TargetIncomeToAmortisePerUnit', anchored at the transaction's date or, given in 'Transaction/default/AmortisationAnchorDate' for a named lot, at the lot's amortisation start date, and books no units, cost or cash. The outcome is reported on the output transaction as 'Transaction/system/TaxLotAdjustmentResult'. 'Registry' applies the movement to the portfolio's registry collection, where the partner register lines of a partnership live, instead of its holdings: the line takes the units, cost and capital balances but is never a holding, is never valued and never appears in the holdings output. It is valid only on a movement type that includes 'Traded', such as 'StockMovement'; declared beside 'Virtual' on a zero-unit movement with holding property deltas it moves the line's capital balances without booking cost. 'ReturnOfCapital' is valid only alongside 'Registry', and not with 'Virtual'. It books the cost the movement takes off a partner register line to the 'CA_Capital' economic bucket in place of 'NA_Cost': the partners' capital a fund returns, so that a valuation lowers NAV by the amount paid.",
+            "description": "Allows extra specifications for the movement. The options currently available are 'DirectAdjustment', 'IncludesTradedInterest', 'Virtual', 'Income', 'Expense', 'Bought', 'Sold', 'Coupon', 'Dividend', 'Fee', 'Tax', 'TaxLotAdjustment', 'Registry' and 'ReturnOfCapital'. More than one option may be given. A movement type of 'StockMovement' with an option of 'DirectAdjusment' will allow you to adjust the units of a holding without affecting its cost base. You will, therefore, be able to reflect the impact of a stock split by loading a Transaction. A movement type of 'Carry' with the option as 'Expense' will not impact the interest accrual for cash-type holdings such loans, loan facilities and deposits. 'Bought' and 'Sold' declare the direction of traded interest and are only valid alongside 'IncludesTradedInterest' on a 'Carry' or 'CarryAsPnl' movement; without them the direction is inferred from the sign of the amount. 'Coupon' and 'Dividend' declare the kind of income and are valid alongside 'Income' for the gross income line, or alongside 'Fee' or 'Tax' on a 'Carry' or 'CarryAsPnl' movement for a charge taken out of that income, such as withholding tax on a dividend. 'Fee' and 'Tax' declare the kind of charge and are valid on 'Fee', 'Capital', 'Carry' and 'CarryAsPnl' movements; on a 'Carry' or 'CarryAsPnl' movement they must be declared alongside 'Expense', 'Coupon' or 'Dividend', and they cannot be combined with 'Income' or 'IncludesTradedInterest'. 'Income', 'Expense' and 'IncludesTradedInterest' are mutually exclusive, as are 'Bought' and 'Sold', 'Coupon' and 'Dividend', and 'Fee' and 'Tax'. 'TaxLotAdjustment' is valid only on its own on a 'StockMovement'. It sets the amortised cost of the tax lot named by 'Transaction/default/TargetTaxlotId', or of each of the holding's open lots when no lot is named, from 'Transaction/default/TargetAmortisedCostPerUnit' or 'Transaction/default/TargetIncomeToAmortisePerUnit', anchored at the transaction's date or, given in 'Transaction/default/AmortisationAnchorDate' for a named lot, at the lot's amortisation start date, and books no units, cost or cash. An amortised cost per unit given for a whole holding is apportioned across its open lots pro rata by their amortised cost, so the lots sum to the figure. An income per unit given for a whole holding is not apportioned: each lot takes it from its own anchor, on its own units. The outcome is reported on the output transaction as 'Transaction/system/TaxLotAdjustmentResult'. 'Registry' applies the movement to the portfolio's registry collection, where the partner register lines of a partnership live, instead of its holdings: the line takes the units, cost and capital balances but is never a holding, is never valued and never appears in the holdings output. It is valid only on a movement type that includes 'Traded', such as 'StockMovement'; declared beside 'Virtual' on a zero-unit movement with holding property deltas it moves the line's capital balances without booking cost. 'ReturnOfCapital' is valid only alongside 'Registry', and not with 'Virtual'. It books the cost the movement takes off a partner register line to the 'CA_Capital' economic bucket in place of 'NA_Cost': the partners' capital a fund returns, so that a valuation lowers NAV by the amount paid.",
             "nullable": true
           }
         },
@@ -312490,7 +315331,7 @@
             "items": {
               "type": "string"
             },
-            "description": "Allows extra specifications for the movement. The options currently available are 'DirectAdjustment', 'IncludesTradedInterest', 'Virtual', 'Income', 'Expense', 'Bought', 'Sold', 'Coupon', 'Dividend', 'Fee', 'Tax', 'TaxLotAdjustment', 'Registry' and 'ReturnOfCapital'. More than one option may be given. A movement type of 'StockMovement' with an option of 'DirectAdjusment' will allow you to adjust the units of a holding without affecting its cost base. You will, therefore, be able to reflect the impact of a stock split by loading a Transaction. A movement type of 'Carry' with the option as 'Expense' will not impact the interest accrual for cash-type holdings such loans, loan facilities and deposits. 'Bought' and 'Sold' declare the direction of traded interest and are only valid alongside 'IncludesTradedInterest' on a 'Carry' or 'CarryAsPnl' movement; without them the direction is inferred from the sign of the amount. 'Coupon' and 'Dividend' declare the kind of income and are valid alongside 'Income' for the gross income line, or alongside 'Fee' or 'Tax' on a 'Carry' or 'CarryAsPnl' movement for a charge taken out of that income, such as withholding tax on a dividend. 'Fee' and 'Tax' declare the kind of charge and are valid on 'Fee', 'Capital', 'Carry' and 'CarryAsPnl' movements; on a 'Carry' or 'CarryAsPnl' movement they must be declared alongside 'Expense', 'Coupon' or 'Dividend', and they cannot be combined with 'Income' or 'IncludesTradedInterest'. 'Income', 'Expense' and 'IncludesTradedInterest' are mutually exclusive, as are 'Bought' and 'Sold', 'Coupon' and 'Dividend', and 'Fee' and 'Tax'. 'TaxLotAdjustment' is valid only on its own on a 'StockMovement'. It sets the amortised cost of the tax lot named by 'Transaction/default/TargetTaxlotId', or apportions one across the holding's open lots when no lot is named, from 'Transaction/default/TargetAmortisedCostPerUnit' or 'Transaction/default/TargetIncomeToAmortisePerUnit', anchored at the transaction's date or, given in 'Transaction/default/AmortisationAnchorDate' for a named lot, at the lot's amortisation start date, and books no units, cost or cash. The outcome is reported on the output transaction as 'Transaction/system/TaxLotAdjustmentResult'. 'Registry' applies the movement to the portfolio's registry collection, where the partner register lines of a partnership live, instead of its holdings: the line takes the units, cost and capital balances but is never a holding, is never valued and never appears in the holdings output. It is valid only on a movement type that includes 'Traded', such as 'StockMovement'; declared beside 'Virtual' on a zero-unit movement with holding property deltas it moves the line's capital balances without booking cost. 'ReturnOfCapital' is valid only alongside 'Registry', and not with 'Virtual'. It books the cost the movement takes off a partner register line to the 'CA_Capital' economic bucket in place of 'NA_Cost': the partners' capital a fund returns, so that a valuation lowers NAV by the amount paid.",
+            "description": "Allows extra specifications for the movement. The options currently available are 'DirectAdjustment', 'IncludesTradedInterest', 'Virtual', 'Income', 'Expense', 'Bought', 'Sold', 'Coupon', 'Dividend', 'Fee', 'Tax', 'TaxLotAdjustment', 'Registry' and 'ReturnOfCapital'. More than one option may be given. A movement type of 'StockMovement' with an option of 'DirectAdjusment' will allow you to adjust the units of a holding without affecting its cost base. You will, therefore, be able to reflect the impact of a stock split by loading a Transaction. A movement type of 'Carry' with the option as 'Expense' will not impact the interest accrual for cash-type holdings such loans, loan facilities and deposits. 'Bought' and 'Sold' declare the direction of traded interest and are only valid alongside 'IncludesTradedInterest' on a 'Carry' or 'CarryAsPnl' movement; without them the direction is inferred from the sign of the amount. 'Coupon' and 'Dividend' declare the kind of income and are valid alongside 'Income' for the gross income line, or alongside 'Fee' or 'Tax' on a 'Carry' or 'CarryAsPnl' movement for a charge taken out of that income, such as withholding tax on a dividend. 'Fee' and 'Tax' declare the kind of charge and are valid on 'Fee', 'Capital', 'Carry' and 'CarryAsPnl' movements; on a 'Carry' or 'CarryAsPnl' movement they must be declared alongside 'Expense', 'Coupon' or 'Dividend', and they cannot be combined with 'Income' or 'IncludesTradedInterest'. 'Income', 'Expense' and 'IncludesTradedInterest' are mutually exclusive, as are 'Bought' and 'Sold', 'Coupon' and 'Dividend', and 'Fee' and 'Tax'. 'TaxLotAdjustment' is valid only on its own on a 'StockMovement'. It sets the amortised cost of the tax lot named by 'Transaction/default/TargetTaxlotId', or of each of the holding's open lots when no lot is named, from 'Transaction/default/TargetAmortisedCostPerUnit' or 'Transaction/default/TargetIncomeToAmortisePerUnit', anchored at the transaction's date or, given in 'Transaction/default/AmortisationAnchorDate' for a named lot, at the lot's amortisation start date, and books no units, cost or cash. An amortised cost per unit given for a whole holding is apportioned across its open lots pro rata by their amortised cost, so the lots sum to the figure. An income per unit given for a whole holding is not apportioned: each lot takes it from its own anchor, on its own units. The outcome is reported on the output transaction as 'Transaction/system/TaxLotAdjustmentResult'. 'Registry' applies the movement to the portfolio's registry collection, where the partner register lines of a partnership live, instead of its holdings: the line takes the units, cost and capital balances but is never a holding, is never valued and never appears in the holdings output. It is valid only on a movement type that includes 'Traded', such as 'StockMovement'; declared beside 'Virtual' on a zero-unit movement with holding property deltas it moves the line's capital balances without booking cost. 'ReturnOfCapital' is valid only alongside 'Registry', and not with 'Virtual'. It books the cost the movement takes off a partner register line to the 'CA_Capital' economic bucket in place of 'NA_Cost': the partners' capital a fund returns, so that a valuation lowers NAV by the amount paid.",
             "nullable": true
           },
           "settlementDateOverride": {
@@ -315324,6 +318165,11 @@
             },
             "description": "A set of instrument properties and associated values to store for the instrument. Each property must be from the 'Instrument' domain.",
             "nullable": true
+          },
+          "propertiesPattern": {
+            "type": "string",
+            "description": "How the properties are applied. 'IndividualProperties' (the default) upserts each property on its own. 'TimeSeriesReplace' treats the properties as the points of one time-variant property's time series: each point needs an effectiveFrom and no effectiveUntil, holds until the next point, and a point with no value leaves a gap. The points replace the property's timeline from the first point onwards, and the key must not appear in any other item for the same instrument. Available values: IndividualProperties, TimeSeriesReplace.",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -316227,6 +319073,79 @@
         },
         "additionalProperties": false
       },
+      "UpsertTaxpayerScopeRequest": {
+        "required": [
+          "displayName"
+        ],
+        "type": "object",
+        "properties": {
+          "displayName": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string",
+            "description": "The name of the taxpayer. Filterable."
+          },
+          "description": {
+            "maxLength": 1024,
+            "minLength": 0,
+            "pattern": "^[\\s\\S]*$",
+            "type": "string",
+            "description": "A description of the taxpayer. Optional. Filterable.",
+            "nullable": true
+          },
+          "windowDaysBefore": {
+            "maximum": 365,
+            "minimum": 0,
+            "type": "integer",
+            "description": "The number of days before a loss sale in which an acquisition is a replacement, from 0 to 365. Defaults to 30 if not specified.",
+            "format": "int32",
+            "nullable": true
+          },
+          "windowDaysAfter": {
+            "maximum": 365,
+            "minimum": 0,
+            "type": "integer",
+            "description": "The number of days after a loss sale in which an acquisition is a replacement, from 0 to 365. Defaults to 30 if not specified.",
+            "format": "int32",
+            "nullable": true
+          },
+          "inScopeInstrumentTypes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The instrument types the loss deferral rule is applied to, for example 'Equity'. Letters and digits only, at most 100 entries. An empty list leaves the choice to the defaults of the regime.",
+            "nullable": true
+          },
+          "exceptionOnlyInstrumentTypes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The instrument types that are raised as an exception for review and never matched automatically. Letters and digits only, at most 100 entries. An instrument type cannot also be in inScopeInstrumentTypes.",
+            "nullable": true
+          },
+          "includeDigitalAssets": {
+            "type": "boolean",
+            "description": "Whether the loss deferral rule is applied to spot digital assets. Defaults to false if not specified.",
+            "nullable": true
+          },
+          "taxYearEnd": {
+            "$ref": "#/components/schemas/TaxpayerScopeTaxYearEnd"
+          },
+          "equivalenceGroupDatasetId": {
+            "$ref": "#/components/schemas/ResourceId"
+          },
+          "effectiveAt": {
+            "type": "string",
+            "description": "The effective datetime from which the options apply. Defaults to the current LUSID system datetime if not specified.",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "The request used to create a Taxpayer Scope, or to replace all of its options from an effective datetime."
+      },
       "UpsertTaxTreatmentOverrideRequest": {
         "required": [
           "treatment"
@@ -316933,7 +319852,7 @@
           "type": {
             "minLength": 1,
             "type": "string",
-            "description": "What kind of finding this is. 'OwnershipDrift': a fund structure holder's declared sharing percentage in a held member differs from the share its contributions make of that member's capital by enough to misallocate more of the period's P&L than the holder's drift materiality warning amount allows. 'FeeStrikeFailed': the fees struck when the valuation point was last created or updated failed, so its lines carry no fee transactions and it cannot be accepted until they are struck again. 'FeeInvoiceOutsideTolerance': the invoices booked for a fee in the valuation point's window, tagged with a Transaction/<fund scope>/InvoicedFeeCode property, differ from the fee's accrual for the period they cover by more than its Fee/<scope>/InvoiceTolerance, or else its fund's Fund/<scope>/InvoiceTolerance, allows; they are booked as they are. 'FeeInvoiceNotChecked': such an invoice could not be checked, because no final valuation point holds its period's accrual, it is not in the fee's currency, or the tolerance cannot be read. Neither stops the valuation point. 'PrepaidFeeSplitStale': a partnership fund's prepaid management fee period that ended more than 366 days before the valuation point, outside the year its valuation points re-split, had a transaction other than a fee booked, amended or cancelled in it since its split between the fee payable and the receivable from the manager was written, so the split may be out of date: re-split the period with the fund's fees/$resplit endpoint, which is post-close activity if the period is final. 'PrepaidFeeResplitFailed': a partnership fund's estimate could not re-split the prepaid management fee periods in its year when it was struck, so it was struck on their split as it stood and cannot be accepted until they are re-split: correct the cause and strike the estimate again. 'WithholdingTaxReclaimClaimsFlagged': the fund has withholding tax reclaim claims with a flag at the valuation point's effective date, as the claims list shows them when the valuation point is accepted. 'WithholdingTaxReclaimClaimsNotChecked': the acceptance could not read the fund's reclaim claims. Only the response of an acceptance carries these two, and neither stops it."
+            "description": "What kind of finding this is. 'OwnershipDrift': a fund structure holder's declared sharing percentage in a held member differs from the share its contributions make of that member's capital by enough to misallocate more of the period's P&L than the holder's drift materiality warning amount allows. 'FeeStrikeFailed': the fees struck when the valuation point was last created or updated failed, so its lines carry no fee transactions and it cannot be accepted until they are struck again. 'FeeInvoiceOutsideTolerance': the invoices booked for a fee in the valuation point's window, tagged with a Transaction/<fund scope>/InvoicedFeeCode property, differ from the fee's accrual for the period they cover by more than its Fee/<scope>/InvoiceTolerance, or else its fund's Fund/<scope>/InvoiceTolerance, allows; they are booked as they are. 'FeeInvoiceNotChecked': such an invoice could not be checked, because no final valuation point holds its period's accrual, it is not in the fee's currency, or the tolerance cannot be read. Neither stops the valuation point. 'PrepaidFeeSplitStale': a partnership fund's prepaid management fee period that ended more than 366 days before the valuation point, outside the year its valuation points re-split, had a transaction other than a fee booked, amended or cancelled in it since its split between the fee payable and the receivable from the manager was written, so the split may be out of date: re-split the period with the fund's fees/$resplit endpoint, which is post-close activity if the period is final. 'PrepaidFeeResplitFailed': a partnership fund's estimate could not re-split the prepaid management fee periods in its year when it was struck, so it was struck on their split as it stood and cannot be accepted until they are re-split: correct the cause and strike the estimate again. 'WithholdingTaxReclaimClaimsFlagged': the fund has withholding tax reclaim claims with a flag at the valuation point's effective date, as the claims list shows them when the valuation point is accepted. 'WithholdingTaxReclaimClaimsNotChecked': the acceptance could not read the fund's reclaim claims. 'WithholdingTaxReclaimDeMinimisNotChecked': a reclaim claim of the fund that still owes money could not be checked for de minimis, for example because the person who accepts may not read the cut-off table; the reclaim claims list says why for each claim. Only the response of an acceptance carries these three, and none stops it."
           },
           "message": {
             "minLength": 1,
@@ -319488,6 +322407,25 @@
         ],
         "description": "Warrants Exercise (EXWA) — the holder's election to exercise an outstanding warrant, paying the\r\nstrike and receiving the underlying security, or to let it lapse at zero proceeds. Elective\r\n(Voluntary / MandatoryWithChoices) on EquityOption (EquityOptionType = Warrant) and SimpleInstrument."
       },
+      "WashSaleTakeOn": {
+        "required": [
+          "adjustment"
+        ],
+        "type": "object",
+        "properties": {
+          "adjustment": {
+            "type": "number",
+            "format": "double"
+          },
+          "holdingStartDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "What a tax-lot taken on by a portfolio elected into the UsWashSales loss deferral regime already carries under\r\nthe US wash sale rule: the disallowed losses sitting in its shares and the date their holding period runs from"
+      },
       "WeekendMask": {
         "required": [
           "days",
@@ -319942,7 +322880,7 @@
             "items": {
               "type": "string"
             },
-            "description": "The reasons to look at the claim at the effective datetime of the list, in a fixed order: Expired when the claim still owes money after its deadline, NoDeadline when the claim still owes money and no claim deadline applies to it, CashHeld when a part of the claim holds cash beyond its amount, also when another part still owes money, Overreceived when a correction caused held cash, and CorrectedUp when a correction raised the claim after a write-off or a receipt. A flag is for the whole claim, also when only one part raises it. Empty when the claim has none. Available values: Expired, NoDeadline, CashHeld, Overreceived, CorrectedUp.",
+            "description": "The reasons to look at the claim at the effective datetime of the list, in a fixed order: Expired when the claim still owes money after its deadline, DeMinimis when the claim still owes money and its baseOutstandingAtCreation is at or below the de minimis cut-off that applies to it, NoDeadline when the claim still owes money and no claim deadline applies to it, CashHeld when a part of the claim holds cash beyond its amount, also when another part still owes money, Overreceived when a correction caused held cash, and CorrectedUp when a correction raised the claim after a write-off or a receipt. A flag is for the whole claim, also when only one part raises it. Empty when the claim has none. Available values: Expired, DeMinimis, NoDeadline, CashHeld, Overreceived, CorrectedUp.",
             "nullable": true
           },
           "parts": {
@@ -319980,6 +322918,60 @@
           },
           "yearEnd": {
             "$ref": "#/components/schemas/WithholdingTaxClaimYearEnd"
+          },
+          "deMinimisNotCheckedReason": {
+            "type": "string",
+            "description": "Why the list did not check whether a claim that still owes money is de minimis, although the withholding tax configuration of its portfolio names a de minimis cut-off dataset: NoAccess when the caller may not read that dataset or every row of it, TableNotUsable when the dataset cannot be used as a cut-off table, NoBaseAmount when the claim has no baseOutstandingAtCreation, or KeysDiffer when its dividends read different tax markets or instrument types. A claim that was not checked has no DeMinimis flag, and that does not mean it is not de minimis. Null for any other claim. Available values: NoAccess, TableNotUsable, NoBaseAmount, KeysDiffer.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "WithholdingTaxClaimCorrections": {
+        "required": [
+          "claimAmount",
+          "claimId",
+          "corrections",
+          "currency",
+          "lusidInstrumentId",
+          "payDate"
+        ],
+        "type": "object",
+        "properties": {
+          "claimId": {
+            "minLength": 1,
+            "type": "string",
+            "description": "The id of the claim: the id of the instrument event that booked its dividends, or the id of the dividend transaction when the dividend is not from an event. The claims of one event that differ in custodian account, currency, pay date or direction have the same id."
+          },
+          "lusidInstrumentId": {
+            "minLength": 1,
+            "type": "string",
+            "description": "The LUSID instrument id of the instrument that paid the dividend."
+          },
+          "custodianAccountId": {
+            "$ref": "#/components/schemas/ResourceId"
+          },
+          "currency": {
+            "minLength": 1,
+            "type": "string",
+            "description": "The currency of the claim."
+          },
+          "payDate": {
+            "type": "string",
+            "description": "The datetime at which the claim falls due: the contractual settlement date of its reclaim legs.",
+            "format": "date-time"
+          },
+          "claimAmount": {
+            "type": "number",
+            "description": "The amount of tax to reclaim, in the claim currency: the total of the parts.",
+            "format": "double"
+          },
+          "corrections": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WithholdingTaxClaimInstructionCorrection"
+            },
+            "description": "The changes that later writes made to the receipts, write-offs and confirmations of held cash of the claim, in the order they were entered. One write can give more than one correction. A deleted instruction stays here, with the type Deleted. When the request sets includeYearEnd, a booking that is late for the last year-end of the portfolio's fund is here too, with the type BookedAfterYearEnd. Empty when the claim has none."
           }
         },
         "additionalProperties": false
@@ -320146,6 +323138,72 @@
         },
         "additionalProperties": false
       },
+      "WithholdingTaxClaimInstructionCorrection": {
+        "required": [
+          "instructionId",
+          "kind",
+          "modifiedAsAt",
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "instructionId": {
+            "minLength": 1,
+            "type": "string",
+            "description": "The id of the settlement instruction."
+          },
+          "kind": {
+            "minLength": 1,
+            "type": "string",
+            "description": "What the instruction is after the write: Receipt for cash, WriteOff for a write-off, or HeldConfirmation for a confirmation of held cash as windfall. For a deletion: what it was before. Available values: Receipt, WriteOff, HeldConfirmation."
+          },
+          "type": {
+            "minLength": 1,
+            "type": "string",
+            "description": "What the write changed: AmountChanged, DateChanged, Cancelled, Reactivated when a cancelled instruction was made active again, Deleted when the instruction was deleted or a write put it on another transaction or another claim, Rebooked when it was booked on the claim again after that, KindChanged when it became a receipt, a write-off or a confirmation of held cash, or BookedAfterYearEnd when the write booked the instruction after the last year-end of the portfolio's fund reported the claim, for a date up to that year-end. A BookedAfterYearEnd correction is listed only when the year-end is asked for. Available values: AmountChanged, DateChanged, Cancelled, Reactivated, Deleted, Rebooked, KindChanged, BookedAfterYearEnd."
+          },
+          "modifiedAsAt": {
+            "type": "string",
+            "description": "The asAt datetime at which the write was entered.",
+            "format": "date-time"
+          },
+          "amountBefore": {
+            "type": "number",
+            "description": "For AmountChanged and Deleted: the amount that the instruction stated before the write, in the claim currency. Null when it stated none, and for any other type.",
+            "format": "double",
+            "nullable": true
+          },
+          "amountAfter": {
+            "type": "number",
+            "description": "For AmountChanged, Rebooked and BookedAfterYearEnd: the amount that the instruction states after the write, in the claim currency. Null when it states none, and for any other type.",
+            "format": "double",
+            "nullable": true
+          },
+          "dateBefore": {
+            "type": "string",
+            "description": "For DateChanged and Deleted: the actual settlement datetime of the instruction before the write. Null for any other type.",
+            "format": "date-time",
+            "nullable": true
+          },
+          "dateAfter": {
+            "type": "string",
+            "description": "For DateChanged, Rebooked and BookedAfterYearEnd: the actual settlement datetime of the instruction after the write. Null for any other type.",
+            "format": "date-time",
+            "nullable": true
+          },
+          "kindBefore": {
+            "type": "string",
+            "description": "For KindChanged: what the instruction was before the write. Kind then gives what it is after. Null for any other type. Available values: Receipt, WriteOff, HeldConfirmation.",
+            "nullable": true
+          },
+          "sinceYearEnd": {
+            "type": "boolean",
+            "description": "True when the write changed the closed year after the last year-end of the portfolio's fund reported it: the write was entered after that year-end reported the instruction, and the instruction is active and dated up to the year-end before or after the write. False when it did not. The year-end is the fund's last accepted valuation point with clear-down that ends on or before the effective datetime. Null when the request does not set includeYearEnd, when the year-end could not be read, or when the portfolio has no fund year-end: for example the portfolio is not in exactly one fund, the caller may not read the fund, or the fund has no such valuation point.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "WithholdingTaxClaimInstructionPart": {
         "required": [
           "appliedAmount",
@@ -320277,6 +323335,7 @@
       "WithholdingTaxClaimYearEnd": {
         "required": [
           "asAt",
+          "correctedSince",
           "effectiveAt"
         ],
         "type": "object",
@@ -320331,6 +323390,10 @@
             "description": "The held cash of the claim that confirmations had taken as windfall at the year-end, in the claim currency, with the sign of the claim amount. Null when the year-end reported no dividend of the claim, or reported the dividends in another currency.",
             "format": "double",
             "nullable": true
+          },
+          "correctedSince": {
+            "type": "boolean",
+            "description": "Whether the claim was corrected since the year-end: true when the claim at the year-end datetime, read at the asAt of the list, differs from what the year-end reported in claim amount, received, written off, held or windfall. A dividend that the year-end reported in the claim and that is in no claim now also counts. A booking that is dated after the year-end is in neither, so it is not a correction."
           }
         },
         "additionalProperties": false
@@ -321745,6 +324808,10 @@
       "description": "Methods to manage rule sets defining tax rates for transactions"
     },
     {
+      "name": "Taxpayer Scopes",
+      "description": "Methods to create and manage Taxpayer Scope entities: one taxpayer, and the options of the loss deferral rule that apply to it."
+    },
+    {
       "name": "Timelines",
       "description": "Endpoints for Creating/Reading/Updating/Deleting Timelines"
     },
@@ -321882,6 +324949,7 @@
       "System Configuration",
       "Tax Classifications",
       "Tax Rule Sets",
+      "Taxpayer Scopes",
       "Timelines",
       "Transaction Configuration",
       "Transaction Fee Types",
