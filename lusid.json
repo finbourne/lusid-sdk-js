@@ -9,7 +9,7 @@
       "url": "https://www.finbourne.com",
       "email": "info@finbourne.com"
     },
-    "version": "2.0.1814",
+    "version": "2.0.1815",
     "x-logo": {
       "url": "https://www.lusid.com/app/assets/logo_white.png",
       "backgroundColor": "#415464"
@@ -277922,7 +277922,7 @@
             "items": {
               "$ref": "#/components/schemas/EconomicBucketAmount"
             },
-            "description": "The period's movements by economic bucket, component and variant, classified exactly as the journal entry lines classify them: the transaction lines of the window (cost flows in the NA buckets, carry, fees and realised gains in the PL buckets) plus the remeasurement of each net asset bucket between the two valuations, booked to its PL bucket. Signs follow the journal entry line convention, so income and gains are negative. The row reconciles as: closing = opening + movements in NA buckets - movements in the remeasurement buckets (PL_UnrealPriceGL, PL_UnrealFXGL, PL_Accrued, PL_UnrealisedAmortised, PL_PIKAccrued, PL_DelayedCompensation); any residual is booked to PL_Rounding. A 'PL_UnrealPriceGL' movement with the component 'WashSaleDeferral' is not a remeasurement and is left out of that sum: the 'NA_Cost' and 'NA_UnrealPriceGL' movements of the same component offset each other.",
+            "description": "The period's movements by economic bucket, component and variant, classified exactly as the journal entry lines classify them: the transaction lines of the window (cost flows in the NA buckets, carry, fees and realised gains in the PL buckets) plus the remeasurement of each net asset bucket between the two valuations, booked to its PL bucket. Signs follow the journal entry line convention, so income and gains are negative. The row reconciles as: closing = opening + movements in NA buckets - movements in the remeasurement buckets (PL_UnrealPriceGL, PL_UnrealFXGL, PL_Accrued, PL_UnrealisedAmortised, PL_PIKAccrued, PL_DelayedCompensation); any residual is booked to PL_Rounding. A 'PL_UnrealPriceGL' movement with the component 'WashSaleDeferral' is not a remeasurement and is left out of that sum: the 'NA_Cost' and 'NA_UnrealPriceGL' movements of the same component offset each other. Where amortisation is recognised on a schedule, what is booked on a recognition date, or taken off by a sale, is already in the NA movements, so its PL_UnrealisedAmortised side is not subtracted.",
             "nullable": true
           },
           "openingMetrics": {
