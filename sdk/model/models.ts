@@ -1670,6 +1670,7 @@ export * from './roundingConfigurationComponent';
 export * from './roundingConvention';
 export * from './rulesInterval';
 export * from './saveAllocationsRequest';
+export * from './scenarioCashFlowForecastOverride';
 export * from './scenarioCashFlowRule';
 export * from './scenarioDefinition';
 export * from './scenarioDiagnostics';
@@ -3827,6 +3828,7 @@ import { RoundingConfigurationComponent } from './roundingConfigurationComponent
 import { RoundingConvention } from './roundingConvention';
 import { RulesInterval } from './rulesInterval';
 import { SaveAllocationsRequest } from './saveAllocationsRequest';
+import { ScenarioCashFlowForecastOverride } from './scenarioCashFlowForecastOverride';
 import { ScenarioCashFlowRule } from './scenarioCashFlowRule';
 import { ScenarioDefinition } from './scenarioDefinition';
 import { ScenarioDiagnostics } from './scenarioDiagnostics';
@@ -6769,6 +6771,7 @@ let typeMap: {[index: string]: any} = {
     "RoundingConvention": RoundingConvention,
     "RulesInterval": RulesInterval,
     "SaveAllocationsRequest": SaveAllocationsRequest,
+    "ScenarioCashFlowForecastOverride": ScenarioCashFlowForecastOverride,
     "ScenarioCashFlowRule": ScenarioCashFlowRule,
     "ScenarioDefinition": ScenarioDefinition,
     "ScenarioDiagnostics": ScenarioDiagnostics,

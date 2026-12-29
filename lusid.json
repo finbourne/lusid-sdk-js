@@ -9,7 +9,7 @@
       "url": "https://www.finbourne.com",
       "email": "info@finbourne.com"
     },
-    "version": "2.0.1840",
+    "version": "2.0.1841",
     "x-logo": {
       "url": "https://www.lusid.com/app/assets/logo_white.png",
       "backgroundColor": "#415464"
@@ -164795,6 +164795,16 @@
                       "notice": "5BD",
                       "fractionPerWindow": 0.25
                     }
+                  ],
+                  "cashFlowForecastOverrides": [
+                    {
+                      "documentCode": "LiquidityForecast-Downside"
+                    },
+                    {
+                      "documentCode": "Redemptions-Stress",
+                      "scope": "TreasuryModels",
+                      "supplier": "Client"
+                    }
                   ]
                 }
               }
@@ -164842,6 +164852,16 @@
                       "frequency": "1M",
                       "notice": "5BD",
                       "fractionPerWindow": 0.25
+                    }
+                  ],
+                  "cashFlowForecastOverrides": [
+                    {
+                      "documentCode": "LiquidityForecast-Downside"
+                    },
+                    {
+                      "documentCode": "Redemptions-Stress",
+                      "scope": "TreasuryModels",
+                      "supplier": "Client"
                     }
                   ]
                 }
@@ -164891,6 +164911,16 @@
                       "notice": "5BD",
                       "fractionPerWindow": 0.25
                     }
+                  ],
+                  "cashFlowForecastOverrides": [
+                    {
+                      "documentCode": "LiquidityForecast-Downside"
+                    },
+                    {
+                      "documentCode": "Redemptions-Stress",
+                      "scope": "TreasuryModels",
+                      "supplier": "Client"
+                    }
                   ]
                 }
               }
@@ -164938,6 +164968,16 @@
                       "frequency": "1M",
                       "notice": "5BD",
                       "fractionPerWindow": 0.25
+                    }
+                  ],
+                  "cashFlowForecastOverrides": [
+                    {
+                      "documentCode": "LiquidityForecast-Downside"
+                    },
+                    {
+                      "documentCode": "Redemptions-Stress",
+                      "scope": "TreasuryModels",
+                      "supplier": "Client"
                     }
                   ]
                 }
@@ -276950,6 +276990,24 @@
             "description": "The code of the earliest of the leader's finalised valuation points a back-filled follower Nav Type can be reported from. That point carries the true-up of every earlier period the back-fill could not value and is reported with the status Initialising. Read-only; not set on a leader, on a follower that needed no back-fill, or while the follower is InFlux.",
             "nullable": true
           },
+          "taxLotSelectionCostBasisEffectiveFrom": {
+            "type": "string",
+            "description": "The effective date the Nav Type's tax lot selection cost basis is in force from. Absent when the current basis has been in force since the Nav Type was created. Read-only.",
+            "format": "date-time",
+            "nullable": true
+          },
+          "accountingMethodEffectiveFrom": {
+            "type": "string",
+            "description": "The effective date the Nav Type's accounting method is in force from. Absent when the current method has been in force since the Nav Type was created. Read-only.",
+            "format": "date-time",
+            "nullable": true
+          },
+          "amortisationMethodEffectiveFrom": {
+            "type": "string",
+            "description": "The effective date the Nav Type's amortisation method is in force from. Absent when the current method has been in force since the Nav Type was created. Read-only.",
+            "format": "date-time",
+            "nullable": true
+          },
           "code": {
             "maxLength": 64,
             "minLength": 1,
@@ -277004,7 +277062,7 @@
           "accountingMethod": {
             "minLength": 1,
             "type": "string",
-            "description": "Determines the accounting treatment given to the simple position portfolio's tax lots. A non-default value is required. Available values: AverageCost, FirstInFirstOut, LastInFirstOut, HighestCostFirst, LowestCostFirst, ProRateByUnits, ProRateByCost, ProRateByCostPortfolioCurrency, IntraDayThenFirstInFirstOut, LongTermHighestCostFirst, LongTermHighestCostFirstPortfolioCurrency, HighestCostFirstPortfolioCurrency, LowestCostFirstPortfolioCurrency, MaximumLossMinimumGain, MaximumLossMinimumGainPortfolioCurrency."
+            "description": "Determines the accounting treatment given to the simple position portfolio's tax lots. A non-default value is required. Once the Nav Type has a finalised valuation point it is changed only from an effective date, by patching the Nav Type with an effectiveAt: disposals before that date keep the lots they relieved. A finalised valuation point on or after that date keeps its figures, and the difference is trued up in the next open valuation point. A change to or from AverageCost cannot be made from an effective date. Available values: AverageCost, FirstInFirstOut, LastInFirstOut, HighestCostFirst, LowestCostFirst, ProRateByUnits, ProRateByCost, ProRateByCostPortfolioCurrency, IntraDayThenFirstInFirstOut, LongTermHighestCostFirst, LongTermHighestCostFirstPortfolioCurrency, HighestCostFirstPortfolioCurrency, LowestCostFirstPortfolioCurrency, MaximumLossMinimumGain, MaximumLossMinimumGainPortfolioCurrency."
           },
           "subHoldingKeys": {
             "type": "array",
@@ -277018,7 +277076,7 @@
           "amortisationMethod": {
             "minLength": 1,
             "type": "string",
-            "description": "The amortisation method used by the portfolio for the calculation. Available values: NoAmortisation, StraightLine, EffectiveYield, StraightLineSettlementDate, EffectiveYieldSettlementDate."
+            "description": "The amortisation method used by the portfolio for the calculation. Once the Nav Type has a finalised valuation point it is changed only from an effective date, by patching the Nav Type with an effectiveAt: amortisation booked to that date is kept and the new method applies from it. A finalised valuation point on or after that date keeps its figures, and the difference is trued up in the next open valuation point. Available values: NoAmortisation, StraightLine, EffectiveYield, StraightLineSettlementDate, EffectiveYieldSettlementDate."
           },
           "amortisationHorizon": {
             "$ref": "#/components/schemas/AmortisationHorizon"
@@ -277096,6 +277154,11 @@
             "pattern": "^[a-zA-Z0-9\\-_]+$",
             "type": "string",
             "description": "The code of the account in this Nav Type's chart of accounts that a share class's residual NAV is written off into when the class is redeemed to zero units in issue with a residual within the Fund's share class closure tolerance: a fund-level P&L account, so the residual is apportioned to the remaining classes like any other fund P&L. System journal entry lines book the residual on it twice, under the class's key and at fund level, so the class gives it up and the fund takes it with dealing untouched; they appear in the journal entry lines and trial balance from the valuation point that wrote it off onwards. Omit it to leave such a class keeping its residual, which the valuation point reports.",
+            "nullable": true
+          },
+          "taxLotSelectionCostBasis": {
+            "type": "string",
+            "description": "The cost a cost-ranking accounting method (such as HighestCostFirst) ranks tax lots on in the Nav Type's derived portfolios. This can be: Cost or AmortisedCost. Omit it, or supply Default, and the Nav Type follows the tax lot selection cost basis of its portfolio. Until the Nav Type has a finalised valuation point a change applies to its whole history. After that it is changed only from an effective date, by patching the Nav Type with an effectiveAt: disposals before that date keep the lots they relieved, and only disposals on or after it use the new basis. A finalised valuation point on or after the effective date keeps its figures, and the difference is trued up in the next open valuation point. Replacing a whole Nav Type in a Fund patch without this field, or with Default, leaves its basis as it is: to have the Nav Type follow its portfolio again, patch this field of the Nav Type. A Nav Type created before this field existed shows the basis its portfolio had when the Nav Type was created. Available values: Default, Cost, AmortisedCost.",
             "nullable": true
           }
         },
@@ -277169,7 +277232,7 @@
           "accountingMethod": {
             "minLength": 1,
             "type": "string",
-            "description": "Determines the accounting treatment given to the simple position portfolio's tax lots. A non-default value is required. Available values: AverageCost, FirstInFirstOut, LastInFirstOut, HighestCostFirst, LowestCostFirst, ProRateByUnits, ProRateByCost, ProRateByCostPortfolioCurrency, IntraDayThenFirstInFirstOut, LongTermHighestCostFirst, LongTermHighestCostFirstPortfolioCurrency, HighestCostFirstPortfolioCurrency, LowestCostFirstPortfolioCurrency, MaximumLossMinimumGain, MaximumLossMinimumGainPortfolioCurrency."
+            "description": "Determines the accounting treatment given to the simple position portfolio's tax lots. A non-default value is required. Once the Nav Type has a finalised valuation point it is changed only from an effective date, by patching the Nav Type with an effectiveAt: disposals before that date keep the lots they relieved. A finalised valuation point on or after that date keeps its figures, and the difference is trued up in the next open valuation point. A change to or from AverageCost cannot be made from an effective date. Available values: AverageCost, FirstInFirstOut, LastInFirstOut, HighestCostFirst, LowestCostFirst, ProRateByUnits, ProRateByCost, ProRateByCostPortfolioCurrency, IntraDayThenFirstInFirstOut, LongTermHighestCostFirst, LongTermHighestCostFirstPortfolioCurrency, HighestCostFirstPortfolioCurrency, LowestCostFirstPortfolioCurrency, MaximumLossMinimumGain, MaximumLossMinimumGainPortfolioCurrency."
           },
           "subHoldingKeys": {
             "type": "array",
@@ -277183,7 +277246,7 @@
           "amortisationMethod": {
             "minLength": 1,
             "type": "string",
-            "description": "The amortisation method used by the portfolio for the calculation. Available values: NoAmortisation, StraightLine, EffectiveYield, StraightLineSettlementDate, EffectiveYieldSettlementDate."
+            "description": "The amortisation method used by the portfolio for the calculation. Once the Nav Type has a finalised valuation point it is changed only from an effective date, by patching the Nav Type with an effectiveAt: amortisation booked to that date is kept and the new method applies from it. A finalised valuation point on or after that date keeps its figures, and the difference is trued up in the next open valuation point. Available values: NoAmortisation, StraightLine, EffectiveYield, StraightLineSettlementDate, EffectiveYieldSettlementDate."
           },
           "amortisationHorizon": {
             "$ref": "#/components/schemas/AmortisationHorizon"
@@ -277261,6 +277324,11 @@
             "pattern": "^[a-zA-Z0-9\\-_]+$",
             "type": "string",
             "description": "The code of the account in this Nav Type's chart of accounts that a share class's residual NAV is written off into when the class is redeemed to zero units in issue with a residual within the Fund's share class closure tolerance: a fund-level P&L account, so the residual is apportioned to the remaining classes like any other fund P&L. System journal entry lines book the residual on it twice, under the class's key and at fund level, so the class gives it up and the fund takes it with dealing untouched; they appear in the journal entry lines and trial balance from the valuation point that wrote it off onwards. Omit it to leave such a class keeping its residual, which the valuation point reports.",
+            "nullable": true
+          },
+          "taxLotSelectionCostBasis": {
+            "type": "string",
+            "description": "The cost a cost-ranking accounting method (such as HighestCostFirst) ranks tax lots on in the Nav Type's derived portfolios. This can be: Cost or AmortisedCost. Omit it, or supply Default, and the Nav Type follows the tax lot selection cost basis of its portfolio. Until the Nav Type has a finalised valuation point a change applies to its whole history. After that it is changed only from an effective date, by patching the Nav Type with an effectiveAt: disposals before that date keep the lots they relieved, and only disposals on or after it use the new basis. A finalised valuation point on or after the effective date keeps its figures, and the difference is trued up in the next open valuation point. Replacing a whole Nav Type in a Fund patch without this field, or with Default, leaves its basis as it is: to have the Nav Type follow its portfolio again, patch this field of the Nav Type. A Nav Type created before this field existed shows the basis its portfolio had when the Nav Type was created. Available values: Default, Cost, AmortisedCost.",
             "nullable": true
           }
         },
@@ -302306,6 +302374,38 @@
         "additionalProperties": false,
         "description": "The request body for the SaveAllocations endpoint."
       },
+      "ScenarioCashFlowForecastOverride": {
+        "required": [
+          "documentCode"
+        ],
+        "type": "object",
+        "properties": {
+          "documentCode": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9\\-_]+$",
+            "type": "string",
+            "description": "The code of the document to read loaded cash flows (UnitResult/Valuation/Cashflows) from. 1 to 64 letters, digits, hyphens or underscores."
+          },
+          "scope": {
+            "maxLength": 256,
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9\\-_]+$",
+            "type": "string",
+            "description": "The scope of the document in the structured result store. When absent, the scope of the recipe's rule for UnitResult/Valuation/Cashflows.",
+            "nullable": true
+          },
+          "supplier": {
+            "maxLength": 32,
+            "minLength": 0,
+            "type": "string",
+            "description": "The supplier of the document, such as Client. When absent, the supplier of the recipe's rule for UnitResult/Valuation/Cashflows.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "A document a scenario's loaded cash flows are read from on the cash ladder, ahead of the recipe's. A short form of\r\na recipe's result data rule for UnitResult/Valuation/Cashflows: what it leaves out is taken from the recipe's rule."
+      },
       "ScenarioCashFlowRule": {
         "required": [
           "ruleId"
@@ -302440,6 +302540,15 @@
               "$ref": "#/components/schemas/LiquidityScheduleRow"
             },
             "description": "How fast holdings can be sold or redeemed under the scenario. Rows are read in order and only the first row that matches a holding applies to it. At most 200. Empty when not given.",
+            "nullable": true
+          },
+          "cashFlowForecastOverrides": {
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ScenarioCashFlowForecastOverride"
+            },
+            "description": "Documents this scenario's loaded cash flows are read from on the cash ladder, in order and ahead of the document the recipe names. At most 10. Empty when not given.",
             "nullable": true
           }
         },
@@ -319870,7 +319979,7 @@
           "type": {
             "minLength": 1,
             "type": "string",
-            "description": "What kind of finding this is. 'OwnershipDrift': a fund structure holder's declared sharing percentage in a held member differs from the share its contributions make of that member's capital by enough to misallocate more of the period's P&L than the holder's drift materiality warning amount allows. 'FeeStrikeFailed': the fees struck when the valuation point was last created or updated failed, so its lines carry no fee transactions and it cannot be accepted until they are struck again. 'FeeInvoiceOutsideTolerance': the invoices booked for a fee in the valuation point's window, tagged with a Transaction/<fund scope>/InvoicedFeeCode property, differ from the fee's accrual for the period they cover by more than its Fee/<scope>/InvoiceTolerance, or else its fund's Fund/<scope>/InvoiceTolerance, allows; they are booked as they are. 'FeeInvoiceNotChecked': such an invoice could not be checked, because no final valuation point holds its period's accrual, it is not in the fee's currency, or the tolerance cannot be read. Neither stops the valuation point. 'PrepaidFeeSplitStale': a partnership fund's prepaid management fee period that ended more than 366 days before the valuation point, outside the year its valuation points re-split, had a transaction other than a fee booked, amended or cancelled in it since its split between the fee payable and the receivable from the manager was written, so the split may be out of date: re-split the period with the fund's fees/$resplit endpoint, which is post-close activity if the period is final. 'PrepaidFeeResplitFailed': a partnership fund's estimate could not re-split the prepaid management fee periods in its year when it was struck, so it was struck on their split as it stood and cannot be accepted until they are re-split: correct the cause and strike the estimate again. 'WithholdingTaxReclaimClaimsFlagged': the fund has withholding tax reclaim claims with a flag at the valuation point's effective date, as the claims list shows them when the valuation point is accepted. 'WithholdingTaxReclaimClaimsNotChecked': the acceptance could not read the fund's reclaim claims. 'WithholdingTaxReclaimDeMinimisNotChecked': a reclaim claim of the fund that still owes money could not be checked for de minimis, for example because the person who accepts may not read the cut-off table; the reclaim claims list says why for each claim. Only the response of an acceptance carries these three, and none stops it."
+            "description": "What kind of finding this is. 'OwnershipDrift': a fund structure holder's declared sharing percentage in a held member differs from the share its contributions make of that member's capital by enough to misallocate more of the period's P&L than the holder's drift materiality warning amount allows. 'FeeStrikeFailed': the fees struck when the valuation point was last created or updated failed, so its lines carry no fee transactions and it cannot be accepted until they are struck again. 'FeeInvoiceOutsideTolerance': the invoices booked for a fee in the valuation point's window, tagged with a Transaction/<fund scope>/InvoicedFeeCode property, differ from the fee's accrual for the period they cover by more than its Fee/<scope>/InvoiceTolerance, or else its fund's Fund/<scope>/InvoiceTolerance, allows; they are booked as they are. 'FeeInvoiceNotChecked': such an invoice could not be checked, because no final valuation point holds its period's accrual, it is not in the fee's currency, or the tolerance cannot be read. Neither stops the valuation point. 'PrepaidFeeSplitStale': a partnership fund's prepaid management fee period that ended more than 366 days before the valuation point, outside the year its valuation points re-split, had a transaction other than a fee booked, amended or cancelled in it since its split between the fee payable and the receivable from the manager was written, so the split may be out of date: re-split the period with the fund's fees/$resplit endpoint, which is post-close activity if the period is final. 'PrepaidFeeResplitFailed': a partnership fund's estimate could not re-split the prepaid management fee periods in its year when it was struck, so it was struck on their split as it stood and cannot be accepted until they are re-split: correct the cause and strike the estimate again. 'LotSettingsChangedSinceStruck': the estimate was struck before a change to the tax lot selection cost basis, accounting method or amortisation method its Nav Type uses up to its date, so its figures are out of date and it cannot be accepted until it is struck again. This is read from the Nav Type alone: where the Nav Type follows its portfolios' cost basis, a change of basis on a portfolio is found only when the estimate is accepted, so an estimate without this diagnostic can still be refused for it. 'WithholdingTaxReclaimClaimsFlagged': the fund has withholding tax reclaim claims with a flag at the valuation point's effective date, as the claims list shows them when the valuation point is accepted. 'WithholdingTaxReclaimClaimsNotChecked': the acceptance could not read the fund's reclaim claims. 'WithholdingTaxReclaimDeMinimisNotChecked': a reclaim claim of the fund that still owes money could not be checked for de minimis, for example because the person who accepts may not read the cut-off table; the reclaim claims list says why for each claim. Only the response of an acceptance carries these three, and none stops it."
           },
           "message": {
             "minLength": 1,
@@ -319883,7 +319992,7 @@
               "type": "string",
               "nullable": true
             },
-            "description": "The values the finding was made on, by name. For 'OwnershipDrift': holder, member, declaredShare, actualShare, delta (actual less declared) and impact (the P&L the drift would misallocate this period). For 'FeeStrikeFailed': failureType and failureMessage, the cause of the failed strike. For 'FeeInvoiceOutsideTolerance': feeCode, feeName, periodEnd (the payable date ending the period), accrualValuationPoint, currency, accrual, invoice, difference (invoice less accrual), differencePercent, tolerancePercent, toleranceFloor, tolerance (the larger of the percentage of the accrual and the floor), toleranceProperty and transactionIds. For 'FeeInvoiceNotChecked': feeCode, feeName, reason (AccrualNotFound, CurrencyMismatch or ToleranceUnreadable), transactionIds, and the figures it was found on. For 'PrepaidFeeSplitStale': prepaidRunId, periodStart, periodEnd and transactionIds (the transactions changed in the period since its split was written). For 'PrepaidFeeResplitFailed': failureType and failureMessage, the cause of the failed re-split. For 'WithholdingTaxReclaimClaimsFlagged': flaggedClaimCount (the claims with one flag or more, each counted once), and for each flag the number of claims that show it, under the flag's name with a lower case first letter, such as expired or cashHeld.",
+            "description": "The values the finding was made on, by name. For 'OwnershipDrift': holder, member, declaredShare, actualShare, delta (actual less declared) and impact (the P&L the drift would misallocate this period). For 'FeeStrikeFailed': failureType and failureMessage, the cause of the failed strike. For 'FeeInvoiceOutsideTolerance': feeCode, feeName, periodEnd (the payable date ending the period), accrualValuationPoint, currency, accrual, invoice, difference (invoice less accrual), differencePercent, tolerancePercent, toleranceFloor, tolerance (the larger of the percentage of the accrual and the floor), toleranceProperty and transactionIds. For 'FeeInvoiceNotChecked': feeCode, feeName, reason (AccrualNotFound, CurrencyMismatch or ToleranceUnreadable), transactionIds, and the figures it was found on. For 'PrepaidFeeSplitStale': prepaidRunId, periodStart, periodEnd and transactionIds (the transactions changed in the period since its split was written). For 'PrepaidFeeResplitFailed': failureType and failureMessage, the cause of the failed re-split. For 'LotSettingsChangedSinceStruck': navTypeCode. For 'WithholdingTaxReclaimClaimsFlagged': flaggedClaimCount (the claims with one flag or more, each counted once), and for each flag the number of claims that show it, under the flag's name with a lower case first letter, such as expired or cashHeld.",
             "nullable": true
           }
         },
