@@ -9,7 +9,7 @@
       "url": "https://www.finbourne.com",
       "email": "info@finbourne.com"
     },
-    "version": "2.0.1845",
+    "version": "2.0.1846",
     "x-logo": {
       "url": "https://www.lusid.com/app/assets/logo_white.png",
       "backgroundColor": "#415464"
@@ -236952,6 +236952,13 @@
                 "description": "Identifier used to retrieve pool factor information about this bond from the quote store. This is typically\r\nthe bond's ISIN, but can also be ClientInternal. Please ensure you align the MarketDataKeyRule with the\r\ncorrect Quote (Quote.ClientInternal.* or Quote.Isin.*)",
                 "nullable": true
               },
+              "poolFactorFrequency": {
+                "maxLength": 10,
+                "minLength": 0,
+                "type": "string",
+                "description": "Optional. How often the pool factor is applied on an asset-backed bond, as a whole number of months written\r\nlike \"1M\", when that is more often than the bond pays. Each coupon period is cut into sub-periods of this\r\nlength. The principal, write-off and deferral flows follow the pool factor of each sub-period, and the coupon\r\nis paid on the average pool factor of the sub-periods weighted by their year fractions. Leave it empty to\r\napply the pool factor once for each coupon period, as before. Only a fixed rate asset-backed bond with\r\nexplicit flow conventions accepts it. Valuation off the holding current face (MbsValuationUsingHoldingCurrentFace) is not supported with it yet.",
+                "nullable": true
+              },
               "tradingConventions": {
                 "$ref": "#/components/schemas/TradingConventions"
               },
@@ -265911,6 +265918,12 @@
               "settlementDate": {
                 "type": "string",
                 "description": "The date the indexation settles. LUSID sets it on the events it generates when the recipe's bond lookup pricer\r\nreads the index ratio a number of business days after the valuation date\r\n(InflationIndexRatioBusinessDayOffset): it is then the date whose ratio the event books. When not set, the\r\nindexation settles on the event date. An upserted event may give it with any offset; it is normalised to UTC\r\nwhen stored.",
+                "format": "date-time",
+                "nullable": true
+              },
+              "fxRateDate": {
+                "type": "string",
+                "description": "The date whose FX quotes the rates of the transaction the event books are looked up at. LUSID sets it on the\r\nevents it generates when the recipe's bond lookup pricer reads the index ratio a number of business days after\r\nthe valuation date (InflationIndexRatioBusinessDayOffset): it is then the event date moved back that number of\r\nbusiness days on the bond's payment calendar. When not set, the rates are looked up at the event date. An\r\nupserted event may give it with any offset, on or before the event date; it is normalised to UTC when stored.",
                 "format": "date-time",
                 "nullable": true
               },
@@ -304750,9 +304763,6 @@
             "description": "Rounding conventions used for the ShareClass units.",
             "nullable": true
           },
-          "timeZoneConventions": {
-            "$ref": "#/components/schemas/TimeZoneConventions"
-          },
           "distributionPaymentType": {
             "type": "string",
             "description": "The tax treatment applied to distributions. Available values: Invalid, Gross, Net.",
@@ -305040,9 +305050,6 @@
             },
             "description": "Rounding conventions used for the ShareClass units.",
             "nullable": true
-          },
-          "timeZoneConventions": {
-            "$ref": "#/components/schemas/TimeZoneConventions"
           },
           "distributionPaymentType": {
             "type": "string",
