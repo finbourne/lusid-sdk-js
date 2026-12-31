@@ -9,7 +9,7 @@
       "url": "https://www.finbourne.com",
       "email": "info@finbourne.com"
     },
-    "version": "2.0.1848",
+    "version": "2.0.1849",
     "x-logo": {
       "url": "https://www.lusid.com/app/assets/logo_white.png",
       "backgroundColor": "#415464"
@@ -279637,9 +279637,6 @@
             "format": "double",
             "nullable": true
           },
-          "price": {
-            "$ref": "#/components/schemas/CurrencyAndAmount"
-          },
           "instrumentScope": {
             "type": "string",
             "description": "The scope in which the instrument lies",
@@ -279713,9 +279710,6 @@
             "description": "The proportion of the total portfolio value.",
             "format": "double",
             "nullable": true
-          },
-          "price": {
-            "$ref": "#/components/schemas/CurrencyAndAmount"
           },
           "properties": {
             "type": "object",
