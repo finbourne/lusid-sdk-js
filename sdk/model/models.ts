@@ -141,6 +141,7 @@ export * from './amortisationEvent';
 export * from './amortisationEventAllOf';
 export * from './amortisationHorizon';
 export * from './amortisationRecognition';
+export * from './amortisationRecognitionSchedule';
 export * from './amortisationRule';
 export * from './amortisationTakeOnTrueUp';
 export * from './amount';
@@ -2299,6 +2300,7 @@ import { AmortisationEvent } from './amortisationEvent';
 import { AmortisationEventAllOf } from './amortisationEventAllOf';
 import { AmortisationHorizon } from './amortisationHorizon';
 import { AmortisationRecognition } from './amortisationRecognition';
+import { AmortisationRecognitionSchedule } from './amortisationRecognitionSchedule';
 import { AmortisationRule } from './amortisationRule';
 import { AmortisationTakeOnTrueUp } from './amortisationTakeOnTrueUp';
 import { Amount } from './amount';
@@ -5243,6 +5245,7 @@ let typeMap: {[index: string]: any} = {
     "AmortisationEventAllOf": AmortisationEventAllOf,
     "AmortisationHorizon": AmortisationHorizon,
     "AmortisationRecognition": AmortisationRecognition,
+    "AmortisationRecognitionSchedule": AmortisationRecognitionSchedule,
     "AmortisationRule": AmortisationRule,
     "AmortisationTakeOnTrueUp": AmortisationTakeOnTrueUp,
     "Amount": Amount,
