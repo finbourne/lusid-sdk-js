@@ -9,7 +9,7 @@
       "url": "https://www.finbourne.com",
       "email": "info@finbourne.com"
     },
-    "version": "2.0.1869",
+    "version": "2.0.1870",
     "x-logo": {
       "url": "https://www.lusid.com/app/assets/logo_white.png",
       "backgroundColor": "#415464"
@@ -152602,7 +152602,8 @@
                       "useLoanFacilityRolloverTemplate": false,
                       "inflationLinkedBondIndexationEvents": false,
                       "swapNotionalStepTransactions": false,
-                      "priceZeroUnitHoldingsForPerUnitMeasures": false
+                      "priceZeroUnitHoldingsForPerUnitMeasures": false,
+                      "capitalInterestPacingForecast": false
                     },
                     "resultDataRules": [],
                     "holdingPricingInfo": {
@@ -152698,7 +152699,8 @@
                       "useLoanFacilityRolloverTemplate": false,
                       "inflationLinkedBondIndexationEvents": false,
                       "swapNotionalStepTransactions": false,
-                      "priceZeroUnitHoldingsForPerUnitMeasures": false
+                      "priceZeroUnitHoldingsForPerUnitMeasures": false,
+                      "capitalInterestPacingForecast": false
                     },
                     "resultDataRules": [],
                     "holdingPricingInfo": {
@@ -152794,7 +152796,8 @@
                       "useLoanFacilityRolloverTemplate": false,
                       "inflationLinkedBondIndexationEvents": false,
                       "swapNotionalStepTransactions": false,
-                      "priceZeroUnitHoldingsForPerUnitMeasures": false
+                      "priceZeroUnitHoldingsForPerUnitMeasures": false,
+                      "capitalInterestPacingForecast": false
                     },
                     "resultDataRules": [],
                     "holdingPricingInfo": {
@@ -152890,7 +152893,8 @@
                       "useLoanFacilityRolloverTemplate": false,
                       "inflationLinkedBondIndexationEvents": false,
                       "swapNotionalStepTransactions": false,
-                      "priceZeroUnitHoldingsForPerUnitMeasures": false
+                      "priceZeroUnitHoldingsForPerUnitMeasures": false,
+                      "capitalInterestPacingForecast": false
                     },
                     "resultDataRules": [],
                     "holdingPricingInfo": {
@@ -153096,7 +153100,8 @@
                             "useLoanFacilityRolloverTemplate": false,
                             "inflationLinkedBondIndexationEvents": false,
                             "swapNotionalStepTransactions": false,
-                            "priceZeroUnitHoldingsForPerUnitMeasures": false
+                            "priceZeroUnitHoldingsForPerUnitMeasures": false,
+                            "capitalInterestPacingForecast": false
                           },
                           "resultDataRules": [],
                           "holdingPricingInfo": {
@@ -153187,7 +153192,8 @@
                             "useLoanFacilityRolloverTemplate": false,
                             "inflationLinkedBondIndexationEvents": false,
                             "swapNotionalStepTransactions": false,
-                            "priceZeroUnitHoldingsForPerUnitMeasures": false
+                            "priceZeroUnitHoldingsForPerUnitMeasures": false,
+                            "capitalInterestPacingForecast": false
                           },
                           "resultDataRules": [],
                           "holdingPricingInfo": {
@@ -153308,7 +153314,8 @@
                             "useLoanFacilityRolloverTemplate": false,
                             "inflationLinkedBondIndexationEvents": false,
                             "swapNotionalStepTransactions": false,
-                            "priceZeroUnitHoldingsForPerUnitMeasures": false
+                            "priceZeroUnitHoldingsForPerUnitMeasures": false,
+                            "capitalInterestPacingForecast": false
                           },
                           "resultDataRules": [],
                           "holdingPricingInfo": {
@@ -153399,7 +153406,8 @@
                             "useLoanFacilityRolloverTemplate": false,
                             "inflationLinkedBondIndexationEvents": false,
                             "swapNotionalStepTransactions": false,
-                            "priceZeroUnitHoldingsForPerUnitMeasures": false
+                            "priceZeroUnitHoldingsForPerUnitMeasures": false,
+                            "capitalInterestPacingForecast": false
                           },
                           "resultDataRules": [],
                           "holdingPricingInfo": {
@@ -153520,7 +153528,8 @@
                             "useLoanFacilityRolloverTemplate": false,
                             "inflationLinkedBondIndexationEvents": false,
                             "swapNotionalStepTransactions": false,
-                            "priceZeroUnitHoldingsForPerUnitMeasures": false
+                            "priceZeroUnitHoldingsForPerUnitMeasures": false,
+                            "capitalInterestPacingForecast": false
                           },
                           "resultDataRules": [],
                           "holdingPricingInfo": {
@@ -153611,7 +153620,8 @@
                             "useLoanFacilityRolloverTemplate": false,
                             "inflationLinkedBondIndexationEvents": false,
                             "swapNotionalStepTransactions": false,
-                            "priceZeroUnitHoldingsForPerUnitMeasures": false
+                            "priceZeroUnitHoldingsForPerUnitMeasures": false,
+                            "capitalInterestPacingForecast": false
                           },
                           "resultDataRules": [],
                           "holdingPricingInfo": {
@@ -154402,7 +154412,8 @@
                         "useLoanFacilityRolloverTemplate": false,
                         "inflationLinkedBondIndexationEvents": false,
                         "swapNotionalStepTransactions": false,
-                        "priceZeroUnitHoldingsForPerUnitMeasures": false
+                        "priceZeroUnitHoldingsForPerUnitMeasures": false,
+                        "capitalInterestPacingForecast": false
                       },
                       "resultDataRules": [],
                       "holdingPricingInfo": {
@@ -154510,7 +154521,8 @@
                         "useLoanFacilityRolloverTemplate": false,
                         "inflationLinkedBondIndexationEvents": false,
                         "swapNotionalStepTransactions": false,
-                        "priceZeroUnitHoldingsForPerUnitMeasures": false
+                        "priceZeroUnitHoldingsForPerUnitMeasures": false,
+                        "capitalInterestPacingForecast": false
                       },
                       "resultDataRules": [],
                       "holdingPricingInfo": {
@@ -154618,7 +154630,8 @@
                         "useLoanFacilityRolloverTemplate": false,
                         "inflationLinkedBondIndexationEvents": false,
                         "swapNotionalStepTransactions": false,
-                        "priceZeroUnitHoldingsForPerUnitMeasures": false
+                        "priceZeroUnitHoldingsForPerUnitMeasures": false,
+                        "capitalInterestPacingForecast": false
                       },
                       "resultDataRules": [],
                       "holdingPricingInfo": {
@@ -155087,7 +155100,8 @@
                             "useLoanFacilityRolloverTemplate": false,
                             "inflationLinkedBondIndexationEvents": false,
                             "swapNotionalStepTransactions": false,
-                            "priceZeroUnitHoldingsForPerUnitMeasures": false
+                            "priceZeroUnitHoldingsForPerUnitMeasures": false,
+                            "capitalInterestPacingForecast": false
                           },
                           "resultDataRules": [],
                           "holdingPricingInfo": {
@@ -155178,7 +155192,8 @@
                             "useLoanFacilityRolloverTemplate": false,
                             "inflationLinkedBondIndexationEvents": false,
                             "swapNotionalStepTransactions": false,
-                            "priceZeroUnitHoldingsForPerUnitMeasures": false
+                            "priceZeroUnitHoldingsForPerUnitMeasures": false,
+                            "capitalInterestPacingForecast": false
                           },
                           "resultDataRules": [],
                           "holdingPricingInfo": {
@@ -155299,7 +155314,8 @@
                             "useLoanFacilityRolloverTemplate": false,
                             "inflationLinkedBondIndexationEvents": false,
                             "swapNotionalStepTransactions": false,
-                            "priceZeroUnitHoldingsForPerUnitMeasures": false
+                            "priceZeroUnitHoldingsForPerUnitMeasures": false,
+                            "capitalInterestPacingForecast": false
                           },
                           "resultDataRules": [],
                           "holdingPricingInfo": {
@@ -155390,7 +155406,8 @@
                             "useLoanFacilityRolloverTemplate": false,
                             "inflationLinkedBondIndexationEvents": false,
                             "swapNotionalStepTransactions": false,
-                            "priceZeroUnitHoldingsForPerUnitMeasures": false
+                            "priceZeroUnitHoldingsForPerUnitMeasures": false,
+                            "capitalInterestPacingForecast": false
                           },
                           "resultDataRules": [],
                           "holdingPricingInfo": {
@@ -155511,7 +155528,8 @@
                             "useLoanFacilityRolloverTemplate": false,
                             "inflationLinkedBondIndexationEvents": false,
                             "swapNotionalStepTransactions": false,
-                            "priceZeroUnitHoldingsForPerUnitMeasures": false
+                            "priceZeroUnitHoldingsForPerUnitMeasures": false,
+                            "capitalInterestPacingForecast": false
                           },
                           "resultDataRules": [],
                           "holdingPricingInfo": {
@@ -155602,7 +155620,8 @@
                             "useLoanFacilityRolloverTemplate": false,
                             "inflationLinkedBondIndexationEvents": false,
                             "swapNotionalStepTransactions": false,
-                            "priceZeroUnitHoldingsForPerUnitMeasures": false
+                            "priceZeroUnitHoldingsForPerUnitMeasures": false,
+                            "capitalInterestPacingForecast": false
                           },
                           "resultDataRules": [],
                           "holdingPricingInfo": {
@@ -155810,7 +155829,8 @@
                         "useLoanFacilityRolloverTemplate": false,
                         "inflationLinkedBondIndexationEvents": false,
                         "swapNotionalStepTransactions": false,
-                        "priceZeroUnitHoldingsForPerUnitMeasures": false
+                        "priceZeroUnitHoldingsForPerUnitMeasures": false,
+                        "capitalInterestPacingForecast": false
                       },
                       "resultDataRules": [],
                       "holdingPricingInfo": {
@@ -155918,7 +155938,8 @@
                         "useLoanFacilityRolloverTemplate": false,
                         "inflationLinkedBondIndexationEvents": false,
                         "swapNotionalStepTransactions": false,
-                        "priceZeroUnitHoldingsForPerUnitMeasures": false
+                        "priceZeroUnitHoldingsForPerUnitMeasures": false,
+                        "capitalInterestPacingForecast": false
                       },
                       "resultDataRules": [],
                       "holdingPricingInfo": {
@@ -156026,7 +156047,8 @@
                         "useLoanFacilityRolloverTemplate": false,
                         "inflationLinkedBondIndexationEvents": false,
                         "swapNotionalStepTransactions": false,
-                        "priceZeroUnitHoldingsForPerUnitMeasures": false
+                        "priceZeroUnitHoldingsForPerUnitMeasures": false,
+                        "capitalInterestPacingForecast": false
                       },
                       "resultDataRules": [],
                       "holdingPricingInfo": {
@@ -156223,7 +156245,8 @@
                         "useLoanFacilityRolloverTemplate": false,
                         "inflationLinkedBondIndexationEvents": false,
                         "swapNotionalStepTransactions": false,
-                        "priceZeroUnitHoldingsForPerUnitMeasures": false
+                        "priceZeroUnitHoldingsForPerUnitMeasures": false,
+                        "capitalInterestPacingForecast": false
                       },
                       "resultDataRules": [],
                       "holdingPricingInfo": {
@@ -156331,7 +156354,8 @@
                         "useLoanFacilityRolloverTemplate": false,
                         "inflationLinkedBondIndexationEvents": false,
                         "swapNotionalStepTransactions": false,
-                        "priceZeroUnitHoldingsForPerUnitMeasures": false
+                        "priceZeroUnitHoldingsForPerUnitMeasures": false,
+                        "capitalInterestPacingForecast": false
                       },
                       "resultDataRules": [],
                       "holdingPricingInfo": {
@@ -156439,7 +156463,8 @@
                         "useLoanFacilityRolloverTemplate": false,
                         "inflationLinkedBondIndexationEvents": false,
                         "swapNotionalStepTransactions": false,
-                        "priceZeroUnitHoldingsForPerUnitMeasures": false
+                        "priceZeroUnitHoldingsForPerUnitMeasures": false,
+                        "capitalInterestPacingForecast": false
                       },
                       "resultDataRules": [],
                       "holdingPricingInfo": {
@@ -165843,6 +165868,9 @@
                       "scope": "TreasuryModels",
                       "supplier": "Client"
                     }
+                  ],
+                  "factorSeries": [
+                    "Downside"
                   ]
                 }
               }
@@ -165901,6 +165929,9 @@
                       "scope": "TreasuryModels",
                       "supplier": "Client"
                     }
+                  ],
+                  "factorSeries": [
+                    "Downside"
                   ]
                 }
               }
@@ -165959,6 +165990,9 @@
                       "scope": "TreasuryModels",
                       "supplier": "Client"
                     }
+                  ],
+                  "factorSeries": [
+                    "Downside"
                   ]
                 }
               }
@@ -166017,6 +166051,9 @@
                       "scope": "TreasuryModels",
                       "supplier": "Client"
                     }
+                  ],
+                  "factorSeries": [
+                    "Downside"
                   ]
                 }
               }
@@ -233676,7 +233713,7 @@
           "sourceType": {
             "minLength": 1,
             "type": "string",
-            "description": "The source that produced the cashflow in the cash flow waterfall. One of 'Instrument' (produced by the valuation engine), 'Transaction' (produced from a booked transaction or movement), 'SRS' (sourced from the structured results store), 'Order' (the open part of an order) or 'Allocation' (the part of an allocation not yet booked), the last two only when IncludeOrderFlow was requested."
+            "description": "The source that produced the cashflow in the cash flow waterfall. One of 'Instrument' (produced by the valuation engine), 'Transaction' (produced from a booked transaction or movement), 'SRS' (sourced from the structured results store), 'Order' (the open part of an order) or 'Allocation' (the part of an allocation not yet booked), the last two only when IncludeOrderFlow was requested, or 'PacingModel' (a capital interest's call or distribution projected by the pacing model), 'KnownCall' (what is still to be received of a capital interest's notified capital call) and 'KnownDistribution' (a capital interest's notified distribution still to be paid), all three only when the recipe's pricing option capitalInterestPacingForecast is true."
           },
           "instrumentId": {
             "minLength": 1,
@@ -292237,6 +292274,10 @@
           "priceZeroUnitHoldingsForPerUnitMeasures": {
             "type": "boolean",
             "description": "Price a holding with zero units (a closed position) when the valuation request asks for a per-unit measure\r\nof its instrument: a key that is not scaled by units (such as Valuation/CleanPriceKey, Valuation/InstrumentPV\r\nor Valuation/InstrumentAccrued), a model analytic (such as Analytic/YieldToMaturity or\r\nAnalytic/ModifiedDuration) or a Quotes key. The row's per-unit measures are then those of its instrument, as\r\non any other holding of it, and its holding-level measures (Valuation/PV, Valuation/Accrued, exposure) stay\r\nzero. A row of a matured instrument is not priced, and a request that names no per-unit measure is\r\nunchanged. When the row's pricing fails, for example on missing market data, the row reports the failure\r\nin its measures and Aggregation/Errors, as an unpriced row with units does, and the request does not fail. Defaults to false: a zero-unit row is not\r\npriced, its unscaled valuation keys read zero and its analytics and quotes are empty."
+          },
+          "capitalInterestPacingForecast": {
+            "type": "boolean",
+            "description": "[EXPERIMENTAL] Project the future capital calls and distributions of each capital interest holding with the\r\nTakahashi-Alexander pacing model, using the factors of the dataset default/PacingFactors and of the scenario's\r\nfactorSeries, and show them on the cash ladder with source type PacingModel. A holding with its own loaded cash\r\nflows keeps those. Defaults to false: the ladder is unchanged."
           }
         },
         "additionalProperties": false,
@@ -303637,6 +303678,15 @@
               "$ref": "#/components/schemas/ScenarioCashFlowForecastOverride"
             },
             "description": "Documents this scenario's loaded cash flows are read from on the cash ladder, in order and ahead of the document the recipe names. At most 10. Empty when not given.",
+            "nullable": true
+          },
+          "factorSeries": {
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Series of the pacing factor dataset default/PacingFactors read before series default, in order. At most 10. Empty when not given.",
             "nullable": true
           }
         },
