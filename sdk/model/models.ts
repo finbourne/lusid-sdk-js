@@ -1869,8 +1869,13 @@ export * from './taxTakeOnCheckRecordRow';
 export * from './taxTakeOnCheckResponse';
 export * from './taxTakeOnCheckRow';
 export * from './taxTakeOnCheckSummary';
+export * from './taxTakeOnHistoryEntry';
 export * from './taxTakeOnLoadedRecord';
 export * from './taxTakeOnReconciliationResponse';
+export * from './taxTakeOnReopenRequest';
+export * from './taxTakeOnSignOffDetails';
+export * from './taxTakeOnSignOffRequest';
+export * from './taxTakeOnStatusResponse';
 export * from './taxpayerScope';
 export * from './taxpayerScopeTaxYearEnd';
 export * from './templateField';
@@ -4028,8 +4033,13 @@ import { TaxTakeOnCheckRecordRow } from './taxTakeOnCheckRecordRow';
 import { TaxTakeOnCheckResponse } from './taxTakeOnCheckResponse';
 import { TaxTakeOnCheckRow } from './taxTakeOnCheckRow';
 import { TaxTakeOnCheckSummary } from './taxTakeOnCheckSummary';
+import { TaxTakeOnHistoryEntry } from './taxTakeOnHistoryEntry';
 import { TaxTakeOnLoadedRecord } from './taxTakeOnLoadedRecord';
 import { TaxTakeOnReconciliationResponse } from './taxTakeOnReconciliationResponse';
+import { TaxTakeOnReopenRequest } from './taxTakeOnReopenRequest';
+import { TaxTakeOnSignOffDetails } from './taxTakeOnSignOffDetails';
+import { TaxTakeOnSignOffRequest } from './taxTakeOnSignOffRequest';
+import { TaxTakeOnStatusResponse } from './taxTakeOnStatusResponse';
 import { TaxpayerScope } from './taxpayerScope';
 import { TaxpayerScopeTaxYearEnd } from './taxpayerScopeTaxYearEnd';
 import { TemplateField } from './templateField';
@@ -6972,8 +6982,13 @@ let typeMap: {[index: string]: any} = {
     "TaxTakeOnCheckResponse": TaxTakeOnCheckResponse,
     "TaxTakeOnCheckRow": TaxTakeOnCheckRow,
     "TaxTakeOnCheckSummary": TaxTakeOnCheckSummary,
+    "TaxTakeOnHistoryEntry": TaxTakeOnHistoryEntry,
     "TaxTakeOnLoadedRecord": TaxTakeOnLoadedRecord,
     "TaxTakeOnReconciliationResponse": TaxTakeOnReconciliationResponse,
+    "TaxTakeOnReopenRequest": TaxTakeOnReopenRequest,
+    "TaxTakeOnSignOffDetails": TaxTakeOnSignOffDetails,
+    "TaxTakeOnSignOffRequest": TaxTakeOnSignOffRequest,
+    "TaxTakeOnStatusResponse": TaxTakeOnStatusResponse,
     "TaxpayerScope": TaxpayerScope,
     "TaxpayerScopeTaxYearEnd": TaxpayerScopeTaxYearEnd,
     "TemplateField": TemplateField,
